@@ -1,0 +1,6 @@
+# build output and temporary resume data
+/funcscan/funcscan
+pkg_checks_seed.json
+sample_packages.partial.json
+gobench_bugs.json
+gobench_tree.txt

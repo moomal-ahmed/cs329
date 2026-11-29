@@ -1,0 +1,858 @@
+{
+ "seed": 329,
+ "sets": {
+  "main/test/db": {
+   "candidates": 26,
+   "accepted": [
+    {
+     "repo": "k1LoW/tbls",
+     "commit": "f925a340d2c9d6243a7ad27965869983b9a87cfb",
+     "stars": 4408,
+     "created": "2018-05-17",
+     "license": "MIT",
+     "go_lines": 14191,
+     "n_funcs": {
+      "file": 7,
+      "db": 18,
+      "lock": 0
+     },
+     "test_files": 44,
+     "check": "36 packages build, test binaries compile"
+    },
+    {
+     "repo": "vardius/go-api-boilerplate",
+     "commit": "082aaa97fd2557b11d508aa909987a5e7b82af06",
+     "stars": 967,
+     "created": "2017-10-14",
+     "license": "MIT",
+     "go_lines": 14110,
+     "n_funcs": {
+      "file": 0,
+      "db": 4,
+      "lock": 26
+     },
+     "test_files": 61,
+     "check": "43 packages build, test binaries compile"
+    },
+    {
+     "repo": "ent/ent",
+     "commit": "8037bc89bcab9a264099afa2672581237a3e079b",
+     "stars": 17242,
+     "created": "2019-06-12",
+     "license": "Apache-2.0",
+     "go_lines": 29169,
+     "n_funcs": {
+      "file": 2,
+      "db": 13,
+      "lock": 0
+     },
+     "test_files": 66,
+     "check": "33 packages build, test binaries compile"
+    },
+    {
+     "repo": "vibe-coding-labs/JoyCode2Api",
+     "commit": "176ca9d4d7f98e46a5d979be4cd61b4bc0470b0f",
+     "stars": 218,
+     "created": "2026-04-26",
+     "license": "Apache-2.0",
+     "go_lines": 9692,
+     "n_funcs": {
+      "file": 5,
+      "db": 25,
+      "lock": 23
+     },
+     "test_files": 16,
+     "check": "11 packages build, test binaries compile"
+    },
+    {
+     "repo": "originaleric/digcrawl",
+     "commit": "4120d0634f2c7ad46a4bfea94ba02e826f62628b",
+     "stars": 372,
+     "created": "2026-05-21",
+     "license": "MIT",
+     "go_lines": 56376,
+     "n_funcs": {
+      "file": 48,
+      "db": 13,
+      "lock": 129
+     },
+     "test_files": 163,
+     "check": "59 packages build, test binaries compile"
+    },
+    {
+     "repo": "prebid/prebid-server",
+     "commit": "0f7916bfd975b82a185e9677d8196d94b2ea4dcc",
+     "stars": 595,
+     "created": "2017-04-17",
+     "license": "Apache-2.0",
+     "go_lines": 120087,
+     "n_funcs": {
+      "file": 1,
+      "db": 5,
+      "lock": 28
+     },
+     "test_files": 805,
+     "check": "382 packages build, test binaries compile"
+    },
+    {
+     "repo": "GoSimplicity/AI-CloudOps",
+     "commit": "bd3250c66b268158233f91a7a8c50cb6d78bb27a",
+     "stars": 253,
+     "created": "2024-09-01",
+     "license": "MIT",
+     "go_lines": 116853,
+     "n_funcs": {
+      "file": 0,
+      "db": 9,
+      "lock": 75
+     },
+     "test_files": 468,
+     "check": "82 packages build, test binaries compile"
+    },
+    {
+     "repo": "opentokenz/mcpx",
+     "commit": "1b0ec4481f9e314b7e2e807b1d27accf61d2f48e",
+     "stars": 424,
+     "created": "2026-07-30",
+     "license": "Apache-2.0",
+     "go_lines": 39951,
+     "n_funcs": {
+      "file": 15,
+      "db": 31,
+      "lock": 70
+     },
+     "test_files": 144,
+     "check": "40 packages build, test binaries compile"
+    }
+   ],
+   "rejected": [
+    {
+     "repo": "clawbench-dev/clawbench",
+     "commit": "ea78ced326df2d607f7a3853b873d048a1e5084c",
+     "stars": 241,
+     "created": "2026-04-24",
+     "license": "MIT",
+     "go_lines": 243768,
+     "n_funcs": {
+      "file": 69,
+      "db": 166,
+      "lock": 850
+     },
+     "test_files": 1101,
+     "check": "E6 go build failed: .0\ngo: downloading github.com/mattn/go-isatty v0.0.20\ngo: downloading modernc.org/mathutil v1.7.1\ngo: downloading modernc.org/memory v1.11.0\ngo: downloading github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec\ninternal/frontend/embed.go:10:12: pattern all:dist: no matching files found"
+    },
+    {
+     "repo": "OdyseeTeam/chainquery",
+     "commit": "f18fada24853fca3c5bad907937d9fdacf3d3aae",
+     "stars": 2201,
+     "created": "2018-02-10",
+     "license": "MIT",
+     "go_lines": 11851,
+     "n_funcs": {
+      "file": 1,
+      "db": 4,
+      "lock": 18
+     },
+     "test_files": 18,
+     "check": "E6 go build failed: ord--Fall-2026-CS-329-cs329-cs329m-rescflow/c31f43a3-a041-4873-9148-b88c5df8d2df/scratchpad/build/modcache/cache/vcs/b0676258bc48c3d85e90cee18b3b98684bcdcd42ba7704d3081eec6b63ae6b64: exit status 128:\n\tremote: Repository not found.\n\tfatal: repository 'https://github.com/OdyseeTeam/sockety/' not found"
+    },
+    {
+     "repo": "wgpsec/redc",
+     "commit": "f1766ece33f02eec212d949fda72430f5a1f49d0",
+     "stars": 204,
+     "created": "2024-03-18",
+     "license": "Apache-2.0",
+     "go_lines": 39538,
+     "n_funcs": {
+      "file": 32,
+      "db": 5,
+      "lock": 111
+     },
+     "test_files": 34,
+     "check": "E6 go build failed: mal v1.4.0\ngo: downloading golang.org/x/xerrors v0.0.0-20200804184101-5ec99f83aff1\ngo: downloading github.com/fatih/color v1.16.0\ngo: downloading github.com/mattn/go-isatty v0.0.20\ngo: downloading github.com/mattn/go-colorable v0.1.13\nmain.go:20:12: pattern all:frontend/dist: no matching files found"
+    }
+   ]
+  },
+  "main/test/lock": {
+   "candidates": 170,
+   "accepted": [
+    {
+     "repo": "cep21/circuit",
+     "commit": "409510e6e2e23931e13142001cdfb78cccc6ef07",
+     "stars": 815,
+     "created": "2017-12-23",
+     "license": "Apache-2.0",
+     "go_lines": 4303,
+     "n_funcs": {
+      "file": 0,
+      "db": 0,
+      "lock": 35
+     },
+     "test_files": 60,
+     "check": "13 packages build, test binaries compile"
+    },
+    {
+     "repo": "go-telegram/bot",
+     "commit": "b5a27ea494f478299f0535409df1434246099514",
+     "stars": 1894,
+     "created": "2022-04-25",
+     "license": "MIT",
+     "go_lines": 12358,
+     "n_funcs": {
+      "file": 0,
+      "db": 0,
+      "lock": 8
+     },
+     "test_files": 40,
+     "check": "23 packages build, test binaries compile"
+    },
+    {
+     "repo": "flashbots/mempool-dumpster",
+     "commit": "77f21ba226792978673f1627c582eed01d61b626",
+     "stars": 263,
+     "created": "2023-08-02",
+     "license": "MIT",
+     "go_lines": 6165,
+     "n_funcs": {
+      "file": 7,
+      "db": 0,
+      "lock": 19
+     },
+     "test_files": 7,
+     "check": "13 packages build, test binaries compile"
+    },
+    {
+     "repo": "horizoncd/horizon",
+     "commit": "6cdb919ad8a131dc1c0d97eda435e34d08dc29b1",
+     "stars": 259,
+     "created": "2022-03-22",
+     "license": "Apache-2.0",
+     "go_lines": 67165,
+     "n_funcs": {
+      "file": 1,
+      "db": 0,
+      "lock": 23
+     },
+     "test_files": 93,
+     "check": "338 packages build, test binaries compile"
+    },
+    {
+     "repo": "cloud-ru-tech/guardrails-llm-filter",
+     "commit": "bbd6f27467a53ff3869b59449edf4209f85ae675",
+     "stars": 229,
+     "created": "2026-07-13",
+     "license": "Apache-2.0",
+     "go_lines": 14732,
+     "n_funcs": {
+      "file": 0,
+      "db": 0,
+      "lock": 19
+     },
+     "test_files": 65,
+     "check": "63 packages build, test binaries compile"
+    },
+    {
+     "repo": "pires/go-proxyproto",
+     "commit": "043cac36ea63620093df49194aebedc86647d4ec",
+     "stars": 627,
+     "created": "2016-08-26",
+     "license": "Apache-2.0",
+     "go_lines": 3131,
+     "n_funcs": {
+      "file": 0,
+      "db": 0,
+      "lock": 7
+     },
+     "test_files": 22,
+     "check": "11 packages build, test binaries compile"
+    },
+    {
+     "repo": "fluxcd/source-controller",
+     "commit": "dfa2ee0aba8983e3ef67554e1e73d4ae48dd51b6",
+     "stars": 286,
+     "created": "2020-04-05",
+     "license": "Apache-2.0",
+     "go_lines": 15397,
+     "n_funcs": {
+      "file": 11,
+      "db": 0,
+      "lock": 34
+     },
+     "test_files": 45,
+     "check": "31 packages build, test binaries compile"
+    },
+    {
+     "repo": "luthermonson/go-proxmox",
+     "commit": "c39bd26e54bf84b10769977a7e94f0aa8fa45d03",
+     "stars": 293,
+     "created": "2021-06-11",
+     "license": "Apache-2.0",
+     "go_lines": 66196,
+     "n_funcs": {
+      "file": 4,
+      "db": 0,
+      "lock": 6
+     },
+     "test_files": 79,
+     "check": "14 packages build, test binaries compile"
+    }
+   ],
+   "rejected": [
+    {
+     "repo": "clawbench-dev/clawbench",
+     "commit": "ea78ced326df2d607f7a3853b873d048a1e5084c",
+     "stars": 241,
+     "created": "2026-04-24",
+     "license": "MIT",
+     "go_lines": 243768,
+     "n_funcs": {
+      "file": 69,
+      "db": 166,
+      "lock": 850
+     },
+     "test_files": 1101,
+     "check": "E6 go build failed: .0\ngo: downloading github.com/mattn/go-isatty v0.0.20\ngo: downloading modernc.org/mathutil v1.7.1\ngo: downloading modernc.org/memory v1.11.0\ngo: downloading github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec\ninternal/frontend/embed.go:10:12: pattern all:dist: no matching files found"
+    },
+    {
+     "repo": "dataiku/kiji-proxy",
+     "commit": "2aad804de9970c38a970acfe75554aa67194de14",
+     "stars": 459,
+     "created": "2025-10-18",
+     "license": "Apache-2.0",
+     "go_lines": 14606,
+     "n_funcs": {
+      "file": 4,
+      "db": 8,
+      "lock": 38
+     },
+     "test_files": 45,
+     "check": "E6 go build failed: ink-1002764941/000018.o -lresolv -O2 -g -ltokenizers -ldl -lm -lstdc++ -O2 -g -ldl -framework CoreFoundation -framework Security -O2 -g\nld: warning: ignoring duplicate libraries: '-ldl'\nld: library 'tokenizers' not found\nclang: error: linker command failed with exit code 1 (use -v to see invocation)"
+    },
+    {
+     "repo": "pterodactyl/wings",
+     "commit": "d99a77765d0456bfe4a131742c77b1a481810326",
+     "stars": 1085,
+     "created": "2017-05-17",
+     "license": "MIT",
+     "go_lines": 22329,
+     "n_funcs": {
+      "file": 10,
+      "db": 0,
+      "lock": 118
+     },
+     "test_files": 82,
+     "check": "E6 go build failed: /ufs/fs_unix.go:892:17: undefined: unix.RESOLVE_BENEATH\ninternal/ufs/walk_unix.go:231:19: undefined: unix.Getdents\ninternal/ufs/walk_unix.go:231:19: too many errors\n# github.com/pterodactyl/wings/config\nconfig/config.go:930:19: undefined: unix.Openat2\nconfig/config.go:930:53: undefined: unix.OpenHow"
+    }
+   ]
+  },
+  "main/test/file": {
+   "candidates": 119,
+   "accepted": [
+    {
+     "repo": "helmfile/helmfile",
+     "commit": "087e163b44538bc48809e1007b52d5ee41a5eb9f",
+     "stars": 5232,
+     "created": "2022-03-27",
+     "license": "MIT",
+     "go_lines": 33215,
+     "n_funcs": {
+      "file": 9,
+      "db": 0,
+      "lock": 54
+     },
+     "test_files": 137,
+     "check": "33 packages build, test binaries compile"
+    },
+    {
+     "repo": "kubernetes-sigs/agent-sandbox",
+     "commit": "bc731ac9751bcf5cf204ffa611cdc14916f85330",
+     "stars": 4758,
+     "created": "2025-08-12",
+     "license": "Apache-2.0",
+     "go_lines": 54134,
+     "n_funcs": {
+      "file": 7,
+      "db": 0,
+      "lock": 142
+     },
+     "test_files": 155,
+     "check": "75 packages build, test binaries compile"
+    },
+    {
+     "repo": "flopp/go-staticmaps",
+     "commit": "8cdef9842aebf36310f3837113c9f3449593b8c1",
+     "stars": 383,
+     "created": "2016-01-31",
+     "license": "MIT",
+     "go_lines": 2171,
+     "n_funcs": {
+      "file": 3,
+      "db": 0,
+      "lock": 0
+     },
+     "test_files": 3,
+     "check": "7 packages build, test binaries compile"
+    },
+    {
+     "repo": "rshdhere/commit-skill",
+     "commit": "3dbe4dc0c995e3fb23223ab12a5cfb5488a70227",
+     "stars": 213,
+     "created": "2025-11-04",
+     "license": "MIT",
+     "go_lines": 3725,
+     "n_funcs": {
+      "file": 5,
+      "db": 0,
+      "lock": 0
+     },
+     "test_files": 27,
+     "check": "19 packages build, test binaries compile"
+    },
+    {
+     "repo": "kubernetes/client-go",
+     "commit": "96596e7a999d6a7b10f037ee1eabe384c4dd91a2",
+     "stars": 9921,
+     "created": "2016-08-25",
+     "license": "Apache-2.0",
+     "go_lines": 285062,
+     "n_funcs": {
+      "file": 8,
+      "db": 0,
+      "lock": 256
+     },
+     "test_files": 166,
+     "check": "392 packages build, test binaries compile"
+    },
+    {
+     "repo": "honwee/mynah",
+     "commit": "9f91446343f893218e1380292815437437a22380",
+     "stars": 328,
+     "created": "2026-10-07",
+     "license": "Apache-2.0",
+     "go_lines": 23127,
+     "n_funcs": {
+      "file": 8,
+      "db": 0,
+      "lock": 77
+     },
+     "test_files": 30,
+     "check": "53 packages build, test binaries compile"
+    },
+    {
+     "repo": "liweiyi88/onedump",
+     "commit": "8665040f68ffb141a1f5030235eb2c025b87e090",
+     "stars": 1003,
+     "created": "2022-09-24",
+     "license": "MIT",
+     "go_lines": 5245,
+     "n_funcs": {
+      "file": 15,
+      "db": 6,
+      "lock": 7
+     },
+     "test_files": 30,
+     "check": "26 packages build, test binaries compile"
+    },
+    {
+     "repo": "tokencanopy/e2a",
+     "commit": "75ca524051a687ed49edc7c429f1f59fa52785c2",
+     "stars": 201,
+     "created": "2026-04-25",
+     "license": "Apache-2.0",
+     "go_lines": 100702,
+     "n_funcs": {
+      "file": 5,
+      "db": 0,
+      "lock": 60
+     },
+     "test_files": 533,
+     "check": "69 packages build, test binaries compile"
+    }
+   ],
+   "rejected": [
+    {
+     "repo": "dataiku/kiji-proxy",
+     "commit": "2aad804de9970c38a970acfe75554aa67194de14",
+     "stars": 459,
+     "created": "2025-10-18",
+     "license": "Apache-2.0",
+     "go_lines": 14606,
+     "n_funcs": {
+      "file": 4,
+      "db": 8,
+      "lock": 38
+     },
+     "test_files": 45,
+     "check": "E6 go build failed: ink-1002764941/000018.o -lresolv -O2 -g -ltokenizers -ldl -lm -lstdc++ -O2 -g -ldl -framework CoreFoundation -framework Security -O2 -g\nld: warning: ignoring duplicate libraries: '-ldl'\nld: library 'tokenizers' not found\nclang: error: linker command failed with exit code 1 (use -v to see invocation)"
+    },
+    {
+     "repo": "container2wasm/container2wasm",
+     "commit": "5559606ff9b6d29b7dd82dc114c439b50ac7e181",
+     "stars": 2831,
+     "created": "2023-02-15",
+     "license": "Apache-2.0",
+     "go_lines": 2251,
+     "n_funcs": {
+      "file": 8,
+      "db": 0,
+      "lock": 2
+     },
+     "test_files": 8,
+     "check": "E6 go build failed: init/main.go:243:21: undefined: syscall.Mount\ncmd/init/main.go:255:21: undefined: syscall.Mount\ncmd/init/main.go:255:109: undefined: syscall.MS_BIND\ncmd/init/main.go:293:22: undefined: syscall.Mount\ncmd/init/main.go:293:76: undefined: syscall.MS_BIND\ncmd/init/main.go:338:20: undefined: syscall.Mount"
+    },
+    {
+     "repo": "armadaproject/armada",
+     "commit": "a5ccbebd390b0f44f6714218d253b04eda4567c8",
+     "stars": 650,
+     "created": "2019-06-19",
+     "license": "Apache-2.0",
+     "go_lines": 104281,
+     "n_funcs": {
+      "file": 13,
+      "db": 1,
+      "lock": 133
+     },
+     "test_files": 292,
+     "check": "E6 go build failed: .6.4\ngo: downloading github.com/klauspost/cpuid/v2 v2.4.0\ngo: downloading github.com/ardielle/ardielle-go v1.5.2\ngo: downloading github.com/google/shlex v0.0.0-20191202100458-e7afc7fbc510\n# github.com/armadaproject/armada/magefiles\nruntime.main_main\u00b7f: function main is undeclared in the main package"
+    },
+    {
+     "repo": "gabehf/Koito",
+     "commit": "a23513a667536d6cbe994cdca75ea40ef1383fe6",
+     "stars": 1275,
+     "created": "2025-05-08",
+     "license": "MIT",
+     "go_lines": 13702,
+     "n_funcs": {
+      "file": 8,
+      "db": 48,
+      "lock": 4
+     },
+     "test_files": 10,
+     "check": "E6 go build failed: : downloading github.com/ncruces/go-strftime v1.0.0\ngo: downloading modernc.org/mathutil v1.7.1\ngo: downloading modernc.org/memory v1.11.0\ngo: downloading github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec\ngithub.com/h2non/bimg: exec: \"pkg-config\": executable file not found in $PATH"
+    },
+    {
+     "repo": "iovisor/kubectl-trace",
+     "commit": "4230edca482415bf905125356ff8603e2676c83b",
+     "stars": 2188,
+     "created": "2018-11-21",
+     "license": "MIT",
+     "go_lines": 4233,
+     "n_funcs": {
+      "file": 4,
+      "db": 0,
+      "lock": 0
+     },
+     "test_files": 11,
+     "check": "E6 go build failed: kend.go:85:123: undefined: RegistryRemotePort\nintegration/kind_backend.go:99:26: undefined: checkRegistryAvailable\nintegration/kind_backend.go:106:59: undefined: RegistryRemotePort\nintegration/minikube_backend.go:30:16: undefined: KubectlTraceSuite\nintegration/kind_backend.go:106:59: too many errors"
+    },
+    {
+     "repo": "clawbench-dev/clawbench",
+     "commit": "ea78ced326df2d607f7a3853b873d048a1e5084c",
+     "stars": 241,
+     "created": "2026-04-24",
+     "license": "MIT",
+     "go_lines": 243768,
+     "n_funcs": {
+      "file": 69,
+      "db": 166,
+      "lock": 850
+     },
+     "test_files": 1101,
+     "check": "E6 go build failed: .0\ngo: downloading github.com/mattn/go-isatty v0.0.20\ngo: downloading modernc.org/mathutil v1.7.1\ngo: downloading modernc.org/memory v1.11.0\ngo: downloading github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec\ninternal/frontend/embed.go:10:12: pattern all:dist: no matching files found"
+    },
+    {
+     "repo": "fzakaria/tabernetes",
+     "commit": "cada77f59c699a97254c080e430f5787c60bb881",
+     "stars": 225,
+     "created": "2026-11-27",
+     "license": "MIT",
+     "go_lines": 5627,
+     "n_funcs": {
+      "file": 4,
+      "db": 0,
+      "lock": 38
+     },
+     "test_files": 17,
+     "check": "E6 go build failed: 27.1\n# github.com/fzakaria/tabernetes/internal/runtime\ninternal/runtime/sandbox.go:250:18: undefined: unix.Setns\ninternal/runtime/sandbox.go:250:47: undefined: unix.CLONE_NEWNET\ninternal/runtime/sandbox.go:258:18: undefined: unix.Setns\ninternal/runtime/sandbox.go:258:45: undefined: unix.CLONE_NEWNET"
+    }
+   ]
+  },
+  "fresh/test/db": {
+   "candidates": 13,
+   "accepted": [
+    {
+     "repo": "chanhui800/Meridian",
+     "commit": "ba080737e884515f99e5f5ea9308405153b5e830",
+     "stars": 99,
+     "created": "2026-08-05",
+     "license": "MIT",
+     "go_lines": 59497,
+     "n_funcs": {
+      "file": 30,
+      "db": 92,
+      "lock": 205
+     },
+     "test_files": 127,
+     "check": "3 packages build, test binaries compile"
+    },
+    {
+     "repo": "context-labs/whip",
+     "commit": "f188b79b52aaa6f8e3dd0b5e9b0f76dfc825a498",
+     "stars": 892,
+     "created": "2026-08-20",
+     "license": "Apache-2.0",
+     "go_lines": 97427,
+     "n_funcs": {
+      "file": 39,
+      "db": 148,
+      "lock": 360
+     },
+     "test_files": 566,
+     "check": "48 packages build, test binaries compile"
+    }
+   ],
+   "rejected": []
+  },
+  "fresh/test/lock": {
+   "candidates": 57,
+   "accepted": [
+    {
+     "repo": "Continuum-AI-Corp/scuttle",
+     "commit": "44b5d16ac5b48636078c0a6a467c7f0511c69947",
+     "stars": 595,
+     "created": "2026-09-23",
+     "license": "Apache-2.0",
+     "go_lines": 1227,
+     "n_funcs": {
+      "file": 0,
+      "db": 0,
+      "lock": 3
+     },
+     "test_files": 12,
+     "check": "2 packages build, test binaries compile"
+    },
+    {
+     "repo": "HBComepass/edubot",
+     "commit": "8c821c104c6ecbb6d5a17a230741eec999d18fe2",
+     "stars": 298,
+     "created": "2026-07-11",
+     "license": "MIT",
+     "go_lines": 3730,
+     "n_funcs": {
+      "file": 0,
+      "db": 0,
+      "lock": 3
+     },
+     "test_files": 4,
+     "check": "4 packages build, test binaries compile"
+    }
+   ],
+   "rejected": [
+    {
+     "repo": "hyperion-cs/appleseum",
+     "commit": "b8094211d144fed708f0eed50735f4298807cca3",
+     "stars": 148,
+     "created": "2026-11-16",
+     "license": "Apache-2.0",
+     "go_lines": 12619,
+     "n_funcs": {
+      "file": 17,
+      "db": 5,
+      "lock": 55
+     },
+     "test_files": 78,
+     "check": "E6 go build failed: manize v1.1.0\ngo: downloading github.com/ncruces/go-strftime v1.1.0\ngo: downloading modernc.org/mathutil v1.7.1\ngo: downloading modernc.org/memory v1.12.1\ngo: downloading github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec\nfrontend/embed.go:8:12: pattern dist: no matching files found"
+    }
+   ]
+  },
+  "fresh/test/file": {
+   "candidates": 44,
+   "accepted": [
+    {
+     "repo": "pax-beehive/paxm",
+     "commit": "0310c767d815d2a12a8dab74381fd828c8b4162c",
+     "stars": 284,
+     "created": "2026-07-09",
+     "license": "Apache-2.0",
+     "go_lines": 27885,
+     "n_funcs": {
+      "file": 26,
+      "db": 12,
+      "lock": 16
+     },
+     "test_files": 56,
+     "check": "42 packages build, test binaries compile"
+    },
+    {
+     "repo": "herliansyah/teledrive",
+     "commit": "b983748013da25708bb057e81eeab24df49e66eb",
+     "stars": 56,
+     "created": "2026-09-10",
+     "license": "MIT",
+     "go_lines": 5913,
+     "n_funcs": {
+      "file": 11,
+      "db": 7,
+      "lock": 8
+     },
+     "test_files": 12,
+     "check": "7 packages build, test binaries compile"
+    }
+   ],
+   "rejected": []
+  },
+  "main/dev/db": {
+   "candidates": 6,
+   "accepted": [
+    {
+     "repo": "shogo82148/go-sql-proxy",
+     "commit": "9c1c7fb17a2e94846dd13c41842c03e9671591dd",
+     "stars": 204,
+     "created": "2015-05-11",
+     "license": "MIT",
+     "go_lines": 2733,
+     "n_funcs": {
+      "file": 0,
+      "db": 3,
+      "lock": 0
+     },
+     "test_files": 10,
+     "check": "1 packages build, test binaries compile"
+    },
+    {
+     "repo": "kenn-io/forge",
+     "commit": "7fad08d0ab8eefce383083534ab43bc108942dfd",
+     "stars": 201,
+     "created": "2026-03-30",
+     "license": "MIT",
+     "go_lines": 256322,
+     "n_funcs": {
+      "file": 30,
+      "db": 53,
+      "lock": 565
+     },
+     "test_files": 1000,
+     "check": "166 packages build, test binaries compile"
+    },
+    {
+     "repo": "guregodevo/memdoor",
+     "commit": "c2f871cb9f72f47f0c2b06aaa2007b5009749eab",
+     "stars": 434,
+     "created": "2026-10-05",
+     "license": "Apache-2.0",
+     "go_lines": 131820,
+     "n_funcs": {
+      "file": 22,
+      "db": 47,
+      "lock": 363
+     },
+     "test_files": 601,
+     "check": "84 packages build, test binaries compile"
+    }
+   ],
+   "rejected": []
+  },
+  "main/dev/lock": {
+   "candidates": 50,
+   "accepted": [
+    {
+     "repo": "kubernetes/cri-api",
+     "commit": "ad47191f3fbf69db212ec8ca48736efb33565d79",
+     "stars": 476,
+     "created": "2019-03-26",
+     "license": "Apache-2.0",
+     "go_lines": 18628,
+     "n_funcs": {
+      "file": 0,
+      "db": 0,
+      "lock": 60
+     },
+     "test_files": 4,
+     "check": "5 packages build, test binaries compile"
+    },
+    {
+     "repo": "bmc-toolbox/bmclib",
+     "commit": "e518f1264bcc88109fc3602de38e26b678bdda9f",
+     "stars": 242,
+     "created": "2018-06-02",
+     "license": "Apache-2.0",
+     "go_lines": 22694,
+     "n_funcs": {
+      "file": 2,
+      "db": 0,
+      "lock": 3
+     },
+     "test_files": 89,
+     "check": "44 packages build, test binaries compile"
+    },
+    {
+     "repo": "AkashRajpurohit/git-sync",
+     "commit": "8e6c792af5647251b2f6ece17aa4fb84c7dd7cbf",
+     "stars": 699,
+     "created": "2024-06-17",
+     "license": "MIT",
+     "go_lines": 2631,
+     "n_funcs": {
+      "file": 0,
+      "db": 0,
+      "lock": 6
+     },
+     "test_files": 6,
+     "check": "17 packages build, test binaries compile"
+    }
+   ],
+   "rejected": []
+  },
+  "main/dev/file": {
+   "candidates": 34,
+   "accepted": [
+    {
+     "repo": "iyashjayesh/monigo",
+     "commit": "f4b75d74089d5d02d22ec8f96719f6751d6cf960",
+     "stars": 413,
+     "created": "2024-08-24",
+     "license": "Apache-2.0",
+     "go_lines": 6642,
+     "n_funcs": {
+      "file": 6,
+      "db": 0,
+      "lock": 41
+     },
+     "test_files": 31,
+     "check": "12 packages build, test binaries compile"
+    },
+    {
+     "repo": "diskfs/go-diskfs",
+     "commit": "8803cc55c9d191475762afbae7aef536718b6fb2",
+     "stars": 709,
+     "created": "2017-10-03",
+     "license": "MIT",
+     "go_lines": 32090,
+     "n_funcs": {
+      "file": 10,
+      "db": 0,
+      "lock": 7
+     },
+     "test_files": 121,
+     "check": "28 packages build, test binaries compile"
+    },
+    {
+     "repo": "knights-analytics/hugot",
+     "commit": "b0da3dea1ceea990c657af40452bcd49a8b195a9",
+     "stars": 668,
+     "created": "2024-01-31",
+     "license": "Apache-2.0",
+     "go_lines": 28227,
+     "n_funcs": {
+      "file": 6,
+      "db": 0,
+      "lock": 14
+     },
+     "test_files": 72,
+     "check": "15 packages build, test binaries compile"
+    }
+   ],
+   "rejected": []
+  }
+ }
+}

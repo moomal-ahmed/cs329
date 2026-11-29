@@ -1,0 +1,145 @@
+file "fd leak" in:title 208
+file "file descriptor leak" in:title 319
+file "file handle leak" in:title 383
+file "unclosed file" in:title 402
+file "close file" in:title 1377
+file "close the file" in:title 1482
+file "file leak" in:title 1750
+file "leaking file" in:title 1750
+db "rows.Close" in:title 1809
+db "close rows" in:title 2135
+db "rows leak" in:title 2165
+db "connection leak" in:title 2749
+db "transaction leak" in:title 2776
+db "missing rollback" in:title 2816
+db "rollback" leak in:title 2841
+db "stmt leak" in:title 2845
+db "statement leak" in:title 2866
+db "tx leak" in:title 2885
+lock "missing unlock" in:title 2967
+lock "forgot to unlock" in:title 2967
+lock "unlock" leak in:title 2976
+lock "deadlock" fix in:title 3974
+lock "data race" fix in:title 4968
+lock "double lock" in:title 5064
+file 1 elastic/go-sysinfo 254 fix: do not leak darwin provider file to other oses
+file 2 cilium/ebpf 732 sys: add fd leak tracing instrumentation
+lock 1 go-gitea/gitea 36526 fix(packages/container): data race when uploading container blobs conc
+file 3 cilium/cilium 41366 Fix policy debug logging fd leak
+db 1 vitessio/vitess 17807 Fix a potential connection pool leak.
+db 2 quic-go/quic-go 4852 fix memory leak on connection ID rotation when closing connection
+lock 2 apache/dubbo-getty 142 Fix client shutdown deadlock
+file 4 kube-burner/kube-burner 1118 Fix file descriptor leak by closing workload reader
+db 3 cubefs/cubefs 2715 fix(client): to avoid connection leak: in function tryInitExtentHandle
+lock 3 GreenmaskIO/greenmask 523 fix(dump): data race in async transformation windows
+lock 4 ConduitIO/conduit 3200 fix(valuecorrectness): reap runtime goroutine and fix v2 shutdown dead
+lock 5 XTLS/Xray-core 7089 XDNS finalmask: Fix resolver close deadlock and socket leaks
+db 4 pingcap/tidb 65492 session: fix memory leak when sessions close after ANALYZE statements
+file 5 mikefarah/yq 2808 Close input files after processing each one (#2796)
+lock 6 simonepelosi/vibez 262 fix(tui): prevent interactive login from deadlocking
+file 6 DataDog/datadog-agent 15896 Handle the return value of `Close()` for writtable files and forces wr
+db 5 vitessio/vitess 21217 [release-23.0] VTTablet: Discard the pooled connection after CALL so p
+file 7 dagger/dagger 7086 fix: close files in the PersistentPreRunE func
+lock 7 openziti/ziti 4616 [Backport-1.6] Stop posture data updates deadlocking the controller da
+lock 8 bruin-data/bruin 2775 fix(mssql): retry deadlock victims without changing MERGE execution
+file 8 thomaspoignant/go-feature-flag 5653 fix(exporter): close file descriptors per-iteration and clean temp dir
+lock 9 DataDog/datadog-agent 54645 fix: avoid data race in grpclog.SetLogger on otelcol collector start
+db 6 ClickHouse/clickhouse-go 1833 fix: close connections leaked during pool shutdown (#1831)
+file 9 hauler-dev/hauler 863 fixed presigned url leaks with files and hauls (backport #859)
+file 10 equationzhao/g 357 fix: close checksum file on ReadAll failure
+file 11 tailscale/tailcat 69 tailcat, cmd/tailcat: stop drop boxes leaking file existence, add :wo+
+lock 10 iotaledger/wasp-legacy 1222 Fix missing mutex unlock
+file 12 siderolabs/talos 9413 fix: prevent file descriptors leaks to child processes
+db 7 cloudfoundry/gorouter 333 Fix memory leak when connections are prematurely closed on the client…
+lock 11 SurgeDM/Surge 577 fix(concurrent): fix data race on ActiveTask fields by acquiring activ
+file 13 jaegertracing/jaeger 8884 Fix Windows test cleanup failure: close output/error log file handles
+file 14 meshery/meshery 22438 [mesheryctl] Fix file descriptor leak in model init
+lock 12 hatchet-dev/hatchet 5337 fix(engine): deadlocks on mark tasks as acked
+db 8 docker/buildx 1776 docker: fix connection leak on features check
+file 15 kubeovn/kube-ovn 6741 fix(daemon): close netns handles to prevent fd leaks
+file 16 cilium/ebpf 1651 pin: fix a bunch of fd leaks in tests
+file 17 anyproto/any-sync 707 net/transport: fix yamux dial fd-reuse race (H1) and outgoing sub-stre
+db 9 traefik/traefik 14144 Fix backend connection leak for NTLM and Kerberos authentication
+db 10 vavallee/bindery 3076 fix(web): survive empty rollback previews and 404 missing assets
+file 18 Project-HAMi/HAMi 2245 fix(device,plugin): stop MIG usage corruption and fd leak
+db 11 googleapis/mcp-toolbox 757 fix(tools/mysqlexecutesql): Handle nil panic and connection leak in In
+lock 13 jesseduffield/lazygit 5777 Fix data race with status string
+file 19 terramate-io/terramate 920 fix: file descriptor leak in the configuration tree load
+file 20 go-gitea/gitea 30262 fix: close file in the Upload func
+lock 14 lxc/incus 4532 Fix/network and storage create deadlock
+lock 15 vmware/govmomi 4179 vcsim: Fix PropertyCollector.Filter data race
+file 21 siderolabs/talos 12027 fix: file leak in reading cgroups
+db 12 pion/dtls 1081 Fix packet connection leak
+lock 16 VictoriaMetrics/VictoriaMetrics 11578 app/vmagent/remotewrite: fix a data race when sending HTTP requests
+lock 17 kubernetes/kubernetes 143179 Fix data race in fakeVolumeHost.GetNodeLabels
+file 22 cosmos/cosmos-sdk 12750 fix: cosmovisor: fix (*Config.SetCurrentUpgrade file leak on failed JS
+lock 18 matrixorigin/matrixone 30901 fix(moerr): return MySQL deadlock retry identity
+lock 19 grafana/alloy 7632 fix(logging): Fix deadlock in deferred handler when creating loggers c
+file 23 skupperproject/skupper 1413 Stop leaking file descriptors in podman controller
+file 24 pingcap/tidb 72417 stmtsummary: surface logger init failures, drop leaked time-excluded F
+lock 20 cri-o/cri-o 10545 [release-1.35] OCPBUGS-134484: server: fix CRI-O shutdown deadlock by 
+file 25 perber/leafwiki 622 Fix file descriptor leak in zip extraction loop
+lock 21 containers/image 2643 Fix a missing s.lock.Unlock() on an error path
+file 26 chainguard-dev/apko 2555 apk: clean up temp files left by failed fetches, and stop tests leakin
+file 27 apache/iceberg-go 799 fix(table): AddFiles: close file after usage and parallelize
+file 28 dolthub/go-mysql-server 3888 Fix LOAD_FILE directory handle leaks
+db 13 helm/helm 31982 [v3 backport] Fix rollback for missing resources (31412)
+db 14 apache/pulsar-client-go 716 Fix closed connection leak
+file 29 argoproj/argo-cd 17659 fix: prevent leak of files to /dev/shm in corner cases (#17658)
+lock 22 vllm-project/aibrix 2728 [Bug] Fix data race and stale snapshots in utils.Registry
+file 30 etcd-io/etcd 21766 wal: close files on Open and Create error paths
+lock 23 flyteorg/flyte 7946 fix(flyteidl): auth interceptor CondWait deadlock on failed token refr
+lock 24 werf/lockgate 49 fix(file_lock): avoid deadlock when lock acquired at timeout boundary
+lock 25 DataDog/datadog-agent 54916 fix(otelcol/metricsclient): fix data race on StatsdClientWrapper.deleg
+file 31 segmentio/stats 176 procstats: bump taskstats and fix file handle leak
+file 32 podman-container-tools/podman 28741 Fix file descriptor leaks in remote import, save, and checkpoint opera
+db 15 longhorn/longhorn-manager 1381 grpc-proxy: connection leak when failed to backup
+db 16 ceph/ceph-csi 6440 rbd: Fix connection leak when a non-nil volume is returned (backport #
+lock 26 microsoft/typescript-go 4542 Fix data race in `snapshotFSBuilder.GetAccessibleEntries()`
+file 33 floatpane/matcha 1336 fix(update): check file close errors
+file 34 kubevirt/kubevirt 18400 virt-exportproxy: fix backend connection FD leak and inherit backend T
+lock 27 guacsec/guac 3324 fix: resolves deadlock issue in the artifacts table
+lock 28 charmbracelet/bubbletea 1806 fix: prevent signal goroutine deadlock on shutdown
+lock 29 prometheus/prometheus 14103 tsdb/index/postings: fix missing lock unlock
+db 17 apache/devlake 4274 fix: close pg conn after rows
+file 35 oxia-db/oxia 1230 fix: close read-only WAL file on mmap error
+lock 30 mainplane-ai/mainplane 169 harness: fix deadlock when one session is deleted twice at once
+db 18 gastownhall/gascity 6768 fix(reconciler): keep killed and dormant rows out of the dead-runtime 
+file 36 kubernetes/minikube 23756 lock: Fix file descriptor leak and log message in AppendToFile
+lock 31 letsencrypt/boulder 7272 semaphore: add missing mutex unlock
+file 37 anatol/smart.go 4 Fix/file descriptor leak
+file 38 asheshgoplani/agent-deck 931 fix(mcppool): v1.9.0 release blocker — close FD leak + race in HTTPSer
+lock 32 kube-vip/kube-vip 1716 fix(debouncer): prevent deadlock when forwarding to a terminating obje
+lock 33 open-telemetry/opentelemetry-collector-contrib 53463 [pkg/ottl] Fix data race in StandardFunctionGetter.Get
+lock 34 gvisor/gvisor 14009 Fix data race on t.tg.exitStatus in runExitMain
+lock 35 redis/rueidis 1012 fix: data race on authTimer between constructor and timer callback
+lock 36 argoproj/argo-cd 30396 fix(exec): fix data race on output buffers when a command times out
+file 39 grafana-cold-storage/agent 2810 loki.source.file: fix tailer goroutine leak
+file 40 akuity/kargo 6640 chore(backport release-1.11): fix(tar_extractor): log closeErr instead
+lock 37 kubernetes-sigs/controller-runtime 3602 [release-0.24] 🐛 priorityqueue: fix data race on []*item in logState
+lock 38 openGemini/openGemini 957 fix: guard StringDict corpusIndexes access to fix data race
+db 19 ceph/ceph-csi 6432 rbd: Fix connection leak when a non-nil volume is returned
+db 20 actiontech/sqle 2538 add new funtion to fix connection leak issue
+lock 39 quic-go/quic-go 6297 fix data race on the peer's transport parameters during 0-RTT
+lock 40 hajimehoshi/ebiten 3639 internal/glfw: bug fix: a data race in handleToWindow on Windows
+db 21 XTLS/Xray-core 3718 Fix data leak between mux.cool connections
+db 22 apache/devlake 4275 fix: close pg conn after rows
+db 23 go-gorm/gorm 7798 Fix potential rows leak on panic by deferring rows.Close()
+db 24 nats-io/nats.go 2166 [FIXED] Messages iterator goroutines leak after connection is closed
+db 25 osrg/gobgp 3223 server/fsm: Fix connection leak in connectLoop on context cancellation
+db 26 33cn/chain33 1381 fix(coins): add missing ExecDelLocal_Genesis to rollback genesis recei
+db 27 rilldata/rill 9711 Fix leak of `model_partitions` catalog rows when deleting a partitione
+db 28 kubernetes-sigs/external-dns 6279 fix(webhook): connection pool leaks, stuck goroutines on server hang, 
+db 29 docker/docker-agent 3633 Fix leak connections when fetching JWT token
+db 30 opencontainers/runc 4796 libcontainer: close seccomp agent connection to prevent resource leaks
+db 31 cloudwego/netpoll 155 fix: avoid memory leak when connection not close
+db 32 acorn-io/runtime 859 Don't leak idle connections
+db 33 argoproj/argo-cd 26006 fix: close response body on error paths to prevent connection leak (ch
+db 34 semaphoreui/semaphore 4018 fix(runners): leaks TCP connections
+db 35 riverqueue/river 1147 Fix connection pool leak in Listener.Connect on afterConnectExec failu
+db 36 zerodha/dungbeetle 80 fix: remove dead Stmt branch, fix prepare resource leak, fix errors.Is
+db 37 matrix-org/dendrite 3372 Fix media DB possibly leaking connections
+db 38 pingcap/tidb 46065 executor: Fix coroutine leak after kill remote connection (#46035)
+db 39 TheThingsNetwork/lorawan-stack 6371 Close database information rows
+db 40 longhorn/longhorn-manager 1298 Fix BackingImageManager version request leaked grpc connection
+pairs {'file': 40, 'db': 40, 'lock': 40} rejected 468

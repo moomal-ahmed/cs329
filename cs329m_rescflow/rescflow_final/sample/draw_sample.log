@@ -1,0 +1,88 @@
+main/test {'db': (100, 609, 40), 'lock': (100, 10175, 201), 'file': (100, 1660, 171)}
+main/dev {'db': (25, 139, 8), 'lock': (25, 3777, 55), 'file': (25, 396, 47)}
+fresh/test {'db': (30, 662, 15), 'lock': (30, 5306, 59), 'file': (30, 831, 49)}
+main test db clawbench-dev/clawbench False E6 go build failed: .0
+go: downloading github.com/mattn/go-isatty v0.0.20
+go: downloading modernc.org/mathutil v1.7.1
+go
+main test db k1LoW/tbls True 36 packages build, test binaries compile
+main test db OdyseeTeam/chainquery False E6 go build failed: ord--Fall-2026-CS-329-cs329-cs329m-rescflow/c31f43a3-a041-4873-9148-b88c5df8d2df/scratchpad/build/mo
+main test db vardius/go-api-boilerplate True 43 packages build, test binaries compile
+main test db ent/ent True 33 packages build, test binaries compile
+main test db vibe-coding-labs/JoyCode2Api True 11 packages build, test binaries compile
+main test db originaleric/digcrawl True 59 packages build, test binaries compile
+main test db prebid/prebid-server True 382 packages build, test binaries compile
+main test db GoSimplicity/AI-CloudOps True 82 packages build, test binaries compile
+main test db wgpsec/redc False E6 go build failed: mal v1.4.0
+go: downloading golang.org/x/xerrors v0.0.0-20200804184101-5ec99f83aff1
+go: downloading g
+main test db opentokenz/mcpx True 40 packages build, test binaries compile
+main test lock clawbench-dev/clawbench False E6 go build failed: .0
+go: downloading github.com/mattn/go-isatty v0.0.20
+go: downloading modernc.org/mathutil v1.7.1
+go
+main test lock cep21/circuit True 13 packages build, test binaries compile
+main test lock go-telegram/bot True 23 packages build, test binaries compile
+main test lock flashbots/mempool-dumpster True 13 packages build, test binaries compile
+main test lock horizoncd/horizon True 338 packages build, test binaries compile
+main test lock dataiku/kiji-proxy False E6 go build failed: ink-1002764941/000018.o -lresolv -O2 -g -ltokenizers -ldl -lm -lstdc++ -O2 -g -ldl -framework CoreFo
+main test lock pterodactyl/wings False E6 go build failed: /ufs/fs_unix.go:892:17: undefined: unix.RESOLVE_BENEATH
+internal/ufs/walk_unix.go:231:19: undefined:
+main test lock cloud-ru-tech/guardrails-llm-filter True 63 packages build, test binaries compile
+main test lock pires/go-proxyproto True 11 packages build, test binaries compile
+main test lock fluxcd/source-controller True 31 packages build, test binaries compile
+main test lock luthermonson/go-proxmox True 14 packages build, test binaries compile
+main test file dataiku/kiji-proxy False E6 go build failed: ink-1002764941/000018.o -lresolv -O2 -g -ltokenizers -ldl -lm -lstdc++ -O2 -g -ldl -framework CoreFo
+main test file helmfile/helmfile True 33 packages build, test binaries compile
+main test file kubernetes-sigs/agent-sandbox True 75 packages build, test binaries compile
+main test file container2wasm/container2wasm False E6 go build failed: init/main.go:243:21: undefined: syscall.Mount
+cmd/init/main.go:255:21: undefined: syscall.Mount
+cmd/
+main test file armadaproject/armada False E6 go build failed: .6.4
+go: downloading github.com/klauspost/cpuid/v2 v2.4.0
+go: downloading github.com/ardielle/ardiel
+main test file flopp/go-staticmaps True 7 packages build, test binaries compile
+main test file gabehf/Koito False E6 go build failed: : downloading github.com/ncruces/go-strftime v1.0.0
+go: downloading modernc.org/mathutil v1.7.1
+go: 
+main test file iovisor/kubectl-trace False E6 go build failed: kend.go:85:123: undefined: RegistryRemotePort
+integration/kind_backend.go:99:26: undefined: checkReg
+main test file rshdhere/commit-skill True 19 packages build, test binaries compile
+main test file kubernetes/client-go True 392 packages build, test binaries compile
+main test file honwee/mynah True 53 packages build, test binaries compile
+main test file clawbench-dev/clawbench False E6 go build failed: .0
+go: downloading github.com/mattn/go-isatty v0.0.20
+go: downloading modernc.org/mathutil v1.7.1
+go
+main test file fzakaria/tabernetes False E6 go build failed: 27.1
+# github.com/fzakaria/tabernetes/internal/runtime
+internal/runtime/sandbox.go:250:18: undefined
+main test file liweiyi88/onedump True 26 packages build, test binaries compile
+main test file tokencanopy/e2a True 69 packages build, test binaries compile
+fresh test db chanhui800/Meridian True 3 packages build, test binaries compile
+fresh test db context-labs/whip True 48 packages build, test binaries compile
+fresh test lock hyperion-cs/appleseum False E6 go build failed: manize v1.1.0
+go: downloading github.com/ncruces/go-strftime v1.1.0
+go: downloading modernc.org/math
+fresh test lock Continuum-AI-Corp/scuttle True 2 packages build, test binaries compile
+fresh test lock HBComepass/edubot True 4 packages build, test binaries compile
+fresh test file pax-beehive/paxm True 42 packages build, test binaries compile
+fresh test file herliansyah/teledrive True 7 packages build, test binaries compile
+main dev db shogo82148/go-sql-proxy True 1 packages build, test binaries compile
+main dev db kenn-io/forge True 166 packages build, test binaries compile
+main dev db guregodevo/memdoor True 84 packages build, test binaries compile
+main dev lock kubernetes/cri-api True 5 packages build, test binaries compile
+main dev lock bmc-toolbox/bmclib True 44 packages build, test binaries compile
+main dev lock AkashRajpurohit/git-sync True 17 packages build, test binaries compile
+main dev file iyashjayesh/monigo True 12 packages build, test binaries compile
+main dev file diskfs/go-diskfs True 28 packages build, test binaries compile
+main dev file knights-analytics/hugot True 15 packages build, test binaries compile
+main/test/db accepted 8 of 11 tried
+main/test/lock accepted 8 of 11 tried
+main/test/file accepted 8 of 15 tried
+fresh/test/db accepted 2 of 2 tried
+fresh/test/lock accepted 2 of 3 tried
+fresh/test/file accepted 2 of 2 tried
+main/dev/db accepted 3 of 3 tried
+main/dev/lock accepted 3 of 3 tried
+main/dev/file accepted 3 of 3 tried

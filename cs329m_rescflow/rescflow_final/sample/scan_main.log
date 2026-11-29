@@ -1,0 +1,428 @@
+0 nsf/godit True {'file': 3, 'db': 0, 'lock': 0} {'file': 0, 'db': 0, 'lock': 0}
+1 ibm-messaging/mq-container True {'file': 7, 'db': 0, 'lock': 11} {'file': 1, 'db': 0, 'lock': 1}
+2 packyme/privacy-filter False E5 no file/db/lock functions {'file': 1, 'db': 0, 'lock': 1}
+3 joewalnes/websocketd False E5 no file/db/lock functions {'file': 1, 'db': 0, 'lock': 1}
+4 gin-contrib/static False E4 122 Go lines outside 500..300000 {'file': 1, 'db': 0, 'lock': 1}
+5 larksuite/oapi-sdk-go False E4 730217 Go lines outside 500..300000 {'file': 1, 'db': 0, 'lock': 1}
+6 grpc-ecosystem/go-grpc-middleware True {'file': 0, 'db': 0, 'lock': 5} {'file': 1, 'db': 0, 'lock': 2}
+7 flopp/go-staticmaps True {'file': 3, 'db': 0, 'lock': 0} {'file': 2, 'db': 0, 'lock': 2}
+8 bits-and-blooms/bloom False E5 no file/db/lock functions {'file': 2, 'db': 0, 'lock': 2}
+9 OdyseeTeam/chainquery True {'file': 1, 'db': 4, 'lock': 18} {'file': 3, 'db': 1, 'lock': 3}
+10 AkashRajpurohit/git-sync True {'file': 0, 'db': 0, 'lock': 6} {'file': 3, 'db': 1, 'lock': 3}
+11 pingcap/failpoint True {'file': 2, 'db': 0, 'lock': 15} {'file': 4, 'db': 1, 'lock': 4}
+12 noriah/catnip True {'file': 1, 'db': 0, 'lock': 7} {'file': 4, 'db': 1, 'lock': 4}
+13 aws/session-manager-plugin False E2 no go.mod at repo root {'file': 4, 'db': 1, 'lock': 4}
+14 spidernet-io/egressgateway True {'file': 2, 'db': 0, 'lock': 1} {'file': 5, 'db': 1, 'lock': 5}
+15 cep21/circuit True {'file': 0, 'db': 0, 'lock': 35} {'file': 5, 'db': 1, 'lock': 6}
+16 looplab/eventhorizon True {'file': 0, 'db': 0, 'lock': 67} {'file': 5, 'db': 1, 'lock': 7}
+17 etcd-io/etcd True {'file': 5, 'db': 0, 'lock': 3} {'file': 6, 'db': 1, 'lock': 8}
+18 originaleric/digcrawl True {'file': 48, 'db': 13, 'lock': 129} {'file': 7, 'db': 2, 'lock': 9}
+19 moby/swarmkit True {'file': 1, 'db': 0, 'lock': 259} {'file': 8, 'db': 2, 'lock': 10}
+20 flashbots/mempool-dumpster True {'file': 7, 'db': 0, 'lock': 19} {'file': 9, 'db': 2, 'lock': 11}
+21 gookit/slog True {'file': 0, 'db': 0, 'lock': 6} {'file': 9, 'db': 2, 'lock': 12}
+22 cedar-policy/cedar-go False E5 no file/db/lock functions {'file': 9, 'db': 2, 'lock': 12}
+23 nghyane/launchdock True {'file': 3, 'db': 0, 'lock': 11} {'file': 10, 'db': 2, 'lock': 13}
+24 cometbft/cometbft True {'file': 19, 'db': 2, 'lock': 181} {'file': 11, 'db': 3, 'lock': 14}
+25 flant/addon-operator True {'file': 3, 'db': 0, 'lock': 100} {'file': 11, 'db': 3, 'lock': 14}
+26 ghettovoice/gosip True {'file': 0, 'db': 0, 'lock': 108} {'file': 11, 'db': 3, 'lock': 14}
+27 frida/frida-go False E5 no file/db/lock functions {'file': 11, 'db': 3, 'lock': 14}
+28 cortexproject/cortex False E1 repo larger than 300 MB {'file': 11, 'db': 3, 'lock': 14}
+29 srl-labs/containerlab True {'file': 37, 'db': 0, 'lock': 161} {'file': 12, 'db': 3, 'lock': 15}
+30 golang-jwt/jwt True {'file': 1, 'db': 0, 'lock': 3} {'file': 13, 'db': 3, 'lock': 16}
+31 cloud-ru-tech/guardrails-llm-filter True {'file': 0, 'db': 0, 'lock': 19} {'file': 13, 'db': 3, 'lock': 17}
+32 Noooste/azuretls-client True {'file': 0, 'db': 0, 'lock': 23} {'file': 13, 'db': 3, 'lock': 17}
+33 kenn-io/forge True {'file': 30, 'db': 53, 'lock': 565} {'file': 13, 'db': 3, 'lock': 17}
+34 chen3feng/stl4go False E5 no file/db/lock functions {'file': 13, 'db': 3, 'lock': 17}
+35 CovenantSQL/GNTE False E3 no test files {'file': 13, 'db': 3, 'lock': 17}
+36 karol-broda/snitch True {'file': 10, 'db': 0, 'lock': 7} {'file': 14, 'db': 3, 'lock': 18}
+37 nats-io/nack True {'file': 1, 'db': 0, 'lock': 10} {'file': 15, 'db': 3, 'lock': 19}
+38 DokiDoki1103/tikuAdapter True {'file': 1, 'db': 0, 'lock': 3} {'file': 16, 'db': 3, 'lock': 20}
+39 project-copacetic/copacetic True {'file': 16, 'db': 0, 'lock': 12} {'file': 17, 'db': 3, 'lock': 21}
+40 omniscale/imposm3 True {'file': 8, 'db': 5, 'lock': 19} {'file': 18, 'db': 4, 'lock': 22}
+41 liweiyi88/onedump True {'file': 15, 'db': 6, 'lock': 7} {'file': 19, 'db': 5, 'lock': 23}
+42 pkg/errors False E2 no go.mod at repo root {'file': 19, 'db': 5, 'lock': 23}
+43 hangulize/hangulize True {'file': 3, 'db': 0, 'lock': 0} {'file': 20, 'db': 5, 'lock': 23}
+44 hbollon/go-edlib False E5 no file/db/lock functions {'file': 20, 'db': 5, 'lock': 23}
+45 opentokenz/mcpx True {'file': 15, 'db': 31, 'lock': 70} {'file': 21, 'db': 6, 'lock': 24}
+46 goplus/xgo True {'file': 4, 'db': 0, 'lock': 12} {'file': 22, 'db': 6, 'lock': 25}
+47 emersion/go-imap True {'file': 0, 'db': 0, 'lock': 45} {'file': 22, 'db': 6, 'lock': 26}
+48 armadaproject/armada True {'file': 13, 'db': 1, 'lock': 133} {'file': 23, 'db': 7, 'lock': 27}
+49 elazarl/goproxy True {'file': 0, 'db': 0, 'lock': 12} {'file': 23, 'db': 7, 'lock': 28}
+50 micromdm/scep True {'file': 11, 'db': 0, 'lock': 5} {'file': 24, 'db': 7, 'lock': 29}
+51 golang/snappy False E5 no file/db/lock functions {'file': 24, 'db': 7, 'lock': 29}
+52 a-h/templ True {'file': 6, 'db': 0, 'lock': 39} {'file': 25, 'db': 7, 'lock': 30}
+53 gojue/ecaptureQ True {'file': 6, 'db': 0, 'lock': 25} {'file': 25, 'db': 7, 'lock': 30}
+54 openbao/openbao False E1 repo larger than 300 MB {'file': 25, 'db': 7, 'lock': 30}
+55 KubeElasti/KubeElasti False E2 no go.mod at repo root {'file': 25, 'db': 7, 'lock': 30}
+56 kubernetes-sigs/agent-sandbox True {'file': 7, 'db': 0, 'lock': 142} {'file': 26, 'db': 7, 'lock': 31}
+57 tus/tusd True {'file': 10, 'db': 0, 'lock': 7} {'file': 27, 'db': 7, 'lock': 32}
+58 emicklei/go-restful True {'file': 0, 'db': 0, 'lock': 9} {'file': 27, 'db': 7, 'lock': 33}
+59 kubernetes/cri-api True {'file': 0, 'db': 0, 'lock': 60} {'file': 27, 'db': 7, 'lock': 33}
+60 go-gorm/datatypes True {'file': 0, 'db': 0, 'lock': 1} {'file': 27, 'db': 7, 'lock': 34}
+61 opsre/cloud_dns_exporter False E3 no test files {'file': 27, 'db': 7, 'lock': 34}
+62 timescale/timescaledb-parallel-copy True {'file': 1, 'db': 1, 'lock': 1} {'file': 27, 'db': 7, 'lock': 34}
+63 mholt/acmez True {'file': 0, 'db': 0, 'lock': 7} {'file': 27, 'db': 7, 'lock': 35}
+64 knights-analytics/hugot True {'file': 6, 'db': 0, 'lock': 14} {'file': 27, 'db': 7, 'lock': 35}
+65 yjjnls/awesome-blockchain False E2 no go.mod at repo root {'file': 27, 'db': 7, 'lock': 35}
+66 clidey/whodb False E2 no go.mod at repo root {'file': 27, 'db': 7, 'lock': 35}
+67 lightningnetwork/lightning-onion True {'file': 0, 'db': 0, 'lock': 1} {'file': 27, 'db': 7, 'lock': 36}
+68 s0rg/crawley False E5 no file/db/lock functions {'file': 27, 'db': 7, 'lock': 36}
+69 libdns/libdns False E5 no file/db/lock functions {'file': 27, 'db': 7, 'lock': 36}
+70 one2nc/cloudlens True {'file': 4, 'db': 0, 'lock': 39} {'file': 28, 'db': 7, 'lock': 37}
+71 Google-Health-API/google-health-cli True {'file': 1, 'db': 0, 'lock': 4} {'file': 29, 'db': 7, 'lock': 38}
+72 ChristofferNissen/helmper True {'file': 3, 'db': 0, 'lock': 2} {'file': 30, 'db': 7, 'lock': 39}
+73 actiontech/sqle True {'file': 5, 'db': 40, 'lock': 30} {'file': 31, 'db': 8, 'lock': 40}
+74 openfaas/of-watchdog False E5 no file/db/lock functions {'file': 31, 'db': 8, 'lock': 40}
+75 gookit/color True {'file': 1, 'db': 0, 'lock': 0} {'file': 32, 'db': 8, 'lock': 40}
+76 harryzcy/mailbox False E5 no file/db/lock functions {'file': 32, 'db': 8, 'lock': 40}
+77 fujiwara/lambroll True {'file': 6, 'db': 0, 'lock': 0} {'file': 32, 'db': 8, 'lock': 40}
+78 go-faster/jx True {'file': 1, 'db': 0, 'lock': 0} {'file': 33, 'db': 8, 'lock': 40}
+79 boringtools/git-alerts False E3 no test files {'file': 33, 'db': 8, 'lock': 40}
+80 agntcy/oasf False E2 no go.mod at repo root {'file': 33, 'db': 8, 'lock': 40}
+81 mudler/LocalAI False E4 676163 Go lines outside 500..300000 {'file': 33, 'db': 8, 'lock': 40}
+82 dapr/go-sdk True {'file': 0, 'db': 0, 'lock': 21} {'file': 33, 'db': 8, 'lock': 41}
+83 duaraghav8/dockershrink True {'file': 1, 'db': 0, 'lock': 0} {'file': 33, 'db': 8, 'lock': 41}
+84 jlelse/GoBlog True {'file': 9, 'db': 22, 'lock': 19} {'file': 33, 'db': 8, 'lock': 41}
+85 mukulmantosh/awesome-goland False E2 no go.mod at repo root {'file': 33, 'db': 8, 'lock': 41}
+86 0xjuanma/golazo True {'file': 1, 'db': 0, 'lock': 27} {'file': 34, 'db': 8, 'lock': 42}
+87 containers/prometheus-podman-exporter True {'file': 0, 'db': 0, 'lock': 7} {'file': 34, 'db': 8, 'lock': 43}
+88 umputun/reproxy True {'file': 1, 'db': 0, 'lock': 26} {'file': 35, 'db': 8, 'lock': 44}
+89 6tail/lunar-go True {'file': 0, 'db': 0, 'lock': 1} {'file': 35, 'db': 8, 'lock': 45}
+90 BeyondXinXin/nixvis True {'file': 4, 'db': 2, 'lock': 7} {'file': 36, 'db': 9, 'lock': 46}
+91 fwdcloudsec/granted True {'file': 19, 'db': 0, 'lock': 1} {'file': 37, 'db': 9, 'lock': 47}
+92 blevesearch/vellum True {'file': 1, 'db': 0, 'lock': 0} {'file': 38, 'db': 9, 'lock': 47}
+93 adrg/strutil False E5 no file/db/lock functions {'file': 38, 'db': 9, 'lock': 47}
+94 go-telegram/bot True {'file': 0, 'db': 0, 'lock': 8} {'file': 38, 'db': 9, 'lock': 48}
+95 safebucket/safebucket True {'file': 0, 'db': 0, 'lock': 12} {'file': 38, 'db': 9, 'lock': 49}
+96 bhope/hedge True {'file': 0, 'db': 0, 'lock': 7} {'file': 38, 'db': 9, 'lock': 50}
+97 geofffranks/spruce True {'file': 1, 'db': 0, 'lock': 0} {'file': 38, 'db': 9, 'lock': 50}
+98 Consensys-Incorporated/gnark True {'file': 7, 'db': 0, 'lock': 15} {'file': 38, 'db': 9, 'lock': 50}
+99 getAlby/hub True {'file': 4, 'db': 0, 'lock': 29} {'file': 39, 'db': 9, 'lock': 51}
+100 timebertt/kubernetes-controller-sharding False E5 no file/db/lock functions {'file': 39, 'db': 9, 'lock': 51}
+101 TeaEntityLab/fpGo True {'file': 1, 'db': 0, 'lock': 17} {'file': 40, 'db': 9, 'lock': 52}
+102 tokencanopy/e2a True {'file': 5, 'db': 0, 'lock': 60} {'file': 41, 'db': 9, 'lock': 53}
+103 DataDog/datadog-agent False E1 repo larger than 300 MB {'file': 41, 'db': 9, 'lock': 53}
+104 SolarLune/tetra3d False E5 no file/db/lock functions {'file': 41, 'db': 9, 'lock': 53}
+105 dolthub/dolt False E2 no go.mod at repo root {'file': 41, 'db': 9, 'lock': 53}
+106 kubernetes-sigs/cri-tools True {'file': 6, 'db': 0, 'lock': 25} {'file': 42, 'db': 9, 'lock': 54}
+107 pete911/certinfo False E5 no file/db/lock functions {'file': 42, 'db': 9, 'lock': 54}
+108 klauspost/pgzip True {'file': 0, 'db': 0, 'lock': 6} {'file': 42, 'db': 9, 'lock': 55}
+109 magodo/pipeform True {'file': 2, 'db': 0, 'lock': 0} {'file': 43, 'db': 9, 'lock': 55}
+110 DataDog/watermarkpodautoscaler True {'file': 1, 'db': 0, 'lock': 2} {'file': 44, 'db': 9, 'lock': 56}
+111 turbolytics/sql-flow True {'file': 8, 'db': 1, 'lock': 177} {'file': 44, 'db': 9, 'lock': 56}
+112 containernetworking/plugins True {'file': 5, 'db': 0, 'lock': 3} {'file': 45, 'db': 9, 'lock': 57}
+113 temporalio/temporal False E4 439734 Go lines outside 500..300000 {'file': 45, 'db': 9, 'lock': 57}
+114 libp2p/go-libp2p True {'file': 1, 'db': 0, 'lock': 397} {'file': 46, 'db': 9, 'lock': 58}
+115 CosmWasm/wasmd False E5 no file/db/lock functions {'file': 46, 'db': 9, 'lock': 58}
+116 Altinity/clickhouse-operator True {'file': 0, 'db': 3, 'lock': 52} {'file': 46, 'db': 10, 'lock': 59}
+117 gabehf/Koito True {'file': 8, 'db': 48, 'lock': 4} {'file': 47, 'db': 11, 'lock': 60}
+118 cloudwego/netpoll True {'file': 0, 'db': 0, 'lock': 31} {'file': 47, 'db': 11, 'lock': 61}
+119 kubernetes/client-go True {'file': 8, 'db': 0, 'lock': 256} {'file': 48, 'db': 11, 'lock': 62}
+120 shogo82148/go-sql-proxy True {'file': 0, 'db': 3, 'lock': 0} {'file': 48, 'db': 11, 'lock': 62}
+121 ent/ent True {'file': 2, 'db': 13, 'lock': 0} {'file': 49, 'db': 12, 'lock': 62}
+122 guregodevo/memdoor True {'file': 22, 'db': 47, 'lock': 363} {'file': 49, 'db': 12, 'lock': 62}
+123 fzakaria/tabernetes True {'file': 4, 'db': 0, 'lock': 38} {'file': 50, 'db': 12, 'lock': 63}
+124 pulumi/pulumi-terraform-bridge True {'file': 16, 'db': 0, 'lock': 46} {'file': 51, 'db': 12, 'lock': 64}
+125 BenedictKing/ccx False E2 no go.mod at repo root {'file': 51, 'db': 12, 'lock': 64}
+126 hashicorp/terraform-mcp-server True {'file': 2, 'db': 0, 'lock': 7} {'file': 52, 'db': 12, 'lock': 65}
+127 openai/openai-cli True {'file': 50, 'db': 0, 'lock': 114} {'file': 53, 'db': 12, 'lock': 66}
+128 unxed/f4 False E4 303487 Go lines outside 500..300000 {'file': 53, 'db': 12, 'lock': 66}
+129 mailgun/holster True {'file': 0, 'db': 0, 'lock': 65} {'file': 53, 'db': 12, 'lock': 67}
+130 openilink/openilink-hub True {'file': 1, 'db': 7, 'lock': 81} {'file': 54, 'db': 13, 'lock': 68}
+131 suzuki-shunsuke/ghalint True {'file': 4, 'db': 0, 'lock': 0} {'file': 55, 'db': 13, 'lock': 68}
+132 lacion/cookiecutter-golang False E2 no go.mod at repo root {'file': 55, 'db': 13, 'lock': 68}
+133 rodrigo-brito/gocity False E5 no file/db/lock functions {'file': 55, 'db': 13, 'lock': 68}
+134 grafana/grafana-kiosk False E5 no file/db/lock functions {'file': 55, 'db': 13, 'lock': 68}
+135 tdewolff/minify True {'file': 5, 'db': 0, 'lock': 8} {'file': 56, 'db': 13, 'lock': 69}
+136 adrianmo/go-nmea True {'file': 0, 'db': 0, 'lock': 2} {'file': 56, 'db': 13, 'lock': 70}
+137 wakatime/wakatime-cli True {'file': 27, 'db': 20, 'lock': 3} {'file': 57, 'db': 14, 'lock': 71}
+138 shenweiyan/WebStack-Hugo False E2 no go.mod at repo root {'file': 57, 'db': 14, 'lock': 71}
+139 mkaczanowski/packer-plugin-builder-arm False E5 no file/db/lock functions {'file': 57, 'db': 14, 'lock': 71}
+140 gdamore/tcell True {'file': 6, 'db': 0, 'lock': 99} {'file': 58, 'db': 14, 'lock': 72}
+141 tetratelabs/func-e True {'file': 4, 'db': 0, 'lock': 0} {'file': 59, 'db': 14, 'lock': 72}
+142 uber-go/mock True {'file': 3, 'db': 0, 'lock': 9} {'file': 59, 'db': 14, 'lock': 72}
+143 jfrog/jfrog-client-go True {'file': 23, 'db': 0, 'lock': 4} {'file': 60, 'db': 14, 'lock': 73}
+144 influxdata/telegraf True {'file': 35, 'db': 30, 'lock': 225} {'file': 61, 'db': 15, 'lock': 74}
+145 antonmedv/fx True {'file': 8, 'db': 0, 'lock': 9} {'file': 62, 'db': 15, 'lock': 75}
+146 stackshy/cloudemu False E4 874962 Go lines outside 500..300000 {'file': 62, 'db': 15, 'lock': 75}
+147 georgyo/ifconfig.io True {'file': 0, 'db': 0, 'lock': 1} {'file': 62, 'db': 15, 'lock': 76}
+148 kashav/fsql False E5 no file/db/lock functions {'file': 62, 'db': 15, 'lock': 76}
+149 Bistutu/GoMusic True {'file': 0, 'db': 0, 'lock': 1} {'file': 62, 'db': 15, 'lock': 77}
+150 golang/mod True {'file': 4, 'db': 0, 'lock': 12} {'file': 63, 'db': 15, 'lock': 78}
+151 kubernetes-sigs/scheduler-plugins True {'file': 0, 'db': 0, 'lock': 43} {'file': 63, 'db': 15, 'lock': 79}
+152 petermattis/goid False E4 399 Go lines outside 500..300000 {'file': 63, 'db': 15, 'lock': 79}
+153 kubernetes-sigs/kubetest2 True {'file': 10, 'db': 0, 'lock': 1} {'file': 64, 'db': 15, 'lock': 80}
+154 moby/buildkit True {'file': 45, 'db': 0, 'lock': 377} {'file': 65, 'db': 15, 'lock': 81}
+155 BennyThink/NFCX True {'file': 13, 'db': 0, 'lock': 78} {'file': 66, 'db': 15, 'lock': 82}
+156 antchfx/htmlquery False E4 446 Go lines outside 500..300000 {'file': 66, 'db': 15, 'lock': 82}
+157 kool-dev/kool True {'file': 14, 'db': 0, 'lock': 5} {'file': 67, 'db': 15, 'lock': 83}
+158 yunginnanet/HellPot False E3 no test files {'file': 67, 'db': 15, 'lock': 83}
+159 argoproj-labs/argocd-operator True {'file': 1, 'db': 0, 'lock': 3} {'file': 68, 'db': 15, 'lock': 84}
+160 mkideal/cli True {'file': 6, 'db': 0, 'lock': 1} {'file': 68, 'db': 15, 'lock': 84}
+161 elliotchance/orderedmap False E4 300 Go lines outside 500..300000 {'file': 68, 'db': 15, 'lock': 84}
+162 kubearmor/KubeArmor False E2 no go.mod at repo root {'file': 68, 'db': 15, 'lock': 84}
+163 antrea-io/antrea True {'file': 14, 'db': 2, 'lock': 460} {'file': 69, 'db': 16, 'lock': 85}
+164 etcd-io/bbolt True {'file': 15, 'db': 0, 'lock': 8} {'file': 70, 'db': 16, 'lock': 86}
+165 in4it/ecs-deploy True {'file': 0, 'db': 0, 'lock': 1} {'file': 70, 'db': 16, 'lock': 87}
+166 99designs/aws-vault True {'file': 1, 'db': 0, 'lock': 0} {'file': 71, 'db': 16, 'lock': 87}
+167 rasjonell/dashbrew False E5 no file/db/lock functions {'file': 71, 'db': 16, 'lock': 87}
+168 golang-design/history False E3 no test files {'file': 71, 'db': 16, 'lock': 87}
+169 douyu/jupiter True {'file': 17, 'db': 0, 'lock': 51} {'file': 71, 'db': 16, 'lock': 87}
+170 gin-gonic/gin True {'file': 2, 'db': 0, 'lock': 4} {'file': 72, 'db': 16, 'lock': 88}
+171 krzysztofreczek/go-structurizr True {'file': 1, 'db': 0, 'lock': 0} {'file': 73, 'db': 16, 'lock': 88}
+172 google/nftables True {'file': 0, 'db': 0, 'lock': 7} {'file': 73, 'db': 16, 'lock': 88}
+173 jessfraz/gitable False E3 no test files {'file': 73, 'db': 16, 'lock': 88}
+174 timescale/timescaledb-tune True {'file': 2, 'db': 0, 'lock': 0} {'file': 74, 'db': 16, 'lock': 88}
+175 adyanth/cloudflare-operator False E5 no file/db/lock functions {'file': 74, 'db': 16, 'lock': 88}
+176 open-feature/flagd False E2 no go.mod at repo root {'file': 74, 'db': 16, 'lock': 88}
+177 k1LoW/tbls True {'file': 7, 'db': 18, 'lock': 0} {'file': 75, 'db': 17, 'lock': 88}
+178 cblte/100-golang-exercises False E5 no file/db/lock functions {'file': 75, 'db': 17, 'lock': 88}
+179 cadence-workflow/cadence False E4 350404 Go lines outside 500..300000 {'file': 75, 'db': 17, 'lock': 88}
+180 onflow/flow-go-sdk True {'file': 0, 'db': 0, 'lock': 1} {'file': 75, 'db': 17, 'lock': 88}
+181 andybalholm/brotli False E5 no file/db/lock functions {'file': 75, 'db': 17, 'lock': 88}
+182 itmisx/deepx-code True {'file': 18, 'db': 0, 'lock': 57} {'file': 76, 'db': 17, 'lock': 89}
+183 pterodactyl/wings True {'file': 10, 'db': 0, 'lock': 118} {'file': 77, 'db': 17, 'lock': 90}
+184 kkdai/maglev False E4 240 Go lines outside 500..300000 {'file': 77, 'db': 17, 'lock': 90}
+185 Songmu/tagpr True {'file': 1, 'db': 0, 'lock': 2} {'file': 78, 'db': 17, 'lock': 91}
+186 AppsFlyer/go-sundheit True {'file': 0, 'db': 0, 'lock': 8} {'file': 78, 'db': 17, 'lock': 91}
+187 dim-an/cod True {'file': 5, 'db': 5, 'lock': 10} {'file': 79, 'db': 18, 'lock': 92}
+188 drgrib/alfred-bear True {'file': 0, 'db': 3, 'lock': 0} {'file': 79, 'db': 19, 'lock': 92}
+189 crumbyte/noxdir True {'file': 9, 'db': 0, 'lock': 14} {'file': 80, 'db': 19, 'lock': 93}
+190 caarlos0/svu False E5 no file/db/lock functions {'file': 80, 'db': 19, 'lock': 93}
+191 norunners/tue True {'file': 0, 'db': 0, 'lock': 9} {'file': 80, 'db': 19, 'lock': 94}
+192 lanyi1998/DNSlog-GO True {'file': 1, 'db': 0, 'lock': 4} {'file': 80, 'db': 19, 'lock': 94}
+193 rancher/elemental False E2 no go.mod at repo root {'file': 80, 'db': 19, 'lock': 94}
+194 k0kubun/pp True {'file': 0, 'db': 0, 'lock': 2} {'file': 80, 'db': 19, 'lock': 95}
+195 bramvdbogaerde/go-scp False E5 no file/db/lock functions {'file': 80, 'db': 19, 'lock': 95}
+196 tis24dev/proxsave True {'file': 19, 'db': 0, 'lock': 98} {'file': 81, 'db': 19, 'lock': 96}
+197 hookdeck/outpost True {'file': 0, 'db': 1, 'lock': 86} {'file': 81, 'db': 20, 'lock': 97}
+198 google/kf True {'file': 16, 'db': 0, 'lock': 22} {'file': 82, 'db': 20, 'lock': 98}
+199 devspace-sh/devspace False E1 repo larger than 300 MB {'file': 82, 'db': 20, 'lock': 98}
+200 prebid/prebid-server True {'file': 1, 'db': 5, 'lock': 28} {'file': 83, 'db': 21, 'lock': 99}
+201 exercism/go False E2 no go.mod at repo root {'file': 83, 'db': 21, 'lock': 99}
+202 jxnl/instructor-go False E5 no file/db/lock functions {'file': 83, 'db': 21, 'lock': 99}
+203 haproxytech/kubernetes-ingress True {'file': 2, 'db': 0, 'lock': 39} {'file': 83, 'db': 21, 'lock': 99}
+204 gocronx-team/gocron True {'file': 3, 'db': 1, 'lock': 22} {'file': 84, 'db': 22, 'lock': 100}
+205 nyaosorg/nyagos True {'file': 18, 'db': 0, 'lock': 1} {'file': 85, 'db': 22, 'lock': 101}
+206 mhersson/mpls True {'file': 0, 'db': 0, 'lock': 22} {'file': 85, 'db': 22, 'lock': 102}
+207 go-goyave/goyave True {'file': 2, 'db': 3, 'lock': 6} {'file': 86, 'db': 23, 'lock': 103}
+208 GoSimplicity/AI-CloudOps True {'file': 0, 'db': 9, 'lock': 75} {'file': 86, 'db': 24, 'lock': 104}
+209 TimothyYe/bing-wallpaper False E4 452 Go lines outside 500..300000 {'file': 86, 'db': 24, 'lock': 104}
+210 b-nnett/codex-subscription-router True {'file': 1, 'db': 0, 'lock': 26} {'file': 87, 'db': 24, 'lock': 105}
+211 rshdhere/commit-skill True {'file': 5, 'db': 0, 'lock': 0} {'file': 88, 'db': 24, 'lock': 105}
+212 acidvegas/elastop False E3 no test files {'file': 88, 'db': 24, 'lock': 105}
+213 panjf2000/ants True {'file': 0, 'db': 0, 'lock': 4} {'file': 88, 'db': 24, 'lock': 106}
+214 Antonito/gfile True {'file': 5, 'db': 0, 'lock': 23} {'file': 88, 'db': 24, 'lock': 106}
+215 iovisor/kubectl-trace True {'file': 4, 'db': 0, 'lock': 0} {'file': 89, 'db': 24, 'lock': 106}
+216 bradfitz/gomemcache True {'file': 0, 'db': 0, 'lock': 7} {'file': 89, 'db': 24, 'lock': 107}
+217 openebs/dynamic-localpv-provisioner True {'file': 1, 'db': 0, 'lock': 2} {'file': 90, 'db': 24, 'lock': 108}
+218 prometheus-community/pgbouncer_exporter True {'file': 0, 'db': 6, 'lock': 0} {'file': 90, 'db': 24, 'lock': 108}
+219 jart/gosip False E5 no file/db/lock functions {'file': 90, 'db': 24, 'lock': 108}
+220 aurora-develop/Duck2api True {'file': 1, 'db': 0, 'lock': 8} {'file': 91, 'db': 24, 'lock': 109}
+221 knative/client True {'file': 2, 'db': 0, 'lock': 0} {'file': 92, 'db': 24, 'lock': 109}
+222 mattn/goveralls True {'file': 1, 'db': 0, 'lock': 0} {'file': 93, 'db': 24, 'lock': 109}
+223 sorry510/go_binance_futures True {'file': 14, 'db': 2, 'lock': 317} {'file': 94, 'db': 25, 'lock': 110}
+224 hashicorp/consul-template True {'file': 5, 'db': 0, 'lock': 59} {'file': 94, 'db': 25, 'lock': 110}
+225 joho/godotenv True {'file': 2, 'db': 0, 'lock': 0} {'file': 95, 'db': 25, 'lock': 110}
+226 apache/casbin-mongodb-adapter False E5 no file/db/lock functions {'file': 95, 'db': 25, 'lock': 110}
+227 gitlabhq/gitlab-runner True {'file': 30, 'db': 0, 'lock': 201} {'file': 95, 'db': 25, 'lock': 110}
+228 crazy-max/WindowsSpyBlocker True {'file': 27, 'db': 0, 'lock': 0} {'file': 95, 'db': 25, 'lock': 110}
+229 openclaw/crabbox False E4 336422 Go lines outside 500..300000 {'file': 95, 'db': 25, 'lock': 110}
+230 jrnxf/gh-eco True {'file': 0, 'db': 0, 'lock': 2} {'file': 95, 'db': 25, 'lock': 111}
+231 oliver006/redis_exporter True {'file': 0, 'db': 0, 'lock': 1} {'file': 95, 'db': 25, 'lock': 112}
+232 cert-manager/trust-manager True {'file': 2, 'db': 0, 'lock': 0} {'file': 96, 'db': 25, 'lock': 112}
+233 betterleaks/betterleaks True {'file': 16, 'db': 0, 'lock': 44} {'file': 97, 'db': 25, 'lock': 113}
+234 yalue/onnxruntime_go False E1 repo larger than 300 MB {'file': 97, 'db': 25, 'lock': 113}
+235 dubek/rabbitmq-dump-queue False E4 176 Go lines outside 500..300000 {'file': 97, 'db': 25, 'lock': 113}
+236 kubernetes/kubelet False E5 no file/db/lock functions {'file': 97, 'db': 25, 'lock': 113}
+237 go-critic/go-critic True {'file': 3, 'db': 0, 'lock': 1} {'file': 98, 'db': 25, 'lock': 114}
+238 gordonklaus/portaudio True {'file': 0, 'db': 0, 'lock': 3} {'file': 98, 'db': 25, 'lock': 114}
+239 flashbots/rpc-endpoint True {'file': 0, 'db': 0, 'lock': 8} {'file': 98, 'db': 25, 'lock': 114}
+240 zeebo/xxh3 False E5 no file/db/lock functions {'file': 98, 'db': 25, 'lock': 114}
+241 cyberark/secretless-broker True {'file': 4, 'db': 1, 'lock': 3} {'file': 99, 'db': 26, 'lock': 115}
+242 deso-protocol/core True {'file': 3, 'db': 0, 'lock': 194} {'file': 100, 'db': 26, 'lock': 116}
+243 percona/go-mysql False E5 no file/db/lock functions {'file': 100, 'db': 26, 'lock': 116}
+244 CareyWang/MyUrls True {'file': 0, 'db': 0, 'lock': 2} {'file': 100, 'db': 26, 'lock': 117}
+245 bnlqn/overlook True {'file': 0, 'db': 0, 'lock': 9} {'file': 100, 'db': 26, 'lock': 117}
+246 fatedier/frp True {'file': 1, 'db': 0, 'lock': 167} {'file': 100, 'db': 26, 'lock': 117}
+247 kubernetes/api False E4 450649 Go lines outside 500..300000 {'file': 100, 'db': 26, 'lock': 117}
+248 raids-lab/crater False E2 no go.mod at repo root {'file': 100, 'db': 26, 'lock': 117}
+249 Eljakani/ward True {'file': 5, 'db': 0, 'lock': 4} {'file': 101, 'db': 26, 'lock': 118}
+250 containerd/nydus-snapshotter True {'file': 18, 'db': 0, 'lock': 83} {'file': 102, 'db': 26, 'lock': 119}
+251 liqotech/liqo True {'file': 12, 'db': 0, 'lock': 62} {'file': 103, 'db': 26, 'lock': 120}
+252 pufferpanel/pufferpanel True {'file': 17, 'db': 0, 'lock': 21} {'file': 104, 'db': 26, 'lock': 121}
+253 DrWhax/unfairplay True {'file': 19, 'db': 0, 'lock': 1} {'file': 105, 'db': 26, 'lock': 122}
+254 helmfile/helmfile True {'file': 9, 'db': 0, 'lock': 54} {'file': 106, 'db': 26, 'lock': 123}
+255 go-debos/debos True {'file': 13, 'db': 0, 'lock': 0} {'file': 107, 'db': 26, 'lock': 123}
+256 xmppo/go-xmpp True {'file': 0, 'db': 0, 'lock': 3} {'file': 107, 'db': 26, 'lock': 124}
+257 apache/servicecomb-kie False E5 no file/db/lock functions {'file': 107, 'db': 26, 'lock': 124}
+258 dataiku/kiji-proxy True {'file': 4, 'db': 8, 'lock': 38} {'file': 108, 'db': 27, 'lock': 125}
+259 moabukar/miniblue True {'file': 0, 'db': 2, 'lock': 14} {'file': 108, 'db': 28, 'lock': 126}
+260 oauth2-proxy/oauth2-proxy True {'file': 5, 'db': 0, 'lock': 18} {'file': 108, 'db': 28, 'lock': 126}
+261 emicklei/dot False E5 no file/db/lock functions {'file': 108, 'db': 28, 'lock': 126}
+262 stubbi/openclaw-operator True {'file': 0, 'db': 0, 'lock': 2} {'file': 108, 'db': 28, 'lock': 127}
+263 hashicorp/terraform-plugin-docs True {'file': 4, 'db': 0, 'lock': 0} {'file': 109, 'db': 28, 'lock': 127}
+264 corazawaf/coraza-spoa True {'file': 3, 'db': 0, 'lock': 9} {'file': 110, 'db': 28, 'lock': 128}
+265 PlakarKorp/plakar True {'file': 24, 'db': 0, 'lock': 13} {'file': 111, 'db': 28, 'lock': 129}
+266 diskfs/go-diskfs True {'file': 10, 'db': 0, 'lock': 7} {'file': 111, 'db': 28, 'lock': 129}
+267 ddddddO/packemon True {'file': 1, 'db': 0, 'lock': 2} {'file': 112, 'db': 28, 'lock': 130}
+268 agiledragon/gomonkey True {'file': 0, 'db': 0, 'lock': 4} {'file': 112, 'db': 28, 'lock': 131}
+269 basecamp/hey-cli True {'file': 15, 'db': 0, 'lock': 35} {'file': 112, 'db': 28, 'lock': 131}
+270 ko-build/ko True {'file': 6, 'db': 0, 'lock': 12} {'file': 113, 'db': 28, 'lock': 132}
+271 openclaw/spogo True {'file': 2, 'db': 0, 'lock': 13} {'file': 114, 'db': 28, 'lock': 133}
+272 charmbracelet/fantasy True {'file': 0, 'db': 0, 'lock': 3} {'file': 114, 'db': 28, 'lock': 134}
+273 jetstack/jetstack-secure True {'file': 4, 'db': 0, 'lock': 12} {'file': 115, 'db': 28, 'lock': 135}
+274 go-spatial/tegola True {'file': 10, 'db': 6, 'lock': 20} {'file': 115, 'db': 28, 'lock': 135}
+275 amikos-tech/chroma-go True {'file': 26, 'db': 0, 'lock': 60} {'file': 115, 'db': 28, 'lock': 135}
+276 kubernetes/dns True {'file': 4, 'db': 0, 'lock': 22} {'file': 116, 'db': 28, 'lock': 136}
+277 Peiyizhi/ChatGpt-Image-Studio False E2 no go.mod at repo root {'file': 116, 'db': 28, 'lock': 136}
+278 golang/tools True {'file': 52, 'db': 0, 'lock': 56} {'file': 117, 'db': 28, 'lock': 137}
+279 trpc-group/trpc-agent-go False E1 repo larger than 300 MB {'file': 117, 'db': 28, 'lock': 137}
+280 flanglet/kanzi-go False E3 no test files {'file': 117, 'db': 28, 'lock': 137}
+281 youki992/VscanPlus True {'file': 8, 'db': 0, 'lock': 6} {'file': 118, 'db': 28, 'lock': 138}
+282 sivchari/govalid True {'file': 1, 'db': 0, 'lock': 0} {'file': 119, 'db': 28, 'lock': 138}
+283 portapps/brave-portable False E3 no test files {'file': 119, 'db': 28, 'lock': 138}
+284 tidwall/pretty False E5 no file/db/lock functions {'file': 119, 'db': 28, 'lock': 138}
+285 keidarcy/e1s True {'file': 5, 'db': 0, 'lock': 0} {'file': 120, 'db': 28, 'lock': 138}
+286 vibe-coding-labs/JoyCode2Api True {'file': 5, 'db': 25, 'lock': 23} {'file': 121, 'db': 29, 'lock': 139}
+287 rancher/terraform-provider-rancher2 True {'file': 0, 'db': 0, 'lock': 6} {'file': 121, 'db': 29, 'lock': 139}
+288 klippa-app/go-pdfium True {'file': 12, 'db': 0, 'lock': 95} {'file': 122, 'db': 29, 'lock': 140}
+289 kubernetes/cloud-provider-vsphere True {'file': 2, 'db': 0, 'lock': 15} {'file': 122, 'db': 29, 'lock': 140}
+290 koddr/tutorial-go-fiber-rest-api False E5 no file/db/lock functions {'file': 122, 'db': 29, 'lock': 140}
+291 kubernetes-sigs/multicluster-runtime True {'file': 0, 'db': 0, 'lock': 44} {'file': 122, 'db': 29, 'lock': 140}
+292 bmc-toolbox/bmclib True {'file': 2, 'db': 0, 'lock': 3} {'file': 122, 'db': 29, 'lock': 140}
+293 pkujhd/goloader False E3 no test files {'file': 122, 'db': 29, 'lock': 140}
+294 crossplane-contrib/provider-upjet-aws True {'file': 1, 'db': 0, 'lock': 2} {'file': 123, 'db': 29, 'lock': 141}
+295 itsmostafa/system-one-connector True {'file': 3, 'db': 0, 'lock': 1} {'file': 124, 'db': 29, 'lock': 142}
+296 clawbench-dev/clawbench True {'file': 69, 'db': 166, 'lock': 850} {'file': 125, 'db': 30, 'lock': 143}
+297 boshu2/agentops False E2 no go.mod at repo root {'file': 125, 'db': 30, 'lock': 143}
+298 owenrumney/go-lsp True {'file': 1, 'db': 0, 'lock': 66} {'file': 126, 'db': 30, 'lock': 144}
+299 ztrue/tracerr False E4 375 Go lines outside 500..300000 {'file': 126, 'db': 30, 'lock': 144}
+300 rokath/trice False E1 repo larger than 300 MB {'file': 126, 'db': 30, 'lock': 144}
+301 nektos/act True {'file': 11, 'db': 0, 'lock': 3} {'file': 127, 'db': 30, 'lock': 145}
+302 jstemmer/go-junit-report True {'file': 1, 'db': 0, 'lock': 0} {'file': 128, 'db': 30, 'lock': 145}
+303 govdbot/govd False E3 no test files {'file': 128, 'db': 30, 'lock': 145}
+304 MoeForge/moejs True {'file': 0, 'db': 0, 'lock': 75} {'file': 128, 'db': 30, 'lock': 146}
+305 rad-security/kbom True {'file': 1, 'db': 0, 'lock': 5} {'file': 128, 'db': 30, 'lock': 146}
+306 tbphp/gpt-load True {'file': 7, 'db': 0, 'lock': 204} {'file': 128, 'db': 30, 'lock': 146}
+307 charmbracelet/log True {'file': 0, 'db': 0, 'lock': 16} {'file': 128, 'db': 30, 'lock': 147}
+308 9fans/acme-lsp True {'file': 4, 'db': 0, 'lock': 15} {'file': 128, 'db': 30, 'lock': 147}
+309 yinheli/sshw False E3 no test files {'file': 128, 'db': 30, 'lock': 147}
+310 pelican/wings True {'file': 21, 'db': 0, 'lock': 125} {'file': 129, 'db': 30, 'lock': 148}
+311 rwxrob/bonzai True {'file': 0, 'db': 0, 'lock': 3} {'file': 129, 'db': 30, 'lock': 149}
+312 go-kod/kod True {'file': 2, 'db': 0, 'lock': 8} {'file': 129, 'db': 30, 'lock': 149}
+313 FDio/govpp True {'file': 4, 'db': 0, 'lock': 39} {'file': 130, 'db': 30, 'lock': 150}
+314 hajimehoshi/ebiten True {'file': 14, 'db': 0, 'lock': 449} {'file': 130, 'db': 30, 'lock': 150}
+315 container2wasm/container2wasm True {'file': 8, 'db': 0, 'lock': 2} {'file': 131, 'db': 30, 'lock': 151}
+316 l7mp/stunner True {'file': 1, 'db': 0, 'lock': 162} {'file': 132, 'db': 30, 'lock': 152}
+317 brexhq/CrabTrap True {'file': 2, 'db': 0, 'lock': 30} {'file': 133, 'db': 30, 'lock': 153}
+318 chyroc/lark True {'file': 0, 'db': 0, 'lock': 2} {'file': 133, 'db': 30, 'lock': 153}
+319 kernel/hypeman True {'file': 71, 'db': 0, 'lock': 231} {'file': 134, 'db': 30, 'lock': 154}
+320 prometheus-community/pro-bing True {'file': 0, 'db': 0, 'lock': 10} {'file': 134, 'db': 30, 'lock': 155}
+321 kiali/kiali True {'file': 8, 'db': 0, 'lock': 126} {'file': 134, 'db': 30, 'lock': 155}
+322 zalando/go-keyring False E5 no file/db/lock functions {'file': 134, 'db': 30, 'lock': 155}
+323 karldoenitz/Tigo False E2 no go.mod at repo root {'file': 134, 'db': 30, 'lock': 155}
+324 EwenQuim/entropy False E4 375 Go lines outside 500..300000 {'file': 134, 'db': 30, 'lock': 155}
+325 uniqush/uniqush-push True {'file': 2, 'db': 0, 'lock': 55} {'file': 135, 'db': 30, 'lock': 156}
+326 kamilsk/retry False E4 405 Go lines outside 500..300000 {'file': 135, 'db': 30, 'lock': 156}
+327 keel-hq/keel True {'file': 0, 'db': 0, 'lock': 39} {'file': 135, 'db': 30, 'lock': 157}
+328 vmware/terraform-provider-vsphere True {'file': 7, 'db': 0, 'lock': 3} {'file': 135, 'db': 30, 'lock': 157}
+329 LelouchFR/skill-icons False E3 no test files {'file': 135, 'db': 30, 'lock': 157}
+330 italiaremote/awesome-italia-remote False E2 no go.mod at repo root {'file': 135, 'db': 30, 'lock': 157}
+331 osquery/osquery-go True {'file': 0, 'db': 0, 'lock': 9} {'file': 135, 'db': 30, 'lock': 158}
+332 mxssl/tg-captcha-bot False E4 315 Go lines outside 500..300000 {'file': 135, 'db': 30, 'lock': 158}
+333 reddit/achilles-sdk True {'file': 0, 'db': 0, 'lock': 5} {'file': 135, 'db': 30, 'lock': 158}
+334 knadh/dns.toys True {'file': 2, 'db': 0, 'lock': 13} {'file': 136, 'db': 30, 'lock': 159}
+335 Admiral-Piett/goaws True {'file': 1, 'db': 0, 'lock': 2} {'file': 136, 'db': 30, 'lock': 159}
+336 kgretzky/evilginx2 False E3 no test files {'file': 136, 'db': 30, 'lock': 159}
+337 rootless-containers/rootlesskit True {'file': 4, 'db': 0, 'lock': 30} {'file': 137, 'db': 30, 'lock': 160}
+338 formancehq/ledger True {'file': 25, 'db': 0, 'lock': 241} {'file': 138, 'db': 30, 'lock': 161}
+339 luthermonson/go-proxmox True {'file': 4, 'db': 0, 'lock': 6} {'file': 139, 'db': 30, 'lock': 162}
+340 Macmod/ldapx True {'file': 1, 'db': 0, 'lock': 19} {'file': 139, 'db': 30, 'lock': 162}
+341 dolthub/go-mysql-server False E4 5154541 Go lines outside 500..300000 {'file': 139, 'db': 30, 'lock': 162}
+342 shenwei356/taxonkit False E3 no test files {'file': 139, 'db': 30, 'lock': 162}
+343 derailed/k9s True {'file': 6, 'db': 0, 'lock': 197} {'file': 139, 'db': 30, 'lock': 162}
+344 seakee/CPA-Manager-Plus False E2 no go.mod at repo root {'file': 139, 'db': 30, 'lock': 162}
+345 guacsec/guac True {'file': 3, 'db': 89, 'lock': 9} {'file': 140, 'db': 31, 'lock': 163}
+346 mix-go/mix False E2 no go.mod at repo root {'file': 140, 'db': 31, 'lock': 163}
+347 grafana/xk6 True {'file': 11, 'db': 0, 'lock': 0} {'file': 141, 'db': 31, 'lock': 163}
+348 go-delve/delve True {'file': 34, 'db': 0, 'lock': 136} {'file': 142, 'db': 31, 'lock': 164}
+349 sardanioss/httpcloak True {'file': 4, 'db': 0, 'lock': 292} {'file': 143, 'db': 31, 'lock': 165}
+350 uber-go/config True {'file': 1, 'db': 0, 'lock': 0} {'file': 144, 'db': 31, 'lock': 165}
+351 phith0n/zkar False E5 no file/db/lock functions {'file': 144, 'db': 31, 'lock': 165}
+352 SourcewareLab/Toney True {'file': 6, 'db': 0, 'lock': 0} {'file': 144, 'db': 31, 'lock': 165}
+353 nlepage/go-wasm-http-server False E5 no file/db/lock functions {'file': 144, 'db': 31, 'lock': 165}
+354 googleapis/gax-go False E4 295 Go lines outside 500..300000 {'file': 144, 'db': 31, 'lock': 165}
+355 sammcj/gollama True {'file': 3, 'db': 0, 'lock': 3} {'file': 145, 'db': 31, 'lock': 166}
+356 kubernetes-sigs/cluster-api-provider-vsphere True {'file': 0, 'db': 0, 'lock': 14} {'file': 145, 'db': 31, 'lock': 167}
+357 hybridgroup/mechanoid False E5 no file/db/lock functions {'file': 145, 'db': 31, 'lock': 167}
+358 etcd-io/gofail True {'file': 3, 'db': 0, 'lock': 11} {'file': 145, 'db': 31, 'lock': 167}
+359 klauspost/cpuid True {'file': 1, 'db': 0, 'lock': 0} {'file': 146, 'db': 31, 'lock': 167}
+360 lifei6671/interview-go False E2 no go.mod at repo root {'file': 146, 'db': 31, 'lock': 167}
+361 kube-logging/logging-operator True {'file': 0, 'db': 0, 'lock': 1} {'file': 146, 'db': 31, 'lock': 168}
+362 iyashjayesh/monigo True {'file': 6, 'db': 0, 'lock': 41} {'file': 146, 'db': 31, 'lock': 168}
+363 DrDonk/unlocker False E3 no test files {'file': 146, 'db': 31, 'lock': 168}
+364 k8snetworkplumbingwg/sriov-network-device-plugin False E5 no file/db/lock functions {'file': 146, 'db': 31, 'lock': 168}
+365 Azure/karpenter-provider-azure True {'file': 1, 'db': 0, 'lock': 92} {'file': 147, 'db': 31, 'lock': 169}
+366 lucasdillmann/nginx-ignition True {'file': 4, 'db': 22, 'lock': 3} {'file': 148, 'db': 32, 'lock': 170}
+367 BobdaProgrammer/doWM False E3 no test files {'file': 148, 'db': 32, 'lock': 170}
+368 sp00nznet/recomp-launcher True {'file': 5, 'db': 0, 'lock': 13} {'file': 149, 'db': 32, 'lock': 171}
+369 oneclickvirt/backtrace True {'file': 4, 'db': 0, 'lock': 10} {'file': 150, 'db': 32, 'lock': 172}
+370 akha-security/akca False E2 no go.mod at repo root {'file': 150, 'db': 32, 'lock': 172}
+371 minio/md5-simd False E5 no file/db/lock functions {'file': 150, 'db': 32, 'lock': 172}
+372 vmorganp/Lazytainer False E2 no go.mod at repo root {'file': 150, 'db': 32, 'lock': 172}
+373 houqp/sqlvet False E5 no file/db/lock functions {'file': 150, 'db': 32, 'lock': 172}
+374 Authula/authula True {'file': 0, 'db': 1, 'lock': 40} {'file': 150, 'db': 33, 'lock': 173}
+375 metal3-io/cluster-api-provider-metal3 True {'file': 0, 'db': 0, 'lock': 1} {'file': 150, 'db': 33, 'lock': 174}
+376 apple/pkl-go True {'file': 0, 'db': 0, 'lock': 1} {'file': 150, 'db': 33, 'lock': 175}
+377 HBComepass/edubot True {'file': 0, 'db': 0, 'lock': 3} {'file': 150, 'db': 33, 'lock': 176}
+378 safedep/pmg True {'file': 27, 'db': 0, 'lock': 133} {'file': 150, 'db': 33, 'lock': 176}
+379 iann0036/iamlive False E3 no test files {'file': 150, 'db': 33, 'lock': 176}
+380 getsentry/sentry-go True {'file': 0, 'db': 0, 'lock': 107} {'file': 150, 'db': 33, 'lock': 177}
+381 honwee/mynah True {'file': 8, 'db': 0, 'lock': 77} {'file': 151, 'db': 33, 'lock': 178}
+382 DeanThompson/ginpprof False E4 131 Go lines outside 500..300000 {'file': 151, 'db': 33, 'lock': 178}
+383 paulilaaso/bit False E5 no file/db/lock functions {'file': 151, 'db': 33, 'lock': 178}
+384 horizoncd/horizon True {'file': 1, 'db': 0, 'lock': 23} {'file': 152, 'db': 33, 'lock': 179}
+385 hashicorp/terraform-provider-vault True {'file': 3, 'db': 2, 'lock': 14} {'file': 153, 'db': 34, 'lock': 180}
+386 mackerelio/go-check-plugins True {'file': 3, 'db': 0, 'lock': 0} {'file': 154, 'db': 34, 'lock': 180}
+387 google/osv-scanner True {'file': 7, 'db': 0, 'lock': 16} {'file': 154, 'db': 34, 'lock': 180}
+388 mercari/datastore True {'file': 0, 'db': 0, 'lock': 50} {'file': 154, 'db': 34, 'lock': 181}
+389 keploy/keploy False E1 repo larger than 300 MB {'file': 154, 'db': 34, 'lock': 181}
+390 compozy/compozy False E1 repo larger than 300 MB {'file': 154, 'db': 34, 'lock': 181}
+391 Finsys/hawser True {'file': 5, 'db': 0, 'lock': 17} {'file': 155, 'db': 34, 'lock': 182}
+392 fastschema/fastschema True {'file': 3, 'db': 5, 'lock': 22} {'file': 156, 'db': 35, 'lock': 183}
+393 moznion/go-optional False E4 401 Go lines outside 500..300000 {'file': 156, 'db': 35, 'lock': 183}
+394 brig-sh/brig True {'file': 41, 'db': 0, 'lock': 80} {'file': 157, 'db': 35, 'lock': 184}
+395 AliyunContainerService/terway True {'file': 4, 'db': 0, 'lock': 85} {'file': 158, 'db': 35, 'lock': 185}
+396 sl1pm4t/k2tf True {'file': 2, 'db': 0, 'lock': 0} {'file': 159, 'db': 35, 'lock': 185}
+397 AlchemillaHQ/Sylve True {'file': 59, 'db': 1, 'lock': 256} {'file': 160, 'db': 36, 'lock': 186}
+398 kubernetes-sigs/external-dns True {'file': 0, 'db': 0, 'lock': 18} {'file': 160, 'db': 36, 'lock': 187}
+399 gin-contrib/cors False E4 482 Go lines outside 500..300000 {'file': 160, 'db': 36, 'lock': 187}
+400 skyelan1999/aide True {'file': 87, 'db': 0, 'lock': 336} {'file': 161, 'db': 36, 'lock': 188}
+401 chenjiandongx/kubectl-images False E3 no test files {'file': 161, 'db': 36, 'lock': 188}
+402 lastlogin-net/obligator True {'file': 0, 'db': 2, 'lock': 6} {'file': 161, 'db': 37, 'lock': 189}
+403 elliotchance/sshtunnel False E4 298 Go lines outside 500..300000 {'file': 161, 'db': 37, 'lock': 189}
+404 postfinance/kubelet-csr-approver False E5 no file/db/lock functions {'file': 161, 'db': 37, 'lock': 189}
+405 pires/go-proxyproto True {'file': 0, 'db': 0, 'lock': 7} {'file': 161, 'db': 37, 'lock': 190}
+406 specstoryai/getspecstory False E2 no go.mod at repo root {'file': 161, 'db': 37, 'lock': 190}
+407 ThingsPanel/thingspanel-backend-community False E1 repo larger than 300 MB {'file': 161, 'db': 37, 'lock': 190}
+408 genkami/watson True {'file': 1, 'db': 0, 'lock': 0} {'file': 162, 'db': 37, 'lock': 190}
+409 vardius/go-api-boilerplate True {'file': 0, 'db': 4, 'lock': 26} {'file': 162, 'db': 38, 'lock': 191}
+410 BishopFox/cloudfox True {'file': 25, 'db': 0, 'lock': 260} {'file': 162, 'db': 38, 'lock': 191}
+411 AnalogJ/scrutiny True {'file': 5, 'db': 0, 'lock': 1} {'file': 163, 'db': 38, 'lock': 192}
+412 InftyAI/llmaz True {'file': 0, 'db': 0, 'lock': 10} {'file': 163, 'db': 38, 'lock': 193}
+413 fluxcd/source-controller True {'file': 11, 'db': 0, 'lock': 34} {'file': 164, 'db': 38, 'lock': 194}
+414 golang/vgo False E3 no test files {'file': 164, 'db': 38, 'lock': 194}
+415 projecteru2/core True {'file': 3, 'db': 0, 'lock': 40} {'file': 165, 'db': 38, 'lock': 195}
+416 abice/go-enum False E5 no file/db/lock functions {'file': 165, 'db': 38, 'lock': 195}
+417 antonmedv/gitmal True {'file': 9, 'db': 0, 'lock': 1} {'file': 166, 'db': 38, 'lock': 196}
+418 andrewkroh/gvm True {'file': 4, 'db': 0, 'lock': 0} {'file': 167, 'db': 38, 'lock': 196}
+419 enix/x509-certificate-exporter True {'file': 2, 'db': 0, 'lock': 20} {'file': 168, 'db': 38, 'lock': 197}
+420 prometheus-community/ipmi_exporter True {'file': 0, 'db': 0, 'lock': 3} {'file': 168, 'db': 38, 'lock': 198}
+421 tangxiaofeng7/cscan True {'file': 17, 'db': 0, 'lock': 164} {'file': 169, 'db': 38, 'lock': 199}
+422 TimothyYe/glance False E4 480 Go lines outside 500..300000 {'file': 169, 'db': 38, 'lock': 199}
+423 wgpsec/redc True {'file': 32, 'db': 5, 'lock': 111} {'file': 170, 'db': 39, 'lock': 200}
+424 geektutu/high-performance-go False E2 no go.mod at repo root {'file': 170, 'db': 39, 'lock': 200}
+425 seachicken/gh-poi False E5 no file/db/lock functions {'file': 170, 'db': 39, 'lock': 200}
+426 yolorouter/yolorouter True {'file': 16, 'db': 2, 'lock': 53} {'file': 171, 'db': 40, 'lock': 201}
+scanned 427 eligible 296 test-repo counts {'file': 171, 'db': 40, 'lock': 201}
