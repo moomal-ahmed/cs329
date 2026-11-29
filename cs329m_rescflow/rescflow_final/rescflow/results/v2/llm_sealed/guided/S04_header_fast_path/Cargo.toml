@@ -1,0 +1,11 @@
+[package]
+name = "s04_header_fast_path"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "S04_header_fast_path"
+path = "src/main.rs"
+
+[dependencies]
+rescflow_rt = { path = "../../../../../rescflow_rt" }

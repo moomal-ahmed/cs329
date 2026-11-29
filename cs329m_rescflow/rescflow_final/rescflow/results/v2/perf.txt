@@ -1,0 +1,10 @@
+Performance: Go vs RescFlow-generated Rust (15 interleaved runs each; median [IQR]); {'runs': 15, 'machine': 'Apple M1', 'cores': '8', 'go': 'go version go1.26.11 darwin/arm64', 'rustc': 'rustc 1.100.1 (20ddd0171 2026-11-25)'}
+  P1_files   output 'ok 100000'
+      time  Go 2.105s [2.091-2.127]   Rust 1.891s [1.886-1.907]   Go/Rust 1.11x
+      RSS   Go 10.094MB [9.781-10.188]   Rust 1.766MB [1.766-1.766]   Go GC cycles 11
+  P2_locks   output 'total 2002000'
+      time  Go 0.286s [0.285-0.287]   Rust 0.097s [0.095-0.098]   Go/Rust 2.94x
+      RSS   Go 4.672MB [4.656-4.781]   Rust 1.906MB [1.906-1.922]   Go GC cycles 0
+  P3_tx      output '?) [19997]\n[db] commit T19998\n[db] begin T19999\n[db] exec: INSERT INTO t VALUES (?) [19998]\n[db] commit T19999\n[db] begin T20000\n[db] exec: INSERT INTO t VALUES (?) [19999]\n[db] commit T20000\nok 20000'
+      time  Go 0.155s [0.154-0.155]   Rust 0.120s [0.119-0.120]   Go/Rust 1.29x
+      RSS   Go 10.719MB [10.531-10.844]   Rust 1.891MB [1.891-1.906]   Go GC cycles 3

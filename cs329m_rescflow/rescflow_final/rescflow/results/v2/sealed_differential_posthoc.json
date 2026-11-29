@@ -1,0 +1,621 @@
+{
+ "pattern": "./testdata/sealed_v2/...",
+ "summary": {
+  "programs": 24,
+  "generated": 6,
+  "matches_go": 6,
+  "review": 11,
+  "unsupported": 6,
+  "compile_failed": 1,
+  "runs": 90,
+  "runs_identical": 90
+ },
+ "rows": [
+  {
+   "program": "S01_copy_to_temp_sync",
+   "category": "A",
+   "status": "unsupported",
+   "forms": [],
+   "unsupported": [
+    "line 18: call to os.CreateTemp (no model for it)",
+    "line 22: call to dst.Name (no model for it)",
+    "line 28: call to io.Copy (no model for it)",
+    "line 34: call to dst.Sync (no model for it)"
+   ],
+   "runs": []
+  },
+  {
+   "program": "S02_open_validate_helper",
+   "category": "A",
+   "status": "unsupported",
+   "forms": [],
+   "unsupported": [
+    "line 18: call to st.Size (no model for it)",
+    "line 19: call to errors.New (no model for it)",
+    "line 22: call to errors.New (no model for it)"
+   ],
+   "runs": []
+  },
+  {
+   "program": "S03_retry_open_loop",
+   "category": "C",
+   "status": "review",
+   "forms": [],
+   "unsupported": [],
+   "runs": []
+  },
+  {
+   "program": "S04_header_fast_path",
+   "category": "C",
+   "status": "review",
+   "forms": [],
+   "unsupported": [],
+   "runs": []
+  },
+  {
+   "program": "S05_strict_close",
+   "category": "C",
+   "status": "review",
+   "forms": [],
+   "unsupported": [],
+   "runs": []
+  },
+  {
+   "program": "S06_verify_after_close",
+   "category": "C",
+   "status": "review",
+   "forms": [],
+   "unsupported": [],
+   "runs": []
+  },
+  {
+   "program": "S07_optional_second_file",
+   "category": "A",
+   "status": "compile_failed",
+   "forms": [
+    "line 16: OWNED_GUARD",
+    "line 22: OPTION_GUARD"
+   ],
+   "unsupported": [],
+   "runs": [],
+   "compile_errors": "error[E0597]: `b` does not live long enough\n  --> src/main.rs:36:13\n   |\n28 | let b = RefCell::new(__t6);\n   |     - binding `b` declared here\n...\n36 | let __c11 = &b;\n   |             ^^ borrowed value does not live long enough\n...\n39 | }\n   | - `b` dropped here while still borrowed\n...\n44 | }\n   | - borrow might be used here, when `_d2` is dropped and runs the destructor for type `Option<Defer<{closure@src/main.rs:37:23: 37:30}>>`\n   |\n   = note: values in a scope are dropped in the opposite order they are defined\n\nFor more information about this error, try `rustc --explain E0597`.\nerror: could not compile `gen_s07_optional_second_file` (bin \"prog\") due to 1 previous error\n"
+  },
+  {
+   "program": "S08_count_lines_borrow",
+   "category": "A",
+   "status": "unsupported",
+   "forms": [],
+   "unsupported": [
+    "line 13: call to bufio.NewScanner (no model for it)",
+    "line 15: call to sc.Scan (no model for it)",
+    "line 18: call to sc.Err (no model for it)"
+   ],
+   "runs": []
+  },
+  {
+   "program": "S09_transfer_guarded_rollback",
+   "category": "A",
+   "status": "matches_go",
+   "forms": [
+    "line 19: CELL_CLOSURE_GUARD",
+    "line 49: OWNED_GUARD"
+   ],
+   "unsupported": [],
+   "runs": [
+    {
+     "run": "mode=- inject=-",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:3",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ]
+  },
+  {
+   "program": "S10_sum_rows_helper",
+   "category": "A",
+   "status": "unsupported",
+   "forms": [],
+   "unsupported": [
+    "line 15: Tx.Query (no model for this database/sql method yet)",
+    "line 22: Rows.Next (no model for this database/sql method yet)",
+    "line 24: Rows.Scan (no model for this database/sql method yet)",
+    "line 29: Rows.Err (no model for this database/sql method yet)"
+   ],
+   "runs": []
+  },
+  {
+   "program": "S11_begin_with_lock_helper",
+   "category": "A",
+   "status": "matches_go",
+   "forms": [
+    "line 32: TX_GUARD",
+    "line 54: OWNED_GUARD"
+   ],
+   "unsupported": [],
+   "runs": [
+    {
+     "run": "mode=- inject=-",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:3",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ]
+  },
+  {
+   "program": "S12_return_without_rollback",
+   "category": "C",
+   "status": "review",
+   "forms": [],
+   "unsupported": [],
+   "runs": []
+  },
+  {
+   "program": "S13_commit_partial_on_error",
+   "category": "A",
+   "status": "matches_go",
+   "forms": [
+    "line 19: TX_GUARD",
+    "line 46: OWNED_GUARD"
+   ],
+   "unsupported": [],
+   "runs": [
+    {
+     "run": "mode=- inject=-",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:3",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ]
+  },
+  {
+   "program": "S14_audit_after_commit",
+   "category": "C",
+   "status": "review",
+   "forms": [],
+   "unsupported": [],
+   "runs": []
+  },
+  {
+   "program": "S15_batch_loop_per_tx",
+   "category": "A",
+   "status": "matches_go",
+   "forms": [
+    "line 19: TX_GUARD",
+    "line 53: OWNED_GUARD"
+   ],
+   "unsupported": [],
+   "runs": [
+    {
+     "run": "mode=- inject=-",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:3",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ]
+  },
+  {
+   "program": "S16_explicit_rollback_branches",
+   "category": "A",
+   "status": "matches_go",
+   "forms": [
+    "line 46: OWNED_GUARD"
+   ],
+   "unsupported": [],
+   "runs": [
+    {
+     "run": "mode=- inject=-",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:3",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ]
+  },
+  {
+   "program": "S17_counter_and_log",
+   "category": "A",
+   "status": "unsupported",
+   "forms": [],
+   "unsupported": [
+    "line 33: builtin append",
+    "line 49: call to fmt.Sprintf (no model for it)"
+   ],
+   "runs": []
+  },
+  {
+   "program": "S18_rwmutex_config_readers",
+   "category": "A",
+   "status": "unsupported",
+   "forms": [],
+   "unsupported": [
+    "line 45: call to fmt.Sprintf (no model for it)",
+    "line 58: assignment target *ast.IndexExpr"
+   ],
+   "runs": []
+  },
+  {
+   "program": "S19_locked_helper",
+   "category": "B",
+   "status": "matches_go",
+   "forms": [
+    "struct Queue: MUTEX_INNER (Mutex<QueueInner>)",
+    "pushLocked: LOCKED_HELPER (takes the guard)",
+    "line 30: SCOPE_GUARD (deferred unlock)",
+    "line 36: SCOPE_GUARD (deferred unlock)",
+    "line 44: THREAD_SCOPE (WaitGroup fork/join)"
+   ],
+   "unsupported": [],
+   "runs": [
+    {
+     "run": "mode=- inject=-",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:3",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ]
+  },
+  {
+   "program": "S20_unlock_before_slow_work",
+   "category": "C",
+   "status": "review",
+   "forms": [],
+   "unsupported": [],
+   "runs": []
+  },
+  {
+   "program": "S21_string_reads_unlocked",
+   "category": "C",
+   "status": "review",
+   "forms": [],
+   "unsupported": [],
+   "runs": []
+  },
+  {
+   "program": "S22_ordered_account_locks",
+   "category": "C",
+   "status": "review",
+   "forms": [],
+   "unsupported": [],
+   "runs": []
+  },
+  {
+   "program": "S23_begin_end_split_lock",
+   "category": "C",
+   "status": "review",
+   "forms": [],
+   "unsupported": [],
+   "runs": []
+  },
+  {
+   "program": "S24_counter_under_rlock",
+   "category": "C",
+   "status": "review",
+   "forms": [],
+   "unsupported": [],
+   "runs": []
+  }
+ ]
+}

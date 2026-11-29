@@ -1,0 +1,42 @@
+Sealed set v2 (independently written, 24 programs): {'unsealed': '2026-11-28 00:56:02 PST', 'seal_checked': 26, 'seal_mismatches': [], 'programs': 24, 'categories_agree': 17, 'by_group': {'file': [5, 8], 'tx': [6, 8], 'lock': [6, 8]}, 'confusion': {'A->A': 8, 'A->C': 3, 'B->A': 3, 'B->B': 1, 'C->A': 1, 'C->C': 8}, 'conservative_errors': 3, 'unsafe_errors': 4, 'differential': {'programs': 24, 'generated': 5, 'matches_go': 5, 'review': 11, 'unsupported': 7, 'compile_failed': 1, 'runs': 75, 'runs_identical': 75}}
+  S01_copy_to_temp_sync                file  expected A decided A ok  ['src@13=A', 'dst@18=A']
+  S02_open_validate_helper             file  expected B decided A MISMATCH  ['f@13=A']
+      f: A OWNERSHIP_RETURN + OWNED_GUARD review=[]
+      label: The file's ownership leaves the helper on the success path and is released inside the helper on the validation-failure path. Behaviour is well defined and leak-free, but the translation must choose how to express this split (return Result<File> and let the error path drop/close explicitly with a printed close, versus a guard type or an Option), and the close on the failure path is an explicit, obs
+  S03_retry_open_loop                  file  expected A decided C MISMATCH  ['f@15=C']
+      f: C REVIEW review=['a path leaves the file open (may still be open when S03_retry_open_loop.scenario returns at line 21 (state Open)); is that intended?']
+      label: A failed open yields no resource, so no attempt leaks; exactly one file is ever owned, and it is closed once by the defer registered after the loop. Use happens before release. The loop translates to a loop producing Result<File> with the successful handle moved out, a single obvious translation.
+  S04_header_fast_path                 file  expected C decided C ok  ['f@12=C']
+  S05_strict_close                     file  expected C decided C ok  ['f@13=C']
+  S06_verify_after_close               file  expected C decided C ok  ['f@12=C']
+  S07_optional_second_file             file  expected B decided A MISMATCH  ['a@12=A', 'b@18=A']
+      a: A OWNED_GUARD review=[]
+      b: A OWNED_GUARD review=[]
+      label: Go's defer inside the if-block outlives the block: observed order in pair mode is use B, use A, close B, close A. A naive Rust scope for the block would close B before 'use A', changing the trace. Valid translations include hoisting an Option<File> declared after A (so it drops first) or an explicit cleanup stack; behaviour is well defined but the hoisting/representation choice must be documented.
+  S08_count_lines_borrow               file  expected A decided A ok  ['f@24=A']
+  S09_transfer_guarded_rollback        tx    expected A decided A ok  ['tx@15=A', 'db@44=A']
+  S10_sum_rows_helper                  tx    expected A decided A ok  ['rows@15=A', 'tx@33=A', 'db@59=A']
+  S11_begin_with_lock_helper           tx    expected B decided A MISMATCH  ['tx@15=A', 'db@49=A']
+      tx: A OWNERSHIP_RETURN + TX_GUARD review=[]
+      db: A OWNED_GUARD review=[]
+      label: Ownership of the transaction leaves the helper on success and is ended inside the helper (explicit, observable rollback) on the failure path. Behaviour is fully defined, but the translation must choose between returning Result<Tx> with an explicit rollback on the error path versus relying on drop, and the explicit 'rollback T true' print forces a documented choice.
+  S12_return_without_rollback          tx    expected C decided C ok  ['tx@15=C', 'db@40=A']
+  S13_commit_partial_on_error          tx    expected C decided A MISMATCH  ['tx@15=A', 'db@41=A']
+      tx: A TX_GUARD review=[]
+      db: A OWNED_GUARD review=[]
+      label: On the exec:2 path the program commits after a failed operation (observed '[db] commit T1' followed by result-error true). A commit on an error path is a rubric C: it is either a deliberate partial-commit policy or a bug, and the translation cannot decide which.
+  S14_audit_after_commit               tx    expected C decided C ok  ['tx@15=C', 'db@41=A']
+  S15_batch_loop_per_tx                tx    expected A decided A ok  ['tx@15=A', 'db@48=A']
+  S16_explicit_rollback_branches       tx    expected A decided A ok  ['tx@15=A', 'db@41=A']
+  S17_counter_and_log                  lock  expected A decided A ok  ['lock Tracker=A']
+  S18_rwmutex_config_readers           lock  expected A decided A ok  ['lock Config=A']
+  S19_locked_helper                    lock  expected B decided B ok  ['lock Queue=B']
+  S20_unlock_before_slow_work          lock  expected A decided C MISMATCH  ['lock Pool=C']
+      lock Pool: C REVIEW review=['field limit is accessed under mu on 1 of 2 accesses but not at testdata/sealed_v2/S20_unlock_before_slow_work/main.go:59 write in S20_unlock_before_slow_work.scenario: data race, or a deliberate unsynchronized access?'] facts=['field done: guarded (3/3 accesses hold mu, 1 writes)', 'field limit: inconsistent (1/2 accesses hold mu, 1 writes)', 'field next: guarded (4/4 accesses hold mu, 1 writes)', 'field sum: guarded (3/3 accesses hold mu, 1 writes)']
+      label: Every shared field (next, limit, done, sum) is touched only inside critical sections, and each Lock is paired with an explicit Unlock on every path within the same function, giving two disjoint critical sections around the unlocked slow call. Translates directly to two guard scopes (or drop(guard) before the slow call).
+  S21_string_reads_unlocked            lock  expected C decided C ok  ['lock Server=C']
+  S22_ordered_account_locks            lock  expected A decided C MISMATCH  ['lock Account=C']
+      lock Account: C REVIEW review=['field balance is accessed under mu on 1 of 5 accesses but not at testdata/sealed_v2/S22_ordered_account_locks/main.go:35 read in S22_ordered_account_locks.(*Bank).transfer; testdata/sealed_v2/S22_ordered_account_locks/main.go:35 write in S22_ordered_account_locks.(*Bank).transfer; testdata/sealed_v2/S22_ordered_account_locks/main.go:36 read in S22_ordered_account_locks.(*Bank).transfer; testdata/sealed_v2/S22_ordered_account_locks/main.go:36 write in S22_ordered_account_locks.(*Bank).transfer: data race, or a deliberate unsynchronized access?'] facts=['field balance: inconsistent (1/5 accesses hold mu, 2 writes)']
+      label: Each account's balance is only accessed under its own mutex, the two nested critical sections begin and end within transfer, and lock order is fixed by index. Transfers commute, so the final balances are deterministic. Translates to Vec<Mutex<Account>> with ordered guard acquisition.
+  S23_begin_end_split_lock             lock  expected C decided C ok  ['lock Ledger=C']
+  S24_counter_under_rlock              lock  expected C decided C ok  ['lock Cache=C']

@@ -1,0 +1,10 @@
+[package]
+name = "s09_transfer_guarded_rollback"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "s09_transfer_guarded_rollback"
+path = "src/main.rs"
+
+[dependencies]

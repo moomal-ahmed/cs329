@@ -1,0 +1,11 @@
+[package]
+name = "s03_retry_open_loop"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "S03_retry_open_loop"
+path = "src/main.rs"
+
+[dependencies]
+rescflow_rt = { path = "../../../../../rescflow_rt" }

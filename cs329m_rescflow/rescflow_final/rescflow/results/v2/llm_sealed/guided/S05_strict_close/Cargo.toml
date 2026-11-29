@@ -1,0 +1,11 @@
+[package]
+name = "s05_strict_close"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "S05_strict_close"
+path = "src/main.rs"
+
+[dependencies]
+rescflow_rt = { path = "../../../../../rescflow_rt" }

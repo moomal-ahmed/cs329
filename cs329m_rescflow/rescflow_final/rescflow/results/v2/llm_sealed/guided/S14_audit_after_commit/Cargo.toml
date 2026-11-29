@@ -1,0 +1,11 @@
+[package]
+name = "s14_audit_after_commit"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "S14_audit_after_commit"
+path = "src/main.rs"
+
+[dependencies]
+rescflow_rt = { path = "../../../../../rescflow_rt" }

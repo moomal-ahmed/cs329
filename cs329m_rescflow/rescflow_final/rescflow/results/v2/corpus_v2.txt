@@ -1,0 +1,47 @@
+RescFlow v2 over the corpus: 198 packages, status {'ok': 198}
+time per package: median 0.31s, max 47.7s, total 260s
+resource records: 116  by kind:category {'conn:A': 2, 'db:C': 3, 'file:A': 46, 'file:C': 28, 'rows:A': 18, 'rows:C': 6, 'stmt:A': 1, 'tx:A': 6, 'tx:C': 6}
+resource C reasons:
+    64  escapes where ownership cannot be followed
+    36  fact unavailable
+    10  a path leaves the file open
+     9  ends the file twice
+     9  uses the file after it is closed
+     3  on some path
+     3  a path leaves the db open
+lock reports (structs/package mutexes): 88  categories {'B': 9, 'A': 44, 'C': 35}
+lock field status: {'unguarded-written': 86, 'inconsistent': 108, 'guarded': 126, 'unguarded-read': 105, 'init-only': 28}
+lock C reasons:
+   108  inconsistent field
+    13  sync.Locker interface
+     4  cross-function critical section
+     4  other
+     4  unlock of unlocked
+     4  mutex copied
+     3  may still be locked at return
+per repo:
+  BurntSushi/toml              {'file:A': 2}
+  boyter/scc                   {'lock:A': 5, 'file:A': 3, 'lock:C': 2, 'file:C': 1}
+  doug-martin/goqu             {'lock:A': 3, 'lock:C': 1}
+  etcd-io/bbolt                {'lock:C': 1, 'file:C': 5, 'file:A': 8}
+  fsnotify/fsnotify            {'lock:C': 1, 'lock:A': 1}
+  go-gorp/gorp                 {'tx:A': 2}
+  go-sql-driver/mysql          {'file:C': 1, 'lock:A': 6}
+  gocraft/dbr                  {'db:C': 1, 'tx:A': 1}
+  gorilla/websocket            {'lock:B': 1, 'lock:A': 1}
+  hashicorp/go-plugin          {'file:A': 4, 'lock:C': 2, 'lock:B': 2, 'lock:A': 3}
+  hashicorp/golang-lru         {'lock:B': 1, 'lock:A': 1, 'lock:C': 1}
+  hashicorp/raft               {'file:A': 5, 'file:C': 1, 'lock:A': 6, 'lock:C': 8, 'lock:B': 1}
+  hashicorp/yamux              {'lock:C': 2, 'lock:A': 1}
+  jmoiron/sqlx                 {'rows:C': 4, 'db:C': 1, 'tx:A': 3, 'rows:A': 14, 'conn:A': 1, 'lock:A': 2}
+  klauspost/compress           {'file:A': 7, 'file:C': 10, 'lock:A': 7, 'lock:C': 3}
+  lopezator/migrator           {'rows:A': 1, 'tx:C': 1}
+  mholt/archives               {'file:A': 4, 'file:C': 4, 'lock:B': 1}
+  natefinch/lumberjack         {'file:A': 2, 'file:C': 2, 'lock:B': 1}
+  panjf2000/ants               {'lock:C': 1}
+  pocketbase/dbx               {'db:C': 1, 'tx:C': 3, 'rows:C': 2, 'lock:A': 1}
+  prometheus/client_golang     {'file:A': 1, 'file:C': 1, 'lock:C': 9, 'lock:B': 1}
+  spf13/afero                  {'file:A': 3, 'lock:B': 1, 'lock:A': 2, 'lock:C': 1}
+  spf13/cobra                  {'file:A': 7, 'file:C': 3}
+  uber-go/zap                  {'lock:A': 5, 'lock:C': 2}
+  uptrace/bun                  {'rows:A': 3, 'conn:A': 1, 'tx:C': 2, 'stmt:A': 1, 'lock:C': 1}

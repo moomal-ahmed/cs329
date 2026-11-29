@@ -1,0 +1,10 @@
+[package]
+name = "s21_string_reads_unlocked"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "s21_string_reads_unlocked"
+path = "src/main.rs"
+
+[dependencies]

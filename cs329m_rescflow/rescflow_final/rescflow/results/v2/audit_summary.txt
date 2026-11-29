@@ -1,0 +1,32 @@
+RescFlow v2 manual audit (seed 329; 65 sampled findings, judged from the Go source only)
+
+resource_A (15):               correct 15, wrong-should-be-C 0, unclear 0
+resource_C (15):               true-positive 6, false-positive 9
+lock_inconsistent_fields (25): real-race 3, benign-by-design 22, tool-error 0, unclear 0
+lock_guarded_structs (10):     correct 10, wrong 0  (split judged reasonable for 7; questionable for
+                               lumberjack.Logger, raft.InmemSnapshotStore, gorilla websocket.Conn)
+
+Causes of resource_C false positives: interface Write/Read on a borrowed io.Writer/io.Reader
+(cobra doc/completions x3, json.Decoder in scc) 4; os.File.Name() after Close 2; spurious escape
+through a wrapping struct/interface parameter (sqlx x2) 2; logging-hook function value (dbx) 1.
+Causes of benign lock_inconsistent_fields: field immutable after construction (channels, config
+pointers, slice headers, pageSize/localID) 13; callers hold the lock / locked helper 5 (incl. go-plugin
+reattach/newGRPCClient, scc Add/Check, bbolt mmap helpers); single-owner goroutine 2; atomics 1;
+other (Once/rwlock discipline) 1.
+
+Dominant patterns. Category A is reliable: every sampled A finding was a genuine single-owner
+pattern (defer-close, explicit close, or ownership return including moves into a returned wrapper
+struct). Category C is over-conservative: 9 of 15 are straightforward code flagged because the tool
+does not model borrow-only uses through stdlib/interface parameters (io.Writer, io.Reader, json.Decoder)
+or knows that os.File.Name() is legal after Close; it is also inconsistent, putting the identical sqlx
+QueryRowxContext and cobra "create, defer Close, write via io.Writer" patterns in A in one function and C
+in another. The C true positives are real (two outright leaks, an os.Exit bypassing trace.Stop,
+Once-guarded shared ownership, struct-field escape), though the stated reasons are sometimes wrong
+(the archives "double close" is a shadowed-err artifact; the real problem there is a leak). The lock
+"inconsistent field" check is mostly noise for the race question: 22/25 flagged fields are never
+reassigned after construction, are accessed atomically, or are touched only from locked helpers or a
+single owner goroutine; it needs immutability/atomic/locked-helper filtering. The 3 real races found
+(raft followerReplication.peer, bbolt DB.freelist and DB.stats in ReadOnly mode via lazy loadFreelist)
+are genuine but were buried among those. Guarded-field claims were all correct, but the proposed
+Mutex<Inner> split sometimes puts exported config fields inside the lock or ignores non-mutex
+disciplines (channel semaphores, reader/writer halves).

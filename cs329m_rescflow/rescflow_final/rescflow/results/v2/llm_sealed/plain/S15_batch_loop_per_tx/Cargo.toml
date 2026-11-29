@@ -1,0 +1,10 @@
+[package]
+name = "s15_batch_loop_per_tx"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "s15_batch_loop_per_tx"
+path = "src/main.rs"
+
+[dependencies]

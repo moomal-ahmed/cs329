@@ -1,0 +1,129 @@
+{
+ "meta": {
+  "runs": 15,
+  "machine": "Apple M1",
+  "cores": "8",
+  "go": "go version go1.26.11 darwin/arm64",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+ },
+ "rows": [
+  {
+   "program": "P1_files",
+   "status": "timed",
+   "forms": [
+    "line 15: OWNED_GUARD"
+   ],
+   "output": "ok 100000",
+   "go_gc_cycles": 11,
+   "go_time_s": {
+    "median": 2.1046420830000017,
+    "q1": 2.091103208,
+    "q3": 2.1271299999999975,
+    "min": 2.0823208330000043,
+    "max": 2.140169874999998
+   },
+   "rust_time_s": {
+    "median": 1.8913889580000003,
+    "q1": 1.8858090419999982,
+    "q3": 1.907117332999995,
+    "min": 1.8776423340000008,
+    "max": 1.9273228750000015
+   },
+   "go_rss_mb": {
+    "median": 10.09375,
+    "q1": 9.78125,
+    "q3": 10.1875,
+    "min": 9.578125,
+    "max": 10.828125
+   },
+   "rust_rss_mb": {
+    "median": 1.765625,
+    "q1": 1.765625,
+    "q3": 1.765625,
+    "min": 1.75,
+    "max": 1.765625
+   },
+   "speedup_median": 1.1127494818545944
+  },
+  {
+   "program": "P2_locks",
+   "status": "timed",
+   "forms": [
+    "struct Counter: MUTEX_INNER (Mutex<CounterInner>)",
+    "line 16: SCOPE_GUARD (deferred unlock)",
+    "line 25: SCOPE_GUARD (deferred unlock)",
+    "line 31: THREAD_SCOPE (WaitGroup fork/join)"
+   ],
+   "output": "total 2002000",
+   "go_gc_cycles": 0,
+   "go_time_s": {
+    "median": 0.2860737499999999,
+    "q1": 0.28483579199999554,
+    "q3": 0.28703041600000745,
+    "min": 0.2825271669999978,
+    "max": 0.28886987500000316
+   },
+   "rust_time_s": {
+    "median": 0.09740566699998965,
+    "q1": 0.09533495799999514,
+    "q3": 0.09838404200000639,
+    "min": 0.09363437500000771,
+    "max": 0.1098375830000009
+   },
+   "go_rss_mb": {
+    "median": 4.671875,
+    "q1": 4.65625,
+    "q3": 4.78125,
+    "min": 4.625,
+    "max": 4.859375
+   },
+   "rust_rss_mb": {
+    "median": 1.90625,
+    "q1": 1.90625,
+    "q3": 1.921875,
+    "min": 1.90625,
+    "max": 1.921875
+   },
+   "speedup_median": 2.936931277315008
+  },
+  {
+   "program": "P3_tx",
+   "status": "timed",
+   "forms": [
+    "line 16: TX_GUARD",
+    "line 29: OWNED_GUARD"
+   ],
+   "output": "?) [19997]\n[db] commit T19998\n[db] begin T19999\n[db] exec: INSERT INTO t VALUES (?) [19998]\n[db] commit T19999\n[db] begin T20000\n[db] exec: INSERT INTO t VALUES (?) [19999]\n[db] commit T20000\nok 20000",
+   "go_gc_cycles": 3,
+   "go_time_s": {
+    "median": 0.1547915410000087,
+    "q1": 0.15429262499999652,
+    "q3": 0.1550424999999933,
+    "min": 0.15228233300000227,
+    "max": 0.15697729100000402
+   },
+   "rust_time_s": {
+    "median": 0.11973224999999843,
+    "q1": 0.1194961669999941,
+    "q3": 0.12015800000000354,
+    "min": 0.11904508300000316,
+    "max": 0.12188720800000397
+   },
+   "go_rss_mb": {
+    "median": 10.71875,
+    "q1": 10.53125,
+    "q3": 10.84375,
+    "min": 10.375,
+    "max": 11.25
+   },
+   "rust_rss_mb": {
+    "median": 1.890625,
+    "q1": 1.890625,
+    "q3": 1.90625,
+    "min": 1.859375,
+    "max": 1.921875
+   },
+   "speedup_median": 1.292814099793587
+  }
+ ]
+}

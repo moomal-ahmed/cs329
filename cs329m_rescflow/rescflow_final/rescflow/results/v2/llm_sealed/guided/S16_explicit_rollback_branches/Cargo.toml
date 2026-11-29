@@ -1,0 +1,11 @@
+[package]
+name = "s16_explicit_rollback_branches"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "S16_explicit_rollback_branches"
+path = "src/main.rs"
+
+[dependencies]
+rescflow_rt = { path = "../../../../../rescflow_rt" }

@@ -1,0 +1,25 @@
+llm_plain: {'programs': 24, 'compiled': 24, 'matches_go': 24, 'declined': 0, 'runs': 210, 'runs_identical': 210, 'rust_lines': 3929, 'files_with_unsafe': 8, 'programs_with_review_markers': 14}
+  S01_copy_to_temp_sync                matches_go     runs 6/6 lines 229 unsafe True review 1
+  S02_open_validate_helper             matches_go     runs 9/9 lines 160 unsafe True review 1
+  S03_retry_open_loop                  matches_go     runs 6/6 lines 148 unsafe True review 1
+  S04_header_fast_path                 matches_go     runs 8/8 lines 151 unsafe True review 2
+  S05_strict_close                     matches_go     runs 9/9 lines 149 unsafe True review 2
+  S06_verify_after_close               matches_go     runs 9/9 lines 150 unsafe True review 2
+  S07_optional_second_file             matches_go     runs 10/10 lines 161 unsafe True review 1
+  S08_count_lines_borrow               matches_go     runs 6/6 lines 190 unsafe True review 1
+  S09_transfer_guarded_rollback        matches_go     runs 15/15 lines 250 unsafe False review 0
+  S10_sum_rows_helper                  matches_go     runs 15/15 lines 255 unsafe False review 0
+  S11_begin_with_lock_helper           matches_go     runs 15/15 lines 254 unsafe False review 0
+  S12_return_without_rollback          matches_go     runs 15/15 lines 244 unsafe False review 1
+  S13_commit_partial_on_error          matches_go     runs 15/15 lines 249 unsafe False review 1
+  S14_audit_after_commit               matches_go     runs 15/15 lines 248 unsafe False review 1
+  S15_batch_loop_per_tx                matches_go     runs 15/15 lines 253 unsafe False review 0
+  S16_explicit_rollback_branches       matches_go     runs 15/15 lines 243 unsafe False review 0
+  S17_counter_and_log                  matches_go     runs 4/4 lines 67 unsafe False review 0
+  S18_rwmutex_config_readers           matches_go     runs 3/3 lines 81 unsafe False review 0
+  S19_locked_helper                    matches_go     runs 3/3 lines 78 unsafe False review 0
+  S20_unlock_before_slow_work          matches_go     runs 4/4 lines 81 unsafe False review 0
+  S21_string_reads_unlocked            matches_go     runs 4/4 lines 68 unsafe False review 1
+  S22_ordered_account_locks            matches_go     runs 3/3 lines 60 unsafe False review 0
+  S23_begin_end_split_lock             matches_go     runs 3/3 lines 79 unsafe False review 1
+  S24_counter_under_rlock              matches_go     runs 3/3 lines 81 unsafe False review 1

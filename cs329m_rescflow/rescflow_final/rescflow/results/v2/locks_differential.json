@@ -1,0 +1,1939 @@
+{
+ "pattern": "./testdata/locks/...",
+ "summary": {
+  "programs": 12,
+  "generated": 5,
+  "matches_go": 5,
+  "review": 7,
+  "unsupported": 0,
+  "compile_failed": 0,
+  "runs": 450,
+  "runs_identical": 450
+ },
+ "rows": [
+  {
+   "program": "L01_counter",
+   "category": "C",
+   "status": "review",
+   "forms": [],
+   "unsupported": [],
+   "runs": []
+  },
+  {
+   "program": "L02_clean_counter",
+   "category": "A",
+   "status": "matches_go",
+   "forms": [
+    "struct Counter: MUTEX_INNER (Mutex<CounterInner>)",
+    "line 16: SCOPE_GUARD (deferred unlock)",
+    "line 23: SCOPE_GUARD (deferred unlock)",
+    "line 29: THREAD_SCOPE (WaitGroup fork/join)"
+   ],
+   "unsupported": [],
+   "runs": [
+    {
+     "run": "mode=- inject=- #0",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #4",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #5",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #6",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #7",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #8",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #9",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #10",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #11",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #12",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #13",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #14",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #15",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #16",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #17",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #18",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #19",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #20",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #21",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #22",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #23",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #24",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #25",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #26",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #27",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #28",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #29",
+     "match": true
+    },
+    {
+     "run": "missing file #0",
+     "match": true
+    },
+    {
+     "run": "missing file #1",
+     "match": true
+    },
+    {
+     "run": "missing file #2",
+     "match": true
+    },
+    {
+     "run": "missing file #3",
+     "match": true
+    },
+    {
+     "run": "missing file #4",
+     "match": true
+    },
+    {
+     "run": "missing file #5",
+     "match": true
+    },
+    {
+     "run": "missing file #6",
+     "match": true
+    },
+    {
+     "run": "missing file #7",
+     "match": true
+    },
+    {
+     "run": "missing file #8",
+     "match": true
+    },
+    {
+     "run": "missing file #9",
+     "match": true
+    },
+    {
+     "run": "missing file #10",
+     "match": true
+    },
+    {
+     "run": "missing file #11",
+     "match": true
+    },
+    {
+     "run": "missing file #12",
+     "match": true
+    },
+    {
+     "run": "missing file #13",
+     "match": true
+    },
+    {
+     "run": "missing file #14",
+     "match": true
+    },
+    {
+     "run": "missing file #15",
+     "match": true
+    },
+    {
+     "run": "missing file #16",
+     "match": true
+    },
+    {
+     "run": "missing file #17",
+     "match": true
+    },
+    {
+     "run": "missing file #18",
+     "match": true
+    },
+    {
+     "run": "missing file #19",
+     "match": true
+    },
+    {
+     "run": "missing file #20",
+     "match": true
+    },
+    {
+     "run": "missing file #21",
+     "match": true
+    },
+    {
+     "run": "missing file #22",
+     "match": true
+    },
+    {
+     "run": "missing file #23",
+     "match": true
+    },
+    {
+     "run": "missing file #24",
+     "match": true
+    },
+    {
+     "run": "missing file #25",
+     "match": true
+    },
+    {
+     "run": "missing file #26",
+     "match": true
+    },
+    {
+     "run": "missing file #27",
+     "match": true
+    },
+    {
+     "run": "missing file #28",
+     "match": true
+    },
+    {
+     "run": "missing file #29",
+     "match": true
+    },
+    {
+     "run": "no arguments #0",
+     "match": true
+    },
+    {
+     "run": "no arguments #1",
+     "match": true
+    },
+    {
+     "run": "no arguments #2",
+     "match": true
+    },
+    {
+     "run": "no arguments #3",
+     "match": true
+    },
+    {
+     "run": "no arguments #4",
+     "match": true
+    },
+    {
+     "run": "no arguments #5",
+     "match": true
+    },
+    {
+     "run": "no arguments #6",
+     "match": true
+    },
+    {
+     "run": "no arguments #7",
+     "match": true
+    },
+    {
+     "run": "no arguments #8",
+     "match": true
+    },
+    {
+     "run": "no arguments #9",
+     "match": true
+    },
+    {
+     "run": "no arguments #10",
+     "match": true
+    },
+    {
+     "run": "no arguments #11",
+     "match": true
+    },
+    {
+     "run": "no arguments #12",
+     "match": true
+    },
+    {
+     "run": "no arguments #13",
+     "match": true
+    },
+    {
+     "run": "no arguments #14",
+     "match": true
+    },
+    {
+     "run": "no arguments #15",
+     "match": true
+    },
+    {
+     "run": "no arguments #16",
+     "match": true
+    },
+    {
+     "run": "no arguments #17",
+     "match": true
+    },
+    {
+     "run": "no arguments #18",
+     "match": true
+    },
+    {
+     "run": "no arguments #19",
+     "match": true
+    },
+    {
+     "run": "no arguments #20",
+     "match": true
+    },
+    {
+     "run": "no arguments #21",
+     "match": true
+    },
+    {
+     "run": "no arguments #22",
+     "match": true
+    },
+    {
+     "run": "no arguments #23",
+     "match": true
+    },
+    {
+     "run": "no arguments #24",
+     "match": true
+    },
+    {
+     "run": "no arguments #25",
+     "match": true
+    },
+    {
+     "run": "no arguments #26",
+     "match": true
+    },
+    {
+     "run": "no arguments #27",
+     "match": true
+    },
+    {
+     "run": "no arguments #28",
+     "match": true
+    },
+    {
+     "run": "no arguments #29",
+     "match": true
+    }
+   ]
+  },
+  {
+   "program": "L03_rw_cache",
+   "category": "A",
+   "status": "matches_go",
+   "forms": [
+    "struct Cache: MUTEX_INNER (RwLock<CacheInner>)",
+    "line 16: SCOPE_GUARD (deferred unlock)",
+    "line 27: SCOPE_GUARD (deferred unlock)",
+    "line 34: THREAD_SCOPE (WaitGroup fork/join)"
+   ],
+   "unsupported": [],
+   "runs": [
+    {
+     "run": "mode=- inject=- #0",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #4",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #5",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #6",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #7",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #8",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #9",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #10",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #11",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #12",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #13",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #14",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #15",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #16",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #17",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #18",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #19",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #20",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #21",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #22",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #23",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #24",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #25",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #26",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #27",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #28",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #29",
+     "match": true
+    },
+    {
+     "run": "missing file #0",
+     "match": true
+    },
+    {
+     "run": "missing file #1",
+     "match": true
+    },
+    {
+     "run": "missing file #2",
+     "match": true
+    },
+    {
+     "run": "missing file #3",
+     "match": true
+    },
+    {
+     "run": "missing file #4",
+     "match": true
+    },
+    {
+     "run": "missing file #5",
+     "match": true
+    },
+    {
+     "run": "missing file #6",
+     "match": true
+    },
+    {
+     "run": "missing file #7",
+     "match": true
+    },
+    {
+     "run": "missing file #8",
+     "match": true
+    },
+    {
+     "run": "missing file #9",
+     "match": true
+    },
+    {
+     "run": "missing file #10",
+     "match": true
+    },
+    {
+     "run": "missing file #11",
+     "match": true
+    },
+    {
+     "run": "missing file #12",
+     "match": true
+    },
+    {
+     "run": "missing file #13",
+     "match": true
+    },
+    {
+     "run": "missing file #14",
+     "match": true
+    },
+    {
+     "run": "missing file #15",
+     "match": true
+    },
+    {
+     "run": "missing file #16",
+     "match": true
+    },
+    {
+     "run": "missing file #17",
+     "match": true
+    },
+    {
+     "run": "missing file #18",
+     "match": true
+    },
+    {
+     "run": "missing file #19",
+     "match": true
+    },
+    {
+     "run": "missing file #20",
+     "match": true
+    },
+    {
+     "run": "missing file #21",
+     "match": true
+    },
+    {
+     "run": "missing file #22",
+     "match": true
+    },
+    {
+     "run": "missing file #23",
+     "match": true
+    },
+    {
+     "run": "missing file #24",
+     "match": true
+    },
+    {
+     "run": "missing file #25",
+     "match": true
+    },
+    {
+     "run": "missing file #26",
+     "match": true
+    },
+    {
+     "run": "missing file #27",
+     "match": true
+    },
+    {
+     "run": "missing file #28",
+     "match": true
+    },
+    {
+     "run": "missing file #29",
+     "match": true
+    },
+    {
+     "run": "no arguments #0",
+     "match": true
+    },
+    {
+     "run": "no arguments #1",
+     "match": true
+    },
+    {
+     "run": "no arguments #2",
+     "match": true
+    },
+    {
+     "run": "no arguments #3",
+     "match": true
+    },
+    {
+     "run": "no arguments #4",
+     "match": true
+    },
+    {
+     "run": "no arguments #5",
+     "match": true
+    },
+    {
+     "run": "no arguments #6",
+     "match": true
+    },
+    {
+     "run": "no arguments #7",
+     "match": true
+    },
+    {
+     "run": "no arguments #8",
+     "match": true
+    },
+    {
+     "run": "no arguments #9",
+     "match": true
+    },
+    {
+     "run": "no arguments #10",
+     "match": true
+    },
+    {
+     "run": "no arguments #11",
+     "match": true
+    },
+    {
+     "run": "no arguments #12",
+     "match": true
+    },
+    {
+     "run": "no arguments #13",
+     "match": true
+    },
+    {
+     "run": "no arguments #14",
+     "match": true
+    },
+    {
+     "run": "no arguments #15",
+     "match": true
+    },
+    {
+     "run": "no arguments #16",
+     "match": true
+    },
+    {
+     "run": "no arguments #17",
+     "match": true
+    },
+    {
+     "run": "no arguments #18",
+     "match": true
+    },
+    {
+     "run": "no arguments #19",
+     "match": true
+    },
+    {
+     "run": "no arguments #20",
+     "match": true
+    },
+    {
+     "run": "no arguments #21",
+     "match": true
+    },
+    {
+     "run": "no arguments #22",
+     "match": true
+    },
+    {
+     "run": "no arguments #23",
+     "match": true
+    },
+    {
+     "run": "no arguments #24",
+     "match": true
+    },
+    {
+     "run": "no arguments #25",
+     "match": true
+    },
+    {
+     "run": "no arguments #26",
+     "match": true
+    },
+    {
+     "run": "no arguments #27",
+     "match": true
+    },
+    {
+     "run": "no arguments #28",
+     "match": true
+    },
+    {
+     "run": "no arguments #29",
+     "match": true
+    }
+   ]
+  },
+  {
+   "program": "L04_unlock_before_slow",
+   "category": "A",
+   "status": "matches_go",
+   "forms": [
+    "struct Queue: MUTEX_INNER (Mutex<QueueInner>)",
+    "line 37: THREAD_SCOPE (WaitGroup fork/join)"
+   ],
+   "unsupported": [],
+   "runs": [
+    {
+     "run": "mode=- inject=- #0",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #4",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #5",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #6",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #7",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #8",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #9",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #10",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #11",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #12",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #13",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #14",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #15",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #16",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #17",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #18",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #19",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #20",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #21",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #22",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #23",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #24",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #25",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #26",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #27",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #28",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #29",
+     "match": true
+    },
+    {
+     "run": "missing file #0",
+     "match": true
+    },
+    {
+     "run": "missing file #1",
+     "match": true
+    },
+    {
+     "run": "missing file #2",
+     "match": true
+    },
+    {
+     "run": "missing file #3",
+     "match": true
+    },
+    {
+     "run": "missing file #4",
+     "match": true
+    },
+    {
+     "run": "missing file #5",
+     "match": true
+    },
+    {
+     "run": "missing file #6",
+     "match": true
+    },
+    {
+     "run": "missing file #7",
+     "match": true
+    },
+    {
+     "run": "missing file #8",
+     "match": true
+    },
+    {
+     "run": "missing file #9",
+     "match": true
+    },
+    {
+     "run": "missing file #10",
+     "match": true
+    },
+    {
+     "run": "missing file #11",
+     "match": true
+    },
+    {
+     "run": "missing file #12",
+     "match": true
+    },
+    {
+     "run": "missing file #13",
+     "match": true
+    },
+    {
+     "run": "missing file #14",
+     "match": true
+    },
+    {
+     "run": "missing file #15",
+     "match": true
+    },
+    {
+     "run": "missing file #16",
+     "match": true
+    },
+    {
+     "run": "missing file #17",
+     "match": true
+    },
+    {
+     "run": "missing file #18",
+     "match": true
+    },
+    {
+     "run": "missing file #19",
+     "match": true
+    },
+    {
+     "run": "missing file #20",
+     "match": true
+    },
+    {
+     "run": "missing file #21",
+     "match": true
+    },
+    {
+     "run": "missing file #22",
+     "match": true
+    },
+    {
+     "run": "missing file #23",
+     "match": true
+    },
+    {
+     "run": "missing file #24",
+     "match": true
+    },
+    {
+     "run": "missing file #25",
+     "match": true
+    },
+    {
+     "run": "missing file #26",
+     "match": true
+    },
+    {
+     "run": "missing file #27",
+     "match": true
+    },
+    {
+     "run": "missing file #28",
+     "match": true
+    },
+    {
+     "run": "missing file #29",
+     "match": true
+    },
+    {
+     "run": "no arguments #0",
+     "match": true
+    },
+    {
+     "run": "no arguments #1",
+     "match": true
+    },
+    {
+     "run": "no arguments #2",
+     "match": true
+    },
+    {
+     "run": "no arguments #3",
+     "match": true
+    },
+    {
+     "run": "no arguments #4",
+     "match": true
+    },
+    {
+     "run": "no arguments #5",
+     "match": true
+    },
+    {
+     "run": "no arguments #6",
+     "match": true
+    },
+    {
+     "run": "no arguments #7",
+     "match": true
+    },
+    {
+     "run": "no arguments #8",
+     "match": true
+    },
+    {
+     "run": "no arguments #9",
+     "match": true
+    },
+    {
+     "run": "no arguments #10",
+     "match": true
+    },
+    {
+     "run": "no arguments #11",
+     "match": true
+    },
+    {
+     "run": "no arguments #12",
+     "match": true
+    },
+    {
+     "run": "no arguments #13",
+     "match": true
+    },
+    {
+     "run": "no arguments #14",
+     "match": true
+    },
+    {
+     "run": "no arguments #15",
+     "match": true
+    },
+    {
+     "run": "no arguments #16",
+     "match": true
+    },
+    {
+     "run": "no arguments #17",
+     "match": true
+    },
+    {
+     "run": "no arguments #18",
+     "match": true
+    },
+    {
+     "run": "no arguments #19",
+     "match": true
+    },
+    {
+     "run": "no arguments #20",
+     "match": true
+    },
+    {
+     "run": "no arguments #21",
+     "match": true
+    },
+    {
+     "run": "no arguments #22",
+     "match": true
+    },
+    {
+     "run": "no arguments #23",
+     "match": true
+    },
+    {
+     "run": "no arguments #24",
+     "match": true
+    },
+    {
+     "run": "no arguments #25",
+     "match": true
+    },
+    {
+     "run": "no arguments #26",
+     "match": true
+    },
+    {
+     "run": "no arguments #27",
+     "match": true
+    },
+    {
+     "run": "no arguments #28",
+     "match": true
+    },
+    {
+     "run": "no arguments #29",
+     "match": true
+    }
+   ]
+  },
+  {
+   "program": "L05_locked_helper",
+   "category": "B",
+   "status": "matches_go",
+   "forms": [
+    "struct Account: MUTEX_INNER (Mutex<AccountInner>)",
+    "line 16: SCOPE_GUARD (deferred unlock)",
+    "line 22: SCOPE_GUARD (deferred unlock)",
+    "applyLocked: LOCKED_HELPER (takes the guard)",
+    "line 37: SCOPE_GUARD (deferred unlock)",
+    "line 43: THREAD_SCOPE (WaitGroup fork/join)"
+   ],
+   "unsupported": [],
+   "runs": [
+    {
+     "run": "mode=- inject=- #0",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #4",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #5",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #6",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #7",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #8",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #9",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #10",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #11",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #12",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #13",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #14",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #15",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #16",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #17",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #18",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #19",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #20",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #21",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #22",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #23",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #24",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #25",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #26",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #27",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #28",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #29",
+     "match": true
+    },
+    {
+     "run": "missing file #0",
+     "match": true
+    },
+    {
+     "run": "missing file #1",
+     "match": true
+    },
+    {
+     "run": "missing file #2",
+     "match": true
+    },
+    {
+     "run": "missing file #3",
+     "match": true
+    },
+    {
+     "run": "missing file #4",
+     "match": true
+    },
+    {
+     "run": "missing file #5",
+     "match": true
+    },
+    {
+     "run": "missing file #6",
+     "match": true
+    },
+    {
+     "run": "missing file #7",
+     "match": true
+    },
+    {
+     "run": "missing file #8",
+     "match": true
+    },
+    {
+     "run": "missing file #9",
+     "match": true
+    },
+    {
+     "run": "missing file #10",
+     "match": true
+    },
+    {
+     "run": "missing file #11",
+     "match": true
+    },
+    {
+     "run": "missing file #12",
+     "match": true
+    },
+    {
+     "run": "missing file #13",
+     "match": true
+    },
+    {
+     "run": "missing file #14",
+     "match": true
+    },
+    {
+     "run": "missing file #15",
+     "match": true
+    },
+    {
+     "run": "missing file #16",
+     "match": true
+    },
+    {
+     "run": "missing file #17",
+     "match": true
+    },
+    {
+     "run": "missing file #18",
+     "match": true
+    },
+    {
+     "run": "missing file #19",
+     "match": true
+    },
+    {
+     "run": "missing file #20",
+     "match": true
+    },
+    {
+     "run": "missing file #21",
+     "match": true
+    },
+    {
+     "run": "missing file #22",
+     "match": true
+    },
+    {
+     "run": "missing file #23",
+     "match": true
+    },
+    {
+     "run": "missing file #24",
+     "match": true
+    },
+    {
+     "run": "missing file #25",
+     "match": true
+    },
+    {
+     "run": "missing file #26",
+     "match": true
+    },
+    {
+     "run": "missing file #27",
+     "match": true
+    },
+    {
+     "run": "missing file #28",
+     "match": true
+    },
+    {
+     "run": "missing file #29",
+     "match": true
+    },
+    {
+     "run": "no arguments #0",
+     "match": true
+    },
+    {
+     "run": "no arguments #1",
+     "match": true
+    },
+    {
+     "run": "no arguments #2",
+     "match": true
+    },
+    {
+     "run": "no arguments #3",
+     "match": true
+    },
+    {
+     "run": "no arguments #4",
+     "match": true
+    },
+    {
+     "run": "no arguments #5",
+     "match": true
+    },
+    {
+     "run": "no arguments #6",
+     "match": true
+    },
+    {
+     "run": "no arguments #7",
+     "match": true
+    },
+    {
+     "run": "no arguments #8",
+     "match": true
+    },
+    {
+     "run": "no arguments #9",
+     "match": true
+    },
+    {
+     "run": "no arguments #10",
+     "match": true
+    },
+    {
+     "run": "no arguments #11",
+     "match": true
+    },
+    {
+     "run": "no arguments #12",
+     "match": true
+    },
+    {
+     "run": "no arguments #13",
+     "match": true
+    },
+    {
+     "run": "no arguments #14",
+     "match": true
+    },
+    {
+     "run": "no arguments #15",
+     "match": true
+    },
+    {
+     "run": "no arguments #16",
+     "match": true
+    },
+    {
+     "run": "no arguments #17",
+     "match": true
+    },
+    {
+     "run": "no arguments #18",
+     "match": true
+    },
+    {
+     "run": "no arguments #19",
+     "match": true
+    },
+    {
+     "run": "no arguments #20",
+     "match": true
+    },
+    {
+     "run": "no arguments #21",
+     "match": true
+    },
+    {
+     "run": "no arguments #22",
+     "match": true
+    },
+    {
+     "run": "no arguments #23",
+     "match": true
+    },
+    {
+     "run": "no arguments #24",
+     "match": true
+    },
+    {
+     "run": "no arguments #25",
+     "match": true
+    },
+    {
+     "run": "no arguments #26",
+     "match": true
+    },
+    {
+     "run": "no arguments #27",
+     "match": true
+    },
+    {
+     "run": "no arguments #28",
+     "match": true
+    },
+    {
+     "run": "no arguments #29",
+     "match": true
+    }
+   ]
+  },
+  {
+   "program": "L06_write_under_rlock",
+   "category": "C",
+   "status": "review",
+   "forms": [],
+   "unsupported": [],
+   "runs": []
+  },
+  {
+   "program": "L07_lock_unlock_split",
+   "category": "C",
+   "status": "review",
+   "forms": [],
+   "unsupported": [],
+   "runs": []
+  },
+  {
+   "program": "L08_reentrant_deadlock",
+   "category": "C",
+   "status": "review",
+   "forms": [],
+   "unsupported": [],
+   "runs": []
+  },
+  {
+   "program": "L09_global_mutex",
+   "category": "A",
+   "status": "matches_go",
+   "forms": [
+    "line 15: SCOPE_GUARD (deferred unlock)",
+    "line 20: THREAD_SCOPE (WaitGroup fork/join)"
+   ],
+   "unsupported": [],
+   "runs": [
+    {
+     "run": "mode=- inject=- #0",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #4",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #5",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #6",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #7",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #8",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #9",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #10",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #11",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #12",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #13",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #14",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #15",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #16",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #17",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #18",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #19",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #20",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #21",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #22",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #23",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #24",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #25",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #26",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #27",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #28",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=- #29",
+     "match": true
+    },
+    {
+     "run": "missing file #0",
+     "match": true
+    },
+    {
+     "run": "missing file #1",
+     "match": true
+    },
+    {
+     "run": "missing file #2",
+     "match": true
+    },
+    {
+     "run": "missing file #3",
+     "match": true
+    },
+    {
+     "run": "missing file #4",
+     "match": true
+    },
+    {
+     "run": "missing file #5",
+     "match": true
+    },
+    {
+     "run": "missing file #6",
+     "match": true
+    },
+    {
+     "run": "missing file #7",
+     "match": true
+    },
+    {
+     "run": "missing file #8",
+     "match": true
+    },
+    {
+     "run": "missing file #9",
+     "match": true
+    },
+    {
+     "run": "missing file #10",
+     "match": true
+    },
+    {
+     "run": "missing file #11",
+     "match": true
+    },
+    {
+     "run": "missing file #12",
+     "match": true
+    },
+    {
+     "run": "missing file #13",
+     "match": true
+    },
+    {
+     "run": "missing file #14",
+     "match": true
+    },
+    {
+     "run": "missing file #15",
+     "match": true
+    },
+    {
+     "run": "missing file #16",
+     "match": true
+    },
+    {
+     "run": "missing file #17",
+     "match": true
+    },
+    {
+     "run": "missing file #18",
+     "match": true
+    },
+    {
+     "run": "missing file #19",
+     "match": true
+    },
+    {
+     "run": "missing file #20",
+     "match": true
+    },
+    {
+     "run": "missing file #21",
+     "match": true
+    },
+    {
+     "run": "missing file #22",
+     "match": true
+    },
+    {
+     "run": "missing file #23",
+     "match": true
+    },
+    {
+     "run": "missing file #24",
+     "match": true
+    },
+    {
+     "run": "missing file #25",
+     "match": true
+    },
+    {
+     "run": "missing file #26",
+     "match": true
+    },
+    {
+     "run": "missing file #27",
+     "match": true
+    },
+    {
+     "run": "missing file #28",
+     "match": true
+    },
+    {
+     "run": "missing file #29",
+     "match": true
+    },
+    {
+     "run": "no arguments #0",
+     "match": true
+    },
+    {
+     "run": "no arguments #1",
+     "match": true
+    },
+    {
+     "run": "no arguments #2",
+     "match": true
+    },
+    {
+     "run": "no arguments #3",
+     "match": true
+    },
+    {
+     "run": "no arguments #4",
+     "match": true
+    },
+    {
+     "run": "no arguments #5",
+     "match": true
+    },
+    {
+     "run": "no arguments #6",
+     "match": true
+    },
+    {
+     "run": "no arguments #7",
+     "match": true
+    },
+    {
+     "run": "no arguments #8",
+     "match": true
+    },
+    {
+     "run": "no arguments #9",
+     "match": true
+    },
+    {
+     "run": "no arguments #10",
+     "match": true
+    },
+    {
+     "run": "no arguments #11",
+     "match": true
+    },
+    {
+     "run": "no arguments #12",
+     "match": true
+    },
+    {
+     "run": "no arguments #13",
+     "match": true
+    },
+    {
+     "run": "no arguments #14",
+     "match": true
+    },
+    {
+     "run": "no arguments #15",
+     "match": true
+    },
+    {
+     "run": "no arguments #16",
+     "match": true
+    },
+    {
+     "run": "no arguments #17",
+     "match": true
+    },
+    {
+     "run": "no arguments #18",
+     "match": true
+    },
+    {
+     "run": "no arguments #19",
+     "match": true
+    },
+    {
+     "run": "no arguments #20",
+     "match": true
+    },
+    {
+     "run": "no arguments #21",
+     "match": true
+    },
+    {
+     "run": "no arguments #22",
+     "match": true
+    },
+    {
+     "run": "no arguments #23",
+     "match": true
+    },
+    {
+     "run": "no arguments #24",
+     "match": true
+    },
+    {
+     "run": "no arguments #25",
+     "match": true
+    },
+    {
+     "run": "no arguments #26",
+     "match": true
+    },
+    {
+     "run": "no arguments #27",
+     "match": true
+    },
+    {
+     "run": "no arguments #28",
+     "match": true
+    },
+    {
+     "run": "no arguments #29",
+     "match": true
+    }
+   ]
+  },
+  {
+   "program": "L10_value_receiver_copy",
+   "category": "C",
+   "status": "review",
+   "forms": [],
+   "unsupported": [],
+   "runs": []
+  },
+  {
+   "program": "L11_early_return_leak",
+   "category": "C",
+   "status": "review",
+   "forms": [],
+   "unsupported": [],
+   "runs": []
+  },
+  {
+   "program": "L12_double_checked",
+   "category": "C",
+   "status": "review",
+   "forms": [],
+   "unsupported": [],
+   "runs": []
+  }
+ ]
+}

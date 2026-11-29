@@ -1,0 +1,11 @@
+[package]
+name = "s11_begin_with_lock_helper"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "S11_begin_with_lock_helper"
+path = "src/main.rs"
+
+[dependencies]
+rescflow_rt = { path = "../../../../../rescflow_rt" }

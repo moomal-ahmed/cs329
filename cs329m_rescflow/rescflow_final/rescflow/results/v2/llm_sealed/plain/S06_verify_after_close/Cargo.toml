@@ -1,0 +1,10 @@
+[package]
+name = "s06_verify_after_close"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "s06_verify_after_close"
+path = "src/main.rs"
+
+[dependencies]

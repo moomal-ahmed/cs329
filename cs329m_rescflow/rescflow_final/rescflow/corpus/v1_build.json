@@ -1,0 +1,21 @@
+{
+  "binary": "/Users/moomalahmed/rescflow-tools/rescflow-v1",
+  "built": "2026-11-28 00:09",
+  "command": "go build -o ~/rescflow-tools/rescflow-v1 ./cmd/rescflow (from the project root)",
+  "toolchain": "go1.26.11 darwin/arm64",
+  "module": "example.com/rescflow (golang.org/x/tools v0.50.0)",
+  "binary_sha256": "aa52510c7a0ee856c21b9279404bcdbec699586eb7be61e4822deb57c66a520a",
+  "source_sha256_at_build": {
+    "internal/analysis/analyze.go": "36bde282feca6ea4fe9cc0182bf8621576a0755a6d877b1bfedd56a497f9bf10",
+    "internal/analysis/explore.go": "adec719b9070cbd5db7e8ea0f2a08b6d44c56cfedde9608a760037247c7c6144",
+    "internal/analysis/gen.go": "d5f2ee689c35028076c9d560ac84e758b67a874ecb4a96506c7ead0f3deabdba",
+    "internal/analysis/load.go": "3080e53fd4b6ae7565816b39f5024169c03d37cd328efaff04c28642f100ca7c",
+    "internal/analysis/model.go": "19fde036e5bdb4474c351d3d605ecee6db20ab8882e6830f5ee87b7429793f72",
+    "internal/analysis/report.go": "527dc34abddd54aeaa2661f7035ee426281c106c257278256a3fdfffb628a272",
+    "internal/analysis/review.go": "2ef0b166ff5114a3ad70a6b8cb0c930184b988e20dccedf145660238b4c6f6b1",
+    "internal/analysis/rules.go": "3738078079d9ef6e636ee6f49c7ba081174313db9436c07c5de2ad8da5b8c970",
+    "internal/analysis/state.go": "f9ea5f9e6527db60fd7a8a8a030658f3fff0ae4a0f1aeb2fb650afa657fc8ae1",
+    "cmd/rescflow/main.go": "78dc8075a78a9be02b477f79293b3cca64680b9addd78e8d21d34463e7df7207"
+  },
+  "note": "project directory is untracked in git (git status '?? rescflow_final/'), so the source hashes identify the analyzer version; parent repo HEAD was b3396ad09f0601c3a37ae7c9c4ff02c8fa449c6a"
+}

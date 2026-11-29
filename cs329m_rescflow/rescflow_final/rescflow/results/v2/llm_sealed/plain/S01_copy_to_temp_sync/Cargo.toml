@@ -1,0 +1,10 @@
+[package]
+name = "s01_copy_to_temp_sync"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "s01_copy_to_temp_sync"
+path = "src/main.rs"
+
+[dependencies]

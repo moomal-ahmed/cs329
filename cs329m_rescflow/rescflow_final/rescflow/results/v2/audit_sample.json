@@ -1,0 +1,1698 @@
+{
+ "seed": 329,
+ "population": {
+  "resource_A": 73,
+  "resource_C": 43,
+  "lock_inconsistent_fields": 108,
+  "lock_AB_structs_with_guarded_fields": 26
+ },
+ "resource_A": [
+  {
+   "type": "resource",
+   "repo": "spf13/cobra",
+   "pkg": "github.com/spf13/cobra",
+   "kind": "file",
+   "id": "powershell_completions.go:321",
+   "var": "outFile",
+   "func": "cobra.(*Command).genPowerShellCompletionFile",
+   "category": "A",
+   "plan": "OWNED_GUARD",
+   "review": [],
+   "facts": [
+    "resource kind: file",
+    "defer@325 in cobra.(*Command).genPowerShellCompletionFile: registration always; outFile: value fixed at registration = {outFile@321}"
+   ]
+  },
+  {
+   "type": "resource",
+   "repo": "go-gorp/gorp",
+   "pkg": "github.com/go-gorp/gorp/v3",
+   "kind": "tx",
+   "id": "gorp.go:671",
+   "var": "?",
+   "func": "v3.begin",
+   "category": "A",
+   "plan": "OWNERSHIP_RETURN",
+   "review": [],
+   "facts": [
+    "resource kind: tx",
+    "escape: line 671: returned to the caller of v3.begin (ownership transfer)"
+   ]
+  },
+  {
+   "type": "resource",
+   "repo": "BurntSushi/toml",
+   "pkg": "github.com/BurntSushi/toml/cmd/tomlv",
+   "kind": "file",
+   "id": "cmd/tomlv/main.go:48",
+   "var": "fp",
+   "func": "tomlv.main",
+   "category": "A",
+   "plan": "EXPLICIT_CLOSE",
+   "review": [],
+   "facts": [
+    "resource kind: file",
+    "released by an explicit close, no defer"
+   ]
+  },
+  {
+   "type": "resource",
+   "repo": "uptrace/bun",
+   "pkg": "github.com/uptrace/bun",
+   "kind": "conn",
+   "id": "db.go:417",
+   "var": "conn",
+   "func": "bun.(*DB).Conn",
+   "category": "A",
+   "plan": "OWNERSHIP_RETURN",
+   "review": [],
+   "facts": [
+    "resource kind: conn",
+    "escape: line 421: returned to the caller of bun.(*DB).Conn (ownership transfer)"
+   ]
+  },
+  {
+   "type": "resource",
+   "repo": "jmoiron/sqlx",
+   "pkg": "github.com/jmoiron/sqlx",
+   "kind": "rows",
+   "id": "sqlx_context.go:172",
+   "var": "rows",
+   "func": "sqlx.(*DB).QueryRowxContext",
+   "category": "A",
+   "plan": "OWNERSHIP_RETURN",
+   "review": [],
+   "facts": [
+    "resource kind: rows",
+    "escape: line 173: returned to the caller of sqlx.(*DB).QueryRowxContext (ownership transfer)"
+   ]
+  },
+  {
+   "type": "resource",
+   "repo": "hashicorp/raft",
+   "pkg": "github.com/hashicorp/raft",
+   "kind": "file",
+   "id": "file_snapshot.go:428",
+   "var": "parentFH",
+   "func": "raft.(*FileSnapshotSink).Close",
+   "category": "A",
+   "plan": "OWNED_GUARD",
+   "review": [],
+   "facts": [
+    "resource kind: file",
+    "defer@433 in raft.(*FileSnapshotSink).Close: registration always; parentFH: cell t68(parentFH), read at exit"
+   ]
+  },
+  {
+   "type": "resource",
+   "repo": "jmoiron/sqlx",
+   "pkg": "github.com/jmoiron/sqlx",
+   "kind": "rows",
+   "id": "sqlx_context.go:352",
+   "var": "rows",
+   "func": "sqlx.(*Tx).QueryRowxContext",
+   "category": "A",
+   "plan": "OWNERSHIP_RETURN",
+   "review": [],
+   "facts": [
+    "resource kind: rows",
+    "escape: line 353: returned to the caller of sqlx.(*Tx).QueryRowxContext (ownership transfer)"
+   ]
+  },
+  {
+   "type": "resource",
+   "repo": "jmoiron/sqlx",
+   "pkg": "github.com/jmoiron/sqlx",
+   "kind": "rows",
+   "id": "sqlx.go:559",
+   "var": "r",
+   "func": "sqlx.(*qStmt).Queryx",
+   "category": "A",
+   "plan": "OWNERSHIP_RETURN",
+   "review": [],
+   "facts": [
+    "resource kind: rows",
+    "escape: line 563: returned to the caller of sqlx.(*qStmt).Queryx (ownership transfer)",
+    "escape: line 547: returned to the caller of sqlx.(*Stmt).Queryx (ownership transfer)"
+   ]
+  },
+  {
+   "type": "resource",
+   "repo": "mholt/archives",
+   "pkg": "github.com/mholt/archives",
+   "kind": "file",
+   "id": "fs.go:789",
+   "var": "?",
+   "func": "archives.(*DeepFS).Open",
+   "category": "A",
+   "plan": "OWNERSHIP_RETURN",
+   "review": [],
+   "facts": [
+    "resource kind: file",
+    "escape: line 789: returned to the caller of archives.(*DeepFS).Open (ownership transfer)"
+   ]
+  },
+  {
+   "type": "resource",
+   "repo": "spf13/cobra",
+   "pkg": "github.com/spf13/cobra",
+   "kind": "file",
+   "id": "zsh_completions.go:71",
+   "var": "outFile",
+   "func": "cobra.(*Command).genZshCompletionFile",
+   "category": "A",
+   "plan": "OWNED_GUARD",
+   "review": [],
+   "facts": [
+    "resource kind: file",
+    "defer@75 in cobra.(*Command).genZshCompletionFile: registration always; outFile: value fixed at registration = {outFile@71}"
+   ]
+  },
+  {
+   "type": "resource",
+   "repo": "spf13/afero",
+   "pkg": "github.com/spf13/afero",
+   "kind": "file",
+   "id": "os.go:55",
+   "var": "f",
+   "func": "afero.(OsFs).Open",
+   "category": "A",
+   "plan": "OWNERSHIP_RETURN",
+   "review": [],
+   "facts": [
+    "resource kind: file",
+    "escape: line 61: returned to the caller of afero.(OsFs).Open (ownership transfer)"
+   ]
+  },
+  {
+   "type": "resource",
+   "repo": "hashicorp/raft",
+   "pkg": "github.com/hashicorp/raft",
+   "kind": "file",
+   "id": "file_snapshot.go:506",
+   "var": "fh",
+   "func": "raft.(*FileSnapshotSink).writeMeta",
+   "category": "A",
+   "plan": "OWNED_GUARD",
+   "review": [],
+   "facts": [
+    "resource kind: file",
+    "defer@510 in raft.(*FileSnapshotSink).writeMeta: registration always; fh: cell t8(fh), read at exit"
+   ]
+  },
+  {
+   "type": "resource",
+   "repo": "klauspost/compress",
+   "pkg": "github.com/klauspost/compress/zip/internal/obscuretestdata",
+   "kind": "file",
+   "id": "zip/internal/obscuretestdata/obscuretestdata.go:44",
+   "var": "f",
+   "func": "obscuretestdata.ReadFile",
+   "category": "A",
+   "plan": "OWNED_GUARD",
+   "review": [],
+   "facts": [
+    "resource kind: file",
+    "defer@48 in obscuretestdata.ReadFile: registration always; f: value fixed at registration = {f@44}"
+   ]
+  },
+  {
+   "type": "resource",
+   "repo": "jmoiron/sqlx",
+   "pkg": "github.com/jmoiron/sqlx",
+   "kind": "rows",
+   "id": "sqlx_context.go:271",
+   "var": "rows",
+   "func": "sqlx.(*Conn).QueryRowxContext",
+   "category": "A",
+   "plan": "OWNERSHIP_RETURN",
+   "review": [],
+   "facts": [
+    "resource kind: rows",
+    "escape: line 272: returned to the caller of sqlx.(*Conn).QueryRowxContext (ownership transfer)"
+   ]
+  },
+  {
+   "type": "resource",
+   "repo": "jmoiron/sqlx",
+   "pkg": "github.com/jmoiron/sqlx",
+   "kind": "conn",
+   "id": "sqlx_context.go:214",
+   "var": "conn",
+   "func": "sqlx.(*DB).Connx",
+   "category": "A",
+   "plan": "OWNERSHIP_RETURN",
+   "review": [],
+   "facts": [
+    "resource kind: conn",
+    "escape: line 219: returned to the caller of sqlx.(*DB).Connx (ownership transfer)"
+   ]
+  }
+ ],
+ "resource_C": [
+  {
+   "type": "resource",
+   "repo": "mholt/archives",
+   "pkg": "github.com/mholt/archives",
+   "kind": "file",
+   "id": "fs.go:367",
+   "var": "archiveFile",
+   "func": "archives.(ArchiveFS).Open",
+   "category": "C",
+   "plan": "REVIEW",
+   "review": [
+    "fact unavailable (dispatch-unknown, line 423): interface method call whose concrete receiver types are unknown",
+    "fact unavailable (dispatch-unknown, line 500): interface method call whose concrete receiver types are unknown",
+    "fact unavailable (dispatch-unknown, line 502): interface method call whose concrete receiver types are unknown",
+    "ends the file twice (double close: already closed when released by Close at line 371 (defer@371 at return@408)); which one is the real end?",
+    "on some path: possible double close at line 371 (defer@371 at return@408): already closed on some paths",
+    "ends the file twice (double close: already closed when released by Close at line 371 (defer@371 at return@405)); which one is the real end?",
+    "escapes where ownership cannot be followed: line 423: passed to an interface call with unknown implementations",
+    "escapes where ownership cannot be followed: line 500: passed to an interface call with unknown implementations",
+    "escapes where ownership cannot be followed: line 502: passed to an interface call with unknown implementations"
+   ],
+   "facts": [
+    "resource kind: file",
+    "fact unavailable (dispatch-unknown, line 423): interface method call whose concrete receiver types are unknown",
+    "fact unavailable (dispatch-unknown, line 500): interface method call whose concrete receiver types are unknown",
+    "fact unavailable (dispatch-unknown, line 502): interface method call whose concrete receiver types are unknown",
+    "ends the file twice (double close: already closed when released by Close at line 371 (defer@371 at return@408)); which one is the real end?",
+    "on some path: possible double close at line 371 (defer@371 at return@408): already closed on some paths",
+    "ends the file twice (double close: already closed when released by Close at line 371 (defer@371 at return@405)); which one is the real end?",
+    "escapes where ownership cannot be followed: line 423: passed to an interface call with unknown implementations"
+   ]
+  },
+  {
+   "type": "resource",
+   "repo": "klauspost/compress",
+   "pkg": "github.com/klauspost/compress/s2/cmd/s2c",
+   "kind": "file",
+   "id": "s2/cmd/s2c/main.go:578",
+   "var": "file",
+   "func": "s2c.openFile",
+   "category": "C",
+   "plan": "REVIEW",
+   "review": [
+    "fact unavailable (dispatch-unknown, line 193): interface method call whose concrete receiver types are unknown",
+    "fact unavailable (dispatch-unknown, line 274): interface method call whose concrete receiver types are unknown",
+    "fact unavailable (unknown-callee, line 449): resource passed to a function without an analyzable body",
+    "fact unavailable (unknown-callee, line 0): resource passed to a function without an analyzable body",
+    "fact unavailable (dispatch-unknown, line 361): interface method call whose concrete receiver types are unknown",
+    "escapes where ownership cannot be followed: line 193: passed to an interface call with unknown implementations",
+    "escapes where ownership cannot be followed: line 274: passed to an interface call with unknown implementations",
+    "escapes where ownership cannot be followed: line 449: passed to readahead.NewReaderSize (no analyzable body (outside the analyzed packages))",
+    "escapes where ownership cannot be followed: line 516: passed to sync.(*Once).Do (no analyzable body (outside the analyzed packages)) (inside s2c.main$4$4)",
+    "escapes where ownership cannot be followed: line 531: passed to sync.(*Once).Do (no analyzable body (outside the analyzed packages)) (inside s2c.main$4$4)",
+    "escapes where ownership cannot be followed: line 448: passed to sync.(*Once).Do (no analyzable body (outside the analyzed packages))",
+    "escapes where ownership cannot be followed: line 361: passed to an interface call with unknown implementations"
+   ],
+   "facts": [
+    "resource kind: file",
+    "fact unavailable (dispatch-unknown, line 193): interface method call whose concrete receiver types are unknown",
+    "fact unavailable (dispatch-unknown, line 274): interface method call whose concrete receiver types are unknown",
+    "fact unavailable (unknown-callee, line 449): resource passed to a function without an analyzable body",
+    "fact unavailable (unknown-callee, line 0): resource passed to a function without an analyzable body",
+    "fact unavailable (dispatch-unknown, line 361): interface method call whose concrete receiver types are unknown",
+    "escapes where ownership cannot be followed: line 193: passed to an interface call with unknown implementations",
+    "escapes where ownership cannot be followed: line 274: passed to an interface call with unknown implementations"
+   ]
+  },
+  {
+   "type": "resource",
+   "repo": "boyter/scc",
+   "pkg": "github.com/boyter/scc/v4/scripts",
+   "kind": "file",
+   "id": "scripts/include.go:44",
+   "var": "file",
+   "func": "scripts.loadLanguages",
+   "category": "C",
+   "plan": "REVIEW",
+   "review": [
+    "fact unavailable (dispatch-unknown, line 52): interface method call whose concrete receiver types are unknown",
+    "escapes where ownership cannot be followed: line 52: passed to an interface call with unknown implementations"
+   ],
+   "facts": [
+    "resource kind: file",
+    "fact unavailable (dispatch-unknown, line 52): interface method call whose concrete receiver types are unknown",
+    "escapes where ownership cannot be followed: line 52: passed to an interface call with unknown implementations"
+   ]
+  },
+  {
+   "type": "resource",
+   "repo": "pocketbase/dbx",
+   "pkg": "github.com/pocketbase/dbx",
+   "kind": "rows",
+   "id": "query.go:339",
+   "var": "rr",
+   "func": "dbx.(*Query).Rows",
+   "category": "C",
+   "plan": "REVIEW",
+   "review": [
+    "fact unavailable (dynamic-call, line 351): call through a function value",
+    "escapes where ownership cannot be followed: line 351: passed to a call through a function value"
+   ],
+   "facts": [
+    "resource kind: rows",
+    "fact unavailable (dynamic-call, line 351): call through a function value",
+    "escapes where ownership cannot be followed: line 351: passed to a call through a function value"
+   ]
+  },
+  {
+   "type": "resource",
+   "repo": "jmoiron/sqlx",
+   "pkg": "github.com/jmoiron/sqlx",
+   "kind": "rows",
+   "id": "named.go:57",
+   "var": "?",
+   "func": "sqlx.(*NamedStmt).Query",
+   "category": "C",
+   "plan": "REVIEW",
+   "review": [
+    "escapes where ownership cannot be followed: line 108: passed to an interface call with unknown implementations (inside sqlx.scanAll)"
+   ],
+   "facts": [
+    "resource kind: rows",
+    "escapes where ownership cannot be followed: line 108: passed to an interface call with unknown implementations (inside sqlx.scanAll)"
+   ]
+  },
+  {
+   "type": "resource",
+   "repo": "spf13/cobra",
+   "pkg": "github.com/spf13/cobra/doc",
+   "kind": "file",
+   "id": "doc/yaml_docs.go:72",
+   "var": "f",
+   "func": "doc.GenYamlTreeCustom",
+   "category": "C",
+   "plan": "REVIEW",
+   "review": [
+    "escapes where ownership cannot be followed: line 81: passed to an interface call with unknown implementations (inside doc.GenYamlCustom)"
+   ],
+   "facts": [
+    "resource kind: file",
+    "escapes where ownership cannot be followed: line 81: passed to an interface call with unknown implementations (inside doc.GenYamlCustom)"
+   ]
+  },
+  {
+   "type": "resource",
+   "repo": "hashicorp/raft",
+   "pkg": "github.com/hashicorp/raft",
+   "kind": "file",
+   "id": "file_snapshot.go:207",
+   "var": "fh",
+   "func": "raft.(*FileSnapshotStore).Create",
+   "category": "C",
+   "plan": "REVIEW",
+   "review": [
+    "fact unavailable (collection, line 218): resource stored in a slice, array element, map or channel",
+    "escapes where ownership cannot be followed: line 218: stored in a slice/array element"
+   ],
+   "facts": [
+    "resource kind: file",
+    "fact unavailable (collection, line 218): resource stored in a slice, array element, map or channel",
+    "escapes where ownership cannot be followed: line 218: stored in a slice/array element"
+   ]
+  },
+  {
+   "type": "resource",
+   "repo": "klauspost/compress",
+   "pkg": "github.com/klauspost/compress/s2/cmd/s2c",
+   "kind": "file",
+   "id": "s2/cmd/s2c/main.go:166",
+   "var": "f",
+   "func": "s2c.main",
+   "category": "C",
+   "plan": "REVIEW",
+   "review": [
+    "fact unavailable (exit-bypass, line 173): os.Exit / log.Fatal while a deferred cleanup or open resource is pending",
+    "fact unavailable (exit-bypass, line 332): os.Exit / log.Fatal while a deferred cleanup or open resource is pending"
+   ],
+   "facts": [
+    "resource kind: file",
+    "fact unavailable (exit-bypass, line 173): os.Exit / log.Fatal while a deferred cleanup or open resource is pending",
+    "fact unavailable (exit-bypass, line 332): os.Exit / log.Fatal while a deferred cleanup or open resource is pending"
+   ]
+  },
+  {
+   "type": "resource",
+   "repo": "jmoiron/sqlx",
+   "pkg": "github.com/jmoiron/sqlx",
+   "kind": "rows",
+   "id": "sqlx_context.go:409",
+   "var": "rows",
+   "func": "sqlx.(*qStmt).QueryRowxContext",
+   "category": "C",
+   "plan": "REVIEW",
+   "review": [
+    "escapes where ownership cannot be followed: line 110: passed to reflectx.(*Mapper).TraversalsByName (no analyzable body (outside the analyzed packages)) (inside sqlx.(*Row).scanAny)"
+   ],
+   "facts": [
+    "resource kind: rows",
+    "escapes where ownership cannot be followed: line 110: passed to reflectx.(*Mapper).TraversalsByName (no analyzable body (outside the analyzed packages)) (inside sqlx.(*Row).scanAny)"
+   ]
+  },
+  {
+   "type": "resource",
+   "repo": "klauspost/compress",
+   "pkg": "github.com/klauspost/compress/s2/cmd/s2d",
+   "kind": "file",
+   "id": "s2/cmd/s2d/main.go:362",
+   "var": "file",
+   "func": "s2d.openFile",
+   "category": "C",
+   "plan": "REVIEW",
+   "review": [
+    "fact unavailable (dispatch-unknown, line 151): interface method call whose concrete receiver types are unknown",
+    "fact unavailable (unknown-callee, line 256): resource passed to a function without an analyzable body",
+    "fact unavailable (unknown-callee, line 311): resource passed to a function without an analyzable body",
+    "escapes where ownership cannot be followed: line 151: passed to an interface call with unknown implementations",
+    "escapes where ownership cannot be followed: line 256: passed to readahead.NewReaderSize (no analyzable body (outside the analyzed packages))",
+    "escapes where ownership cannot be followed: line 311: passed to s2.(*Reader).Reset (no analyzable body (outside the analyzed packages))"
+   ],
+   "facts": [
+    "resource kind: file",
+    "fact unavailable (dispatch-unknown, line 151): interface method call whose concrete receiver types are unknown",
+    "fact unavailable (unknown-callee, line 256): resource passed to a function without an analyzable body",
+    "fact unavailable (unknown-callee, line 311): resource passed to a function without an analyzable body",
+    "escapes where ownership cannot be followed: line 151: passed to an interface call with unknown implementations",
+    "escapes where ownership cannot be followed: line 256: passed to readahead.NewReaderSize (no analyzable body (outside the analyzed packages))",
+    "escapes where ownership cannot be followed: line 311: passed to s2.(*Reader).Reset (no analyzable body (outside the analyzed packages))"
+   ]
+  },
+  {
+   "type": "resource",
+   "repo": "prometheus/client_golang",
+   "pkg": "github.com/prometheus/client_golang/prometheus",
+   "kind": "file",
+   "id": "prometheus/registry.go:798",
+   "var": "tmp",
+   "func": "prometheus.WriteToTextfile",
+   "category": "C",
+   "plan": "REVIEW",
+   "review": [
+    "fact unavailable (unknown-callee, line 810): resource passed to a function without an analyzable body",
+    "uses the file after it is closed (use after close at line 819 (call os.(*File).Name)); Rust ownership rejects this. Which side should own the file?",
+    "uses the file after it is closed (use after close at line 822 (call os.(*File).Name)); Rust ownership rejects this. Which side should own the file?",
+    "escapes where ownership cannot be followed: line 810: passed to expfmt.MetricFamilyToText (no analyzable body (outside the analyzed packages))"
+   ],
+   "facts": [
+    "resource kind: file",
+    "fact unavailable (unknown-callee, line 810): resource passed to a function without an analyzable body",
+    "uses the file after it is closed (use after close at line 819 (call os.(*File).Name)); Rust ownership rejects this. Which side should own the file?",
+    "uses the file after it is closed (use after close at line 822 (call os.(*File).Name)); Rust ownership rejects this. Which side should own the file?",
+    "escapes where ownership cannot be followed: line 810: passed to expfmt.MetricFamilyToText (no analyzable body (outside the analyzed packages))"
+   ]
+  },
+  {
+   "type": "resource",
+   "repo": "etcd-io/bbolt",
+   "pkg": "go.etcd.io/bbolt/cmd/bbolt/command",
+   "kind": "file",
+   "id": "cmd/bbolt/command/command_bench.go:81",
+   "var": "f",
+   "func": "command.(*benchOptions).Validate",
+   "category": "C",
+   "plan": "REVIEW",
+   "review": [
+    "uses the file after it is closed (use after close at line 86 (call os.(*File).Name)); Rust ownership rejects this. Which side should own the file?",
+    "uses the file after it is closed (use after close at line 87 (call os.(*File).Name)); Rust ownership rejects this. Which side should own the file?"
+   ],
+   "facts": [
+    "resource kind: file",
+    "uses the file after it is closed (use after close at line 86 (call os.(*File).Name)); Rust ownership rejects this. Which side should own the file?",
+    "uses the file after it is closed (use after close at line 87 (call os.(*File).Name)); Rust ownership rejects this. Which side should own the file?"
+   ]
+  },
+  {
+   "type": "resource",
+   "repo": "klauspost/compress",
+   "pkg": "github.com/klauspost/compress/internal/fuzz",
+   "kind": "file",
+   "id": "internal/fuzz/helpers.go:36",
+   "var": "file",
+   "func": "fuzz.AddFromZip",
+   "category": "C",
+   "plan": "REVIEW",
+   "review": [
+    "a path leaves the file open (may still be open when fuzz.AddFromZip returns at line 42 (state Open)); is that intended?",
+    "a path leaves the file open (may still be open when fuzz.AddFromZip returns at line 92 (state Open)); is that intended?",
+    "a path leaves the file open (may still be open when fuzz.AddFromZip returns at line 92 (state MaybeOpen)); is that intended?"
+   ],
+   "facts": [
+    "resource kind: file",
+    "a path leaves the file open (may still be open when fuzz.AddFromZip returns at line 42 (state Open)); is that intended?",
+    "a path leaves the file open (may still be open when fuzz.AddFromZip returns at line 92 (state Open)); is that intended?",
+    "a path leaves the file open (may still be open when fuzz.AddFromZip returns at line 92 (state MaybeOpen)); is that intended?"
+   ]
+  },
+  {
+   "type": "resource",
+   "repo": "spf13/cobra",
+   "pkg": "github.com/spf13/cobra/doc",
+   "kind": "file",
+   "id": "doc/man_docs.go:72",
+   "var": "f",
+   "func": "doc.GenManTreeFromOpts",
+   "category": "C",
+   "plan": "REVIEW",
+   "review": [
+    "escapes where ownership cannot be followed: line 79: passed to an interface call with unknown implementations (inside doc.GenMan)"
+   ],
+   "facts": [
+    "resource kind: file",
+    "escapes where ownership cannot be followed: line 79: passed to an interface call with unknown implementations (inside doc.GenMan)"
+   ]
+  },
+  {
+   "type": "resource",
+   "repo": "spf13/cobra",
+   "pkg": "github.com/spf13/cobra",
+   "kind": "file",
+   "id": "completions.go:962",
+   "var": "f",
+   "func": "cobra.CompDebug",
+   "category": "C",
+   "plan": "REVIEW",
+   "review": [
+    "escapes where ownership cannot be followed: line 966: passed to an interface call with unknown implementations (inside cobra.WriteStringAndCheck)"
+   ],
+   "facts": [
+    "resource kind: file",
+    "escapes where ownership cannot be followed: line 966: passed to an interface call with unknown implementations (inside cobra.WriteStringAndCheck)"
+   ]
+  }
+ ],
+ "lock_inconsistent_fields": [
+  {
+   "repo": "etcd-io/bbolt",
+   "pkg": "go.etcd.io/bbolt",
+   "struct": "DB",
+   "category": "C",
+   "field": "freelist",
+   "guard_by": "metalock",
+   "held": 5,
+   "accesses": 27,
+   "unlocked_sites": [
+    "bucket.go:985 read in bbolt.(*Bucket).free$1",
+    "db.go:424 write in bbolt.(*DB).loadFreelist$1",
+    "db.go:430 read in bbolt.(*DB).loadFreelist$1",
+    "db.go:433 read in bbolt.(*DB).loadFreelist$1",
+    "db.go:427 read in bbolt.(*DB).loadFreelist$1",
+    "db.go:714 write in bbolt.(*DB).close",
+    "db.go:1177 read in bbolt.(*DB).allocate",
+    "node.go:492 read in bbolt.(*node).free",
+    "tx.go:216 read in bbolt.(*Tx).Commit",
+    "tx.go:288 read in bbolt.(*Tx).commitFreelist",
+    "tx.go:294 read in bbolt.(*Tx).commitFreelist",
+    "tx.go:317 read in bbolt.(*Tx).nonPhysicalRollback",
+    "tx.go:328 read in bbolt.(*Tx).rollback",
+    "tx.go:338 read in bbolt.(*Tx).rollback",
+    "tx.go:335 read in bbolt.(*Tx).rollback",
+    "tx.go:351 read in bbolt.(*Tx).close",
+    "tx.go:352 read in bbolt.(*Tx).close",
+    "tx.go:353 read in bbolt.(*Tx).close",
+    "tx.go:675 read in bbolt.(*Tx).Page",
+    "tx.go:688 read in bbolt.(*Tx).Page",
+    "tx_check.go:49 read in bbolt.(*Tx).check",
+    "tx_check.go:50 read in bbolt.(*Tx).check"
+   ]
+  },
+  {
+   "repo": "prometheus/client_golang",
+   "pkg": "github.com/prometheus/client_golang/prometheus",
+   "struct": "goCollector",
+   "category": "C",
+   "field": "sampleBuf",
+   "guard_by": "mu",
+   "held": 2,
+   "accesses": 3,
+   "unlocked_sites": [
+    "prometheus/go_collector_latest.go:319 read in prometheus.(*goCollector).Collect"
+   ]
+  },
+  {
+   "repo": "klauspost/compress",
+   "pkg": "github.com/klauspost/compress/zstd",
+   "struct": "jobState",
+   "category": "C",
+   "field": "first",
+   "guard_by": "mu",
+   "held": 1,
+   "accesses": 10,
+   "unlocked_sites": [
+    "zstd/enc_jobs.go:257 read in zstd.(*jobState).releaseRing",
+    "zstd/enc_jobs.go:263 write in zstd.(*jobState).releaseRing",
+    "zstd/enc_jobs.go:293 write in zstd.(*Encoder).nextSlot",
+    "zstd/enc_jobs.go:298 read in zstd.(*Encoder).nextSlot",
+    "zstd/enc_jobs.go:313 read in zstd.(*Encoder).nextSlot",
+    "zstd/enc_jobs.go:319 write in zstd.(*Encoder).nextSlot",
+    "zstd/enc_jobs.go:413 read in zstd.(*Encoder).dispatchJob",
+    "zstd/encoder.go:235 read in zstd.(*Encoder).writeJobs",
+    "zstd/encoder.go:514 read in zstd.(*Encoder).readFromJobs"
+   ]
+  },
+  {
+   "repo": "hashicorp/raft",
+   "pkg": "github.com/hashicorp/raft",
+   "struct": "Raft",
+   "category": "C",
+   "field": "followerNotifyCh",
+   "guard_by": "confReloadMu",
+   "held": 1,
+   "accesses": 4,
+   "unlocked_sites": [
+    "raft.go:211 read in raft.(*Raft).runFollower",
+    "raft.go:424 read in raft.(*Raft).runCandidate",
+    "raft.go:955 read in raft.(*Raft).leaderLoop"
+   ]
+  },
+  {
+   "repo": "etcd-io/bbolt",
+   "pkg": "go.etcd.io/bbolt",
+   "struct": "DB",
+   "category": "C",
+   "field": "datasz",
+   "guard_by": "mmaplock",
+   "held": 1,
+   "accesses": 14,
+   "unlocked_sites": [
+    "bolt_unix.go:87 write in bbolt.munmap",
+    "db.go:558 write in bbolt.(*DB).invalidate",
+    "db.go:571 read in bbolt.(*DB).munmap",
+    "db.go:619 read in bbolt.(*DB).munlock",
+    "db.go:629 read in bbolt.(*DB).mlock",
+    "db.go:1205 read in bbolt.(*DB).allocate",
+    "db.go:1235 read in bbolt.(*DB).grow",
+    "db.go:1244 read in bbolt.(*DB).grow",
+    "db.go:1249 read in bbolt.(*DB).grow",
+    "mlock_unix.go:10 read in bbolt.mlock",
+    "mlock_unix.go:12 read in bbolt.mlock",
+    "mlock_unix.go:27 read in bbolt.munlock",
+    "mlock_unix.go:29 read in bbolt.munlock"
+   ]
+  },
+  {
+   "repo": "hashicorp/yamux",
+   "pkg": "github.com/hashicorp/yamux",
+   "struct": "Session",
+   "category": "C",
+   "field": "shutdownCh",
+   "guard_by": "shutdownLock",
+   "held": 1,
+   "accesses": 15,
+   "unlocked_sites": [
+    "session.go:132 read in yamux.(*Session).IsClosed",
+    "session.go:142 read in yamux.(*Session).CloseChan",
+    "session.go:174 read in yamux.(*Session).OpenStream",
+    "session.go:222 read in yamux.(*Session).setOpenTimeout",
+    "session.go:251 read in yamux.(*Session).AcceptStream",
+    "session.go:267 read in yamux.(*Session).AcceptStreamWithContext",
+    "session.go:356 read in yamux.(*Session).Ping",
+    "session.go:378 read in yamux.(*Session).keepalive",
+    "session.go:409 read in yamux.(*Session).waitForSendErr",
+    "session.go:438 read in yamux.(*Session).waitForSendErr",
+    "session.go:466 read in yamux.(*Session).sendNoWait",
+    "session.go:526 read in yamux.(*Session).sendLoop",
+    "stream.go:157 read in yamux.(*Stream).Read",
+    "stream.go:246 read in yamux.(*Stream).write"
+   ]
+  },
+  {
+   "repo": "hashicorp/go-plugin",
+   "pkg": "github.com/hashicorp/go-plugin",
+   "struct": "Client",
+   "category": "C",
+   "field": "config",
+   "guard_by": "l",
+   "held": 52,
+   "accesses": 72,
+   "unlocked_sites": [
+    "client.go:973 read in go-plugin.(*Client).reattach",
+    "client.go:976 read in go-plugin.(*Client).reattach",
+    "client.go:1008 read in go-plugin.(*Client).reattach",
+    "client.go:1009 read in go-plugin.(*Client).reattach",
+    "client.go:1015 read in go-plugin.(*Client).reattach",
+    "client.go:1016 read in go-plugin.(*Client).reattach",
+    "client.go:1146 read in go-plugin.(*Client).dialer",
+    "client.go:1147 read in go-plugin.(*Client).dialer",
+    "client.go:1154 read in go-plugin.(*Client).getGRPCMuxer",
+    "client.go:1177 read in go-plugin.(*Client).logStderr",
+    "client.go:1196 read in go-plugin.(*Client).logStderr",
+    "client.go:1205 read in go-plugin.(*Client).logStderr",
+    "client.go:1212 read in go-plugin.(*Client).logStderr",
+    "grpc_client.go:59 read in go-plugin.newGRPCClient",
+    "grpc_client.go:71 read in go-plugin.newGRPCClient",
+    "grpc_client.go:80 read in go-plugin.newGRPCClient",
+    "grpc_client.go:84 read in go-plugin.newGRPCClient"
+   ]
+  },
+  {
+   "repo": "etcd-io/bbolt",
+   "pkg": "go.etcd.io/bbolt",
+   "struct": "DB",
+   "category": "C",
+   "field": "dataref",
+   "guard_by": "mmaplock",
+   "held": 1,
+   "accesses": 8,
+   "unlocked_sites": [
+    "bolt_unix.go:79 read in bbolt.munmap",
+    "bolt_unix.go:84 read in bbolt.munmap",
+    "bolt_unix.go:85 write in bbolt.munmap",
+    "db.go:556 write in bbolt.(*DB).invalidate",
+    "mlock_unix.go:14 read in bbolt.mlock",
+    "mlock_unix.go:22 read in bbolt.munlock",
+    "mlock_unix.go:32 read in bbolt.munlock"
+   ]
+  },
+  {
+   "repo": "klauspost/compress",
+   "pkg": "github.com/klauspost/compress/zstd",
+   "struct": "jobState",
+   "category": "C",
+   "field": "slotSeq",
+   "guard_by": "mu",
+   "held": 3,
+   "accesses": 6,
+   "unlocked_sites": [
+    "zstd/enc_jobs.go:263 write in zstd.(*jobState).releaseRing",
+    "zstd/enc_jobs.go:274 write in zstd.(*jobState).newRing",
+    "zstd/enc_jobs.go:415 read in zstd.(*Encoder).dispatchJob"
+   ]
+  },
+  {
+   "repo": "hashicorp/go-plugin",
+   "pkg": "github.com/hashicorp/go-plugin",
+   "struct": "Client",
+   "category": "C",
+   "field": "address",
+   "guard_by": "l",
+   "held": 8,
+   "accesses": 13,
+   "unlocked_sites": [
+    "client.go:1008 write in go-plugin.(*Client).reattach",
+    "client.go:1025 read in go-plugin.(*Client).reattach",
+    "client.go:1126 read in go-plugin.(*Client).dialer",
+    "client.go:1138 read in go-plugin.(*Client).dialer",
+    "grpc_client.go:64 read in go-plugin.newGRPCClient"
+   ]
+  },
+  {
+   "repo": "hashicorp/yamux",
+   "pkg": "github.com/hashicorp/yamux",
+   "struct": "Session",
+   "category": "C",
+   "field": "sendDoneCh",
+   "guard_by": "streamLock",
+   "held": 1,
+   "accesses": 2,
+   "unlocked_sites": [
+    "session.go:481 read in yamux.(*Session).sendLoop"
+   ]
+  },
+  {
+   "repo": "etcd-io/bbolt",
+   "pkg": "go.etcd.io/bbolt",
+   "struct": "DB",
+   "category": "C",
+   "field": "pageSize",
+   "guard_by": "metalock",
+   "held": 1,
+   "accesses": 35,
+   "unlocked_sites": [
+    "bucket.go:689 read in bbolt.(*Bucket).Stats",
+    "bucket.go:905 read in bbolt.(*Bucket).maxInlineBucketSize",
+    "db.go:262 write in bbolt.Open",
+    "db.go:262 read in bbolt.Open",
+    "db.go:264 write in bbolt.Open",
+    "db.go:282 write in bbolt.Open",
+    "db.go:292 read in bbolt.Open$2",
+    "db.go:362 read in bbolt.(*DB).getPageSize",
+    "db.go:448 read in bbolt.(*DB).fileSize",
+    "db.go:602 read in bbolt.(*DB).mmapSize",
+    "db.go:648 read in bbolt.(*DB).init",
+    "db.go:658 read in bbolt.(*DB).init",
+    "db.go:1126 read in bbolt.(*DB).Info",
+    "db.go:1131 read in bbolt.(*DB).page",
+    "db.go:1137 read in bbolt.(*DB).pageInBuffer",
+    "db.go:1184 read in bbolt.(*DB).allocate",
+    "db.go:1171 read in bbolt.(*DB).allocate",
+    "node.go:315 read in bbolt.(*node).spill",
+    "node.go:321 read in bbolt.(*node).spill",
+    "node.go:371 read in bbolt.(*node).rebalance",
+    "tx.go:82 read in bbolt.(*Tx).Size",
+    "tx.go:235 read in bbolt.(*Tx).Commit",
+    "tx.go:236 read in bbolt.(*Tx).Commit",
+    "tx.go:288 read in bbolt.(*Tx).commitFreelist",
+    "tx.go:364 read in bbolt.(*Tx).close",
+    "tx.go:431 read in bbolt.(*Tx).WriteTo",
+    "tx.go:456 read in bbolt.(*Tx).WriteTo",
+    "tx.go:514 read in bbolt.(*Tx).allocate",
+    "tx.go:533 read in bbolt.(*Tx).write",
+    "tx.go:534 read in bbolt.(*Tx).write",
+    "tx.go:582 read in bbolt.(*Tx).write",
+    "tx.go:601 read in bbolt.(*Tx).writeMeta",
+    "tx.go:609 read in bbolt.(*Tx).writeMeta"
+   ]
+  },
+  {
+   "repo": "hashicorp/yamux",
+   "pkg": "github.com/hashicorp/yamux",
+   "struct": "Stream",
+   "category": "C",
+   "field": "session",
+   "guard_by": "stateLock",
+   "held": 4,
+   "accesses": 19,
+   "unlocked_sites": [
+    "addr.go:57 read in yamux.(*Stream).LocalAddr",
+    "addr.go:62 read in yamux.(*Stream).RemoteAddr",
+    "stream.go:91 read in yamux.(*Stream).Session",
+    "stream.go:157 read in yamux.(*Stream).Read",
+    "stream.go:246 read in yamux.(*Stream).write",
+    "stream.go:222 read in yamux.(*Stream).write",
+    "stream.go:283 read in yamux.(*Stream).sendWindowUpdate",
+    "stream.go:306 read in yamux.(*Stream).sendWindowUpdate",
+    "stream.go:324 read in yamux.(*Stream).sendClose",
+    "stream.go:387 read in yamux.(*Stream).Close",
+    "stream.go:399 read in yamux.(*Stream).closeTimeout",
+    "stream.go:406 read in yamux.(*Stream).closeTimeout",
+    "stream.go:432 read in yamux.(*Stream).processFlags$1",
+    "stream.go:507 read in yamux.(*Stream).readData",
+    "stream.go:519 read in yamux.(*Stream).readData"
+   ]
+  },
+  {
+   "repo": "hashicorp/yamux",
+   "pkg": "github.com/hashicorp/yamux",
+   "struct": "Session",
+   "category": "C",
+   "field": "synCh",
+   "guard_by": "streamLock",
+   "held": 2,
+   "accesses": 4,
+   "unlocked_sites": [
+    "session.go:173 read in yamux.(*Session).OpenStream",
+    "session.go:202 read in yamux.(*Session).OpenStream"
+   ]
+  },
+  {
+   "repo": "hashicorp/go-plugin",
+   "pkg": "github.com/hashicorp/go-plugin",
+   "struct": "Client",
+   "category": "C",
+   "field": "runner",
+   "guard_by": "l",
+   "held": 5,
+   "accesses": 7,
+   "unlocked_sites": [
+    "client.go:1022 write in go-plugin.(*Client).reattach",
+    "grpc_client.go:71 read in go-plugin.newGRPCClient"
+   ]
+  },
+  {
+   "repo": "hashicorp/yamux",
+   "pkg": "github.com/hashicorp/yamux",
+   "struct": "Stream",
+   "category": "C",
+   "field": "sendWindow",
+   "guard_by": "sendLock",
+   "held": 2,
+   "accesses": 3,
+   "unlocked_sites": [
+    "stream.go:483 write in yamux.(*Stream).incrSendWindow"
+   ]
+  },
+  {
+   "repo": "hashicorp/raft",
+   "pkg": "github.com/hashicorp/raft",
+   "struct": "Raft",
+   "category": "C",
+   "field": "shutdownCh",
+   "guard_by": "shutdownLock",
+   "held": 1,
+   "accesses": 29,
+   "unlocked_sites": [
+    "api.go:822 read in raft.(*Raft).BootstrapCluster",
+    "api.go:895 read in raft.(*Raft).ApplyLog",
+    "api.go:921 read in raft.(*Raft).Barrier",
+    "api.go:936 read in raft.(*Raft).VerifyLeader",
+    "api.go:1084 read in raft.(*Raft).Snapshot",
+    "api.go:1120 read in raft.(*Raft).Restore",
+    "api.go:1142 read in raft.(*Raft).Restore",
+    "fsm.go:260 read in raft.(*Raft).runFSM",
+    "raft.go:130 read in raft.(*Raft).requestConfigChange",
+    "raft.go:140 read in raft.(*Raft).run",
+    "raft.go:253 read in raft.(*Raft).runFollower",
+    "raft.go:437 read in raft.(*Raft).runCandidate",
+    "raft.go:485 read in raft.(*Raft).runLeader",
+    "raft.go:553 read in raft.(*Raft).runLeader$1",
+    "raft.go:958 read in raft.(*Raft).leaderLoop",
+    "raft.go:1170 read in raft.(*Raft).restoreUserSnapshot",
+    "raft.go:1174 read in raft.(*Raft).restoreUserSnapshot",
+    "raft.go:1307 read in raft.(*Raft).processLogs$1",
+    "raft.go:1441 read in raft.(*Raft).processHeartbeat",
+    "raft.go:1937 read in raft.(*Raft).installSnapshot",
+    "raft.go:1941 read in raft.(*Raft).installSnapshot",
+    "raft.go:2224 read in raft.(*Raft).initiateLeadershipTransfer",
+    "replication.go:214 read in raft.(*Raft).replicateTo",
+    "replication.go:505 read in raft.(*Raft).pipelineReplicate",
+    "snapshot.go:99 read in raft.(*Raft).runSnapshots",
+    "snapshot.go:136 read in raft.(*Raft).takeSnapshot",
+    "snapshot.go:153 read in raft.(*Raft).takeSnapshot",
+    "snapshot.go:157 read in raft.(*Raft).takeSnapshot"
+   ]
+  },
+  {
+   "repo": "hashicorp/raft",
+   "pkg": "github.com/hashicorp/raft",
+   "struct": "followerReplication",
+   "category": "C",
+   "field": "peer",
+   "guard_by": "peerLock",
+   "held": 8,
+   "accesses": 12,
+   "unlocked_sites": [
+    "raft.go:641 read in raft.(*Raft).startStopReplication",
+    "replication.go:521 read in raft.(*Raft).pipelineSend",
+    "replication.go:647 read in raft.(*Raft).handleStaleTerm",
+    "replication.go:660 read in raft.updateLastAppended"
+   ]
+  },
+  {
+   "repo": "hashicorp/yamux",
+   "pkg": "github.com/hashicorp/yamux",
+   "struct": "Stream",
+   "category": "C",
+   "field": "establishCh",
+   "guard_by": "stateLock",
+   "held": 1,
+   "accesses": 3,
+   "unlocked_sites": [
+    "session.go:220 read in yamux.(*Session).setOpenTimeout",
+    "stream.go:473 read in yamux.(*Stream).notifyWaiting"
+   ]
+  },
+  {
+   "repo": "hashicorp/raft",
+   "pkg": "github.com/hashicorp/raft",
+   "struct": "Raft",
+   "category": "C",
+   "field": "localID",
+   "guard_by": "leaderLock",
+   "held": 1,
+   "accesses": 22,
+   "unlocked_sites": [
+    "api.go:1244 read in raft.(*Raft).Stats",
+    "raft.go:236 read in raft.(*Raft).runFollower",
+    "raft.go:243 read in raft.(*Raft).runFollower",
+    "raft.go:263 read in raft.(*Raft).liveBootstrap",
+    "raft.go:384 read in raft.(*Raft).runCandidate",
+    "raft.go:589 read in raft.(*Raft).startStopReplication",
+    "raft.go:798 read in raft.(*Raft).leaderLoop",
+    "raft.go:1051 read in raft.(*Raft).checkLeaderLease",
+    "raft.go:1278 read in raft.(*Raft).dispatchLogs",
+    "raft.go:2013 read in raft.(*Raft).electSelf",
+    "raft.go:2040 read in raft.(*Raft).electSelf",
+    "raft.go:2041 read in raft.(*Raft).electSelf",
+    "raft.go:2056 read in raft.(*Raft).electSelf",
+    "raft.go:2130 read in raft.(*Raft).preElectSelf",
+    "raft.go:2131 read in raft.(*Raft).preElectSelf",
+    "raft.go:2140 read in raft.(*Raft).preElectSelf",
+    "raft.go:2190 read in raft.(*Raft).pickServer",
+    "raft.go:2214 read in raft.(*Raft).initiateLeadershipTransfer",
+    "replication.go:328 read in raft.(*Raft).sendLatestSnapshot",
+    "replication.go:394 read in raft.(*Raft).heartbeat",
+    "replication.go:574 read in raft.(*Raft).setupAppendEntries"
+   ]
+  },
+  {
+   "repo": "etcd-io/bbolt",
+   "pkg": "go.etcd.io/bbolt",
+   "struct": "DB",
+   "category": "C",
+   "field": "stats",
+   "guard_by": "statlock",
+   "held": 10,
+   "accesses": 17,
+   "unlocked_sites": [
+    "db.go:202 write in bbolt.Open",
+    "db.go:432 read in bbolt.(*DB).loadFreelist$1",
+    "db.go:433 read in bbolt.(*DB).loadFreelist$1",
+    "db.go:829 read in bbolt.(*DB).beginTx",
+    "db.go:890 read in bbolt.(*DB).removeTx",
+    "db.go:1114 read in bbolt.(*DB).Stats",
+    "tx.go:360 read in bbolt.(*Tx).close"
+   ]
+  },
+  {
+   "repo": "boyter/scc",
+   "pkg": "github.com/boyter/scc/v4/processor",
+   "struct": "CheckDuplicates",
+   "category": "C",
+   "field": "hashes",
+   "guard_by": "mux",
+   "held": 1,
+   "accesses": 5,
+   "unlocked_sites": [
+    "processor/structs.go:317 read in processor.(*CheckDuplicates).Add",
+    "processor/structs.go:319 read in processor.(*CheckDuplicates).Add",
+    "processor/structs.go:321 read in processor.(*CheckDuplicates).Add",
+    "processor/structs.go:336 read in processor.(*CheckDuplicates).Check"
+   ]
+  },
+  {
+   "repo": "prometheus/client_golang",
+   "pkg": "github.com/prometheus/client_golang/prometheus",
+   "struct": "histogram",
+   "category": "C",
+   "field": "upperBounds",
+   "guard_by": "mtx",
+   "held": 6,
+   "accesses": 11,
+   "unlocked_sites": [
+    "prometheus/histogram.go:902 read in prometheus.(*histogram).findBucket",
+    "prometheus/histogram.go:908 read in prometheus.(*histogram).findBucket",
+    "prometheus/histogram.go:913 read in prometheus.(*histogram).findBucket",
+    "prometheus/histogram.go:921 read in prometheus.(*histogram).findBucket",
+    "prometheus/histogram.go:931 read in prometheus.(*histogram).findBucket"
+   ]
+  },
+  {
+   "repo": "hashicorp/yamux",
+   "pkg": "github.com/hashicorp/yamux",
+   "struct": "Session",
+   "category": "C",
+   "field": "acceptCh",
+   "guard_by": "streamLock",
+   "held": 1,
+   "accesses": 3,
+   "unlocked_sites": [
+    "session.go:246 read in yamux.(*Session).AcceptStream",
+    "session.go:262 read in yamux.(*Session).AcceptStreamWithContext"
+   ]
+  },
+  {
+   "repo": "hashicorp/raft",
+   "pkg": "github.com/hashicorp/raft",
+   "struct": "Raft",
+   "category": "C",
+   "field": "leaderNotifyCh",
+   "guard_by": "confReloadMu",
+   "held": 1,
+   "accesses": 4,
+   "unlocked_sites": [
+    "raft.go:208 read in raft.(*Raft).runFollower",
+    "raft.go:421 read in raft.(*Raft).runCandidate",
+    "raft.go:950 read in raft.(*Raft).leaderLoop"
+   ]
+  }
+ ],
+ "lock_guarded_structs": [
+  {
+   "repo": "natefinch/lumberjack",
+   "pkg": "gopkg.in/natefinch/lumberjack.v2",
+   "struct": "Logger",
+   "category": "B",
+   "plan": "MUTEX_INNER + LOCKED_HELPER + EXCLUSIVE_FIELD",
+   "helpers": [
+    "lumberjack.v2.(*Logger).close",
+    "lumberjack.v2.(*Logger).max",
+    "lumberjack.v2.(*Logger).openExistingOrNew",
+    "lumberjack.v2.(*Logger).openNew"
+   ],
+   "fields": [
+    {
+     "field": "Compress",
+     "status": "unguarded-read",
+     "accesses": 2,
+     "held": 0,
+     "writes": 0
+    },
+    {
+     "field": "Filename",
+     "status": "unguarded-read",
+     "accesses": 2,
+     "held": 0,
+     "writes": 0
+    },
+    {
+     "field": "LocalTime",
+     "status": "guarded",
+     "guard_by": "mu",
+     "accesses": 1,
+     "held": 1,
+     "writes": 0
+    },
+    {
+     "field": "MaxAge",
+     "status": "unguarded-read",
+     "accesses": 3,
+     "held": 0,
+     "writes": 0
+    },
+    {
+     "field": "MaxBackups",
+     "status": "unguarded-read",
+     "accesses": 4,
+     "held": 0,
+     "writes": 0
+    },
+    {
+     "field": "MaxSize",
+     "status": "guarded",
+     "guard_by": "mu",
+     "accesses": 2,
+     "held": 2,
+     "writes": 0
+    },
+    {
+     "field": "file",
+     "status": "guarded",
+     "guard_by": "mu",
+     "accesses": 7,
+     "held": 7,
+     "writes": 3
+    },
+    {
+     "field": "millCh",
+     "status": "unguarded-written",
+     "accesses": 3,
+     "held": 0,
+     "writes": 1
+    },
+    {
+     "field": "size",
+     "status": "guarded",
+     "guard_by": "mu",
+     "accesses": 5,
+     "held": 5,
+     "writes": 3
+    }
+   ]
+  },
+  {
+   "repo": "hashicorp/raft",
+   "pkg": "github.com/hashicorp/raft",
+   "struct": "InmemSnapshotStore",
+   "category": "A",
+   "plan": "MUTEX_INNER",
+   "helpers": [],
+   "fields": [
+    {
+     "field": "hasSnapshot",
+     "status": "guarded",
+     "guard_by": "RWMutex",
+     "accesses": 2,
+     "held": 2,
+     "writes": 1
+    },
+    {
+     "field": "latest",
+     "status": "guarded",
+     "guard_by": "RWMutex",
+     "accesses": 5,
+     "held": 5,
+     "writes": 1
+    }
+   ]
+  },
+  {
+   "repo": "hashicorp/go-plugin",
+   "pkg": "github.com/hashicorp/go-plugin/internal/grpcmux",
+   "struct": "GRPCClientMuxer",
+   "category": "A",
+   "plan": "MUTEX_INNER",
+   "helpers": [],
+   "fields": [
+    {
+     "field": "acceptListeners",
+     "status": "guarded",
+     "guard_by": "acceptMutex",
+     "accesses": 2,
+     "held": 2,
+     "writes": 0
+    },
+    {
+     "field": "logger",
+     "status": "init-only",
+     "accesses": 0,
+     "held": 0,
+     "writes": 0
+    },
+    {
+     "field": "session",
+     "status": "unguarded-read",
+     "accesses": 3,
+     "held": 0,
+     "writes": 0
+    }
+   ]
+  },
+  {
+   "repo": "hashicorp/raft",
+   "pkg": "github.com/hashicorp/raft",
+   "struct": "countingReader",
+   "category": "A",
+   "plan": "MUTEX_INNER",
+   "helpers": [],
+   "fields": [
+    {
+     "field": "bytes",
+     "status": "guarded",
+     "guard_by": "mu",
+     "accesses": 3,
+     "held": 3,
+     "writes": 1
+    },
+    {
+     "field": "reader",
+     "status": "unguarded-read",
+     "accesses": 1,
+     "held": 0,
+     "writes": 0
+    }
+   ]
+  },
+  {
+   "repo": "klauspost/compress",
+   "pkg": "github.com/klauspost/compress/zip",
+   "struct": "pooledFlateReader",
+   "category": "A",
+   "plan": "MUTEX_INNER",
+   "helpers": [],
+   "fields": [
+    {
+     "field": "fr",
+     "status": "guarded",
+     "guard_by": "mu",
+     "accesses": 6,
+     "held": 6,
+     "writes": 1
+    }
+   ]
+  },
+  {
+   "repo": "gorilla/websocket",
+   "pkg": "github.com/gorilla/websocket",
+   "struct": "Conn",
+   "category": "B",
+   "plan": "MUTEX_INNER + EXCLUSIVE_FIELD",
+   "helpers": [],
+   "fields": [
+    {
+     "field": "br",
+     "status": "unguarded-read",
+     "accesses": 6,
+     "held": 0,
+     "writes": 0
+    },
+    {
+     "field": "compressionLevel",
+     "status": "unguarded-written",
+     "accesses": 3,
+     "held": 0,
+     "writes": 1
+    },
+    {
+     "field": "conn",
+     "status": "unguarded-read",
+     "accesses": 11,
+     "held": 0,
+     "writes": 0
+    },
+    {
+     "field": "enableWriteCompression",
+     "status": "unguarded-written",
+     "accesses": 4,
+     "held": 0,
+     "writes": 1
+    },
+    {
+     "field": "handleClose",
+     "status": "unguarded-written",
+     "accesses": 3,
+     "held": 0,
+     "writes": 1
+    },
+    {
+     "field": "handlePing",
+     "status": "unguarded-written",
+     "accesses": 3,
+     "held": 0,
+     "writes": 1
+    },
+    {
+     "field": "handlePong",
+     "status": "unguarded-written",
+     "accesses": 3,
+     "held": 0,
+     "writes": 1
+    },
+    {
+     "field": "isServer",
+     "status": "unguarded-read",
+     "accesses": 11,
+     "held": 0,
+     "writes": 0
+    },
+    {
+     "field": "isWriting",
+     "status": "unguarded-written",
+     "accesses": 8,
+     "held": 0,
+     "writes": 4
+    },
+    {
+     "field": "messageReader",
+     "status": "unguarded-written",
+     "accesses": 6,
+     "held": 0,
+     "writes": 3
+    },
+    {
+     "field": "mu",
+     "status": "unguarded-read",
+     "accesses": 6,
+     "held": 0,
+     "writes": 0
+    },
+    {
+     "field": "newCompressionWriter",
+     "status": "unguarded-written",
+     "accesses": 6,
+     "held": 0,
+     "writes": 2
+    },
+    {
+     "field": "newDecompressionReader",
+     "status": "unguarded-written",
+     "accesses": 4,
+     "held": 0,
+     "writes": 2
+    },
+    {
+     "field": "readDecompress",
+     "status": "unguarded-written",
+     "accesses": 3,
+     "held": 0,
+     "writes": 2
+    },
+    {
+     "field": "readErr",
+     "status": "unguarded-written",
+     "accesses": 11,
+     "held": 0,
+     "writes": 5
+    },
+    {
+     "field": "readErrCount",
+     "status": "unguarded-written",
+     "accesses": 3,
+     "held": 0,
+     "writes": 1
+    },
+    {
+     "field": "readFinal",
+     "status": "unguarded-written",
+     "accesses": 5,
+     "held": 0,
+     "writes": 2
+    },
+    {
+     "field": "readLength",
+     "status": "unguarded-written",
+     "accesses": 5,
+     "held": 0,
+     "writes": 2
+    },
+    {
+     "field": "readLimit",
+     "status": "unguarded-written",
+     "accesses": 3,
+     "held": 0,
+     "writes": 1
+    },
+    {
+     "field": "readMaskKey",
+     "status": "unguarded-read",
+     "accesses": 3,
+     "held": 0,
+     "writes": 0
+    },
+    {
+     "field": "readMaskPos",
+     "status": "unguarded-written",
+     "accesses": 3,
+     "held": 0,
+     "writes": 2
+    },
+    {
+     "field": "readRemaining",
+     "status": "unguarded-written",
+     "accesses": 13,
+     "held": 0,
+     "writes": 1
+    },
+    {
+     "field": "reader",
+     "status": "unguarded-written",
+     "accesses": 7,
+     "held": 0,
+     "writes": 3
+    },
+    {
+     "field": "subprotocol",
+     "status": "unguarded-written",
+     "accesses": 5,
+     "held": 0,
+     "writes": 2
+    },
+    {
+     "field": "writeBuf",
+     "status": "unguarded-written",
+     "accesses": 26,
+     "held": 0,
+     "writes": 3
+    },
+    {
+     "field": "writeBufSize",
+     "status": "unguarded-read",
+     "accesses": 1,
+     "held": 0,
+     "writes": 0
+    },
+    {
+     "field": "writeDeadline",
+     "status": "unguarded-written",
+     "accesses": 3,
+     "held": 0,
+     "writes": 1
+    },
+    {
+     "field": "writeErr",
+     "status": "guarded",
+     "guard_by": "writeErrMu",
+     "accesses": 5,
+     "held": 5,
+     "writes": 1
+    },
+    {
+     "field": "writePool",
+     "status": "unguarded-read",
+     "accesses": 3,
+     "held": 0,
+     "writes": 0
+    },
+    {
+     "field": "writer",
+     "status": "unguarded-written",
+     "accesses": 8,
+     "held": 0,
+     "writes": 4
+    }
+   ]
+  },
+  {
+   "repo": "hashicorp/raft",
+   "pkg": "github.com/hashicorp/raft",
+   "struct": "raftState",
+   "category": "B",
+   "plan": "MUTEX_INNER + EXCLUSIVE_FIELD",
+   "helpers": [],
+   "fields": [
+    {
+     "field": "commitIndex",
+     "status": "unguarded-written",
+     "accesses": 2,
+     "held": 0,
+     "writes": 2
+    },
+    {
+     "field": "currentTerm",
+     "status": "unguarded-written",
+     "accesses": 2,
+     "held": 0,
+     "writes": 2
+    },
+    {
+     "field": "lastApplied",
+     "status": "unguarded-written",
+     "accesses": 2,
+     "held": 0,
+     "writes": 2
+    },
+    {
+     "field": "lastLogIndex",
+     "status": "guarded",
+     "guard_by": "lastLock",
+     "accesses": 5,
+     "held": 5,
+     "writes": 1
+    },
+    {
+     "field": "lastLogTerm",
+     "status": "guarded",
+     "guard_by": "lastLock",
+     "accesses": 3,
+     "held": 3,
+     "writes": 1
+    },
+    {
+     "field": "lastSnapshotIndex",
+     "status": "guarded",
+     "guard_by": "lastLock",
+     "accesses": 5,
+     "held": 5,
+     "writes": 1
+    },
+    {
+     "field": "lastSnapshotTerm",
+     "status": "guarded",
+     "guard_by": "lastLock",
+     "accesses": 3,
+     "held": 3,
+     "writes": 1
+    },
+    {
+     "field": "state",
+     "status": "unguarded-read",
+     "accesses": 2,
+     "held": 0,
+     "writes": 0
+    }
+   ]
+  },
+  {
+   "repo": "klauspost/compress",
+   "pkg": "github.com/klauspost/compress/zstd",
+   "struct": "pooledZipReader",
+   "category": "A",
+   "plan": "MUTEX_INNER",
+   "helpers": [],
+   "fields": [
+    {
+     "field": "dec",
+     "status": "guarded",
+     "guard_by": "mu",
+     "accesses": 9,
+     "held": 9,
+     "writes": 2
+    },
+    {
+     "field": "pool",
+     "status": "guarded",
+     "guard_by": "mu",
+     "accesses": 2,
+     "held": 2,
+     "writes": 0
+    }
+   ]
+  },
+  {
+   "repo": "hashicorp/go-plugin",
+   "pkg": "github.com/hashicorp/go-plugin/internal/grpcmux",
+   "struct": "GRPCServerMuxer",
+   "category": "B",
+   "plan": "MUTEX_INNER + EXCLUSIVE_FIELD",
+   "helpers": [],
+   "fields": [
+    {
+     "field": "acceptChannels",
+     "status": "guarded",
+     "guard_by": "acceptMutex",
+     "accesses": 2,
+     "held": 2,
+     "writes": 0
+    },
+    {
+     "field": "addr",
+     "status": "unguarded-read",
+     "accesses": 3,
+     "held": 0,
+     "writes": 0
+    },
+    {
+     "field": "knockCh",
+     "status": "unguarded-read",
+     "accesses": 2,
+     "held": 0,
+     "writes": 0
+    },
+    {
+     "field": "logger",
+     "status": "unguarded-read",
+     "accesses": 5,
+     "held": 0,
+     "writes": 0
+    },
+    {
+     "field": "sess",
+     "status": "unguarded-written",
+     "accesses": 3,
+     "held": 0,
+     "writes": 1
+    },
+    {
+     "field": "sessionErrCh",
+     "status": "unguarded-read",
+     "accesses": 4,
+     "held": 0,
+     "writes": 0
+    }
+   ]
+  },
+  {
+   "repo": "hashicorp/go-plugin",
+   "pkg": "github.com/hashicorp/go-plugin",
+   "struct": "MuxBroker",
+   "category": "B",
+   "plan": "MUTEX_INNER + EXCLUSIVE_FIELD",
+   "helpers": [],
+   "fields": [
+    {
+     "field": "nextId",
+     "status": "unguarded-written",
+     "accesses": 1,
+     "held": 0,
+     "writes": 1
+    },
+    {
+     "field": "session",
+     "status": "unguarded-read",
+     "accesses": 3,
+     "held": 0,
+     "writes": 0
+    },
+    {
+     "field": "streams",
+     "status": "guarded",
+     "guard_by": "Mutex",
+     "accesses": 5,
+     "held": 5,
+     "writes": 0
+    }
+   ]
+  }
+ ]
+}

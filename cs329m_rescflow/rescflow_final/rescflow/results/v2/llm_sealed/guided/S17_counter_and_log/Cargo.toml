@@ -1,0 +1,11 @@
+[package]
+name = "s17_counter_and_log"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "S17_counter_and_log"
+path = "src/main.rs"
+
+[dependencies]
+rescflow_rt = { path = "../../../../../rescflow_rt" }

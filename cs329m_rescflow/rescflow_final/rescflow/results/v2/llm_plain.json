@@ -1,0 +1,1071 @@
+{
+ "summary": {
+  "programs": 24,
+  "compiled": 24,
+  "matches_go": 24,
+  "declined": 0,
+  "runs": 210,
+  "runs_identical": 210,
+  "rust_lines": 3929,
+  "files_with_unsafe": 8,
+  "programs_with_review_markers": 14
+ },
+ "rows": [
+  {
+   "program": "S01_copy_to_temp_sync",
+   "runs": [
+    {
+     "run": "mode=-",
+     "match": true
+    },
+    {
+     "run": "mode=- open#1 fails",
+     "match": true
+    },
+    {
+     "run": "mode=- first close fails",
+     "match": true
+    },
+    {
+     "run": "mode=missing",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ],
+   "rust_lines": 229,
+   "unsafe": true,
+   "review_markers": 1,
+   "status": "matches_go"
+  },
+  {
+   "program": "S02_open_validate_helper",
+   "runs": [
+    {
+     "run": "mode=-",
+     "match": true
+    },
+    {
+     "run": "mode=- open#1 fails",
+     "match": true
+    },
+    {
+     "run": "mode=- first close fails",
+     "match": true
+    },
+    {
+     "run": "mode=missing",
+     "match": true
+    },
+    {
+     "run": "mode=reject",
+     "match": true
+    },
+    {
+     "run": "mode=reject open#1 fails",
+     "match": true
+    },
+    {
+     "run": "mode=reject first close fails",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ],
+   "rust_lines": 160,
+   "unsafe": true,
+   "review_markers": 1,
+   "status": "matches_go"
+  },
+  {
+   "program": "S03_retry_open_loop",
+   "runs": [
+    {
+     "run": "mode=-",
+     "match": true
+    },
+    {
+     "run": "mode=- open#1 fails",
+     "match": true
+    },
+    {
+     "run": "mode=- first close fails",
+     "match": true
+    },
+    {
+     "run": "mode=missing",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ],
+   "rust_lines": 148,
+   "unsafe": true,
+   "review_markers": 1,
+   "status": "matches_go"
+  },
+  {
+   "program": "S04_header_fast_path",
+   "runs": [
+    {
+     "run": "mode=-",
+     "match": true
+    },
+    {
+     "run": "mode=- open#1 fails",
+     "match": true
+    },
+    {
+     "run": "mode=- first close fails",
+     "match": true
+    },
+    {
+     "run": "mode=header",
+     "match": true
+    },
+    {
+     "run": "mode=header open#1 fails",
+     "match": true
+    },
+    {
+     "run": "mode=missing",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ],
+   "rust_lines": 151,
+   "unsafe": true,
+   "review_markers": 2,
+   "status": "matches_go"
+  },
+  {
+   "program": "S05_strict_close",
+   "runs": [
+    {
+     "run": "mode=-",
+     "match": true
+    },
+    {
+     "run": "mode=- open#1 fails",
+     "match": true
+    },
+    {
+     "run": "mode=- first close fails",
+     "match": true
+    },
+    {
+     "run": "mode=missing",
+     "match": true
+    },
+    {
+     "run": "mode=strict",
+     "match": true
+    },
+    {
+     "run": "mode=strict open#1 fails",
+     "match": true
+    },
+    {
+     "run": "mode=strict first close fails",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ],
+   "rust_lines": 149,
+   "unsafe": true,
+   "review_markers": 2,
+   "status": "matches_go"
+  },
+  {
+   "program": "S06_verify_after_close",
+   "runs": [
+    {
+     "run": "mode=-",
+     "match": true
+    },
+    {
+     "run": "mode=- open#1 fails",
+     "match": true
+    },
+    {
+     "run": "mode=- first close fails",
+     "match": true
+    },
+    {
+     "run": "mode=missing",
+     "match": true
+    },
+    {
+     "run": "mode=verify",
+     "match": true
+    },
+    {
+     "run": "mode=verify open#1 fails",
+     "match": true
+    },
+    {
+     "run": "mode=verify first close fails",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ],
+   "rust_lines": 150,
+   "unsafe": true,
+   "review_markers": 2,
+   "status": "matches_go"
+  },
+  {
+   "program": "S07_optional_second_file",
+   "runs": [
+    {
+     "run": "mode=-",
+     "match": true
+    },
+    {
+     "run": "mode=- open#1 fails",
+     "match": true
+    },
+    {
+     "run": "mode=- first close fails",
+     "match": true
+    },
+    {
+     "run": "mode=missing",
+     "match": true
+    },
+    {
+     "run": "mode=pair",
+     "match": true
+    },
+    {
+     "run": "mode=pair open#1 fails",
+     "match": true
+    },
+    {
+     "run": "mode=pair open#2 fails",
+     "match": true
+    },
+    {
+     "run": "mode=pair first close fails",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ],
+   "rust_lines": 161,
+   "unsafe": true,
+   "review_markers": 1,
+   "status": "matches_go"
+  },
+  {
+   "program": "S08_count_lines_borrow",
+   "runs": [
+    {
+     "run": "mode=-",
+     "match": true
+    },
+    {
+     "run": "mode=- open#1 fails",
+     "match": true
+    },
+    {
+     "run": "mode=- first close fails",
+     "match": true
+    },
+    {
+     "run": "mode=missing",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ],
+   "rust_lines": 190,
+   "unsafe": true,
+   "review_markers": 1,
+   "status": "matches_go"
+  },
+  {
+   "program": "S09_transfer_guarded_rollback",
+   "runs": [
+    {
+     "run": "mode=-",
+     "match": true
+    },
+    {
+     "run": "mode=- db=begin:1",
+     "match": true
+    },
+    {
+     "run": "mode=- db=begin:2",
+     "match": true
+    },
+    {
+     "run": "mode=- db=begin:3",
+     "match": true
+    },
+    {
+     "run": "mode=- db=exec:1",
+     "match": true
+    },
+    {
+     "run": "mode=- db=exec:2",
+     "match": true
+    },
+    {
+     "run": "mode=- db=exec:3",
+     "match": true
+    },
+    {
+     "run": "mode=- db=commit:1",
+     "match": true
+    },
+    {
+     "run": "mode=- db=commit:2",
+     "match": true
+    },
+    {
+     "run": "mode=- db=commit:3",
+     "match": true
+    },
+    {
+     "run": "mode=- db=rollback:1",
+     "match": true
+    },
+    {
+     "run": "mode=- db=rollback:2",
+     "match": true
+    },
+    {
+     "run": "mode=- db=rollback:3",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ],
+   "rust_lines": 250,
+   "unsafe": false,
+   "review_markers": 0,
+   "status": "matches_go"
+  },
+  {
+   "program": "S10_sum_rows_helper",
+   "runs": [
+    {
+     "run": "mode=-",
+     "match": true
+    },
+    {
+     "run": "mode=- db=begin:1",
+     "match": true
+    },
+    {
+     "run": "mode=- db=begin:2",
+     "match": true
+    },
+    {
+     "run": "mode=- db=begin:3",
+     "match": true
+    },
+    {
+     "run": "mode=- db=exec:1",
+     "match": true
+    },
+    {
+     "run": "mode=- db=exec:2",
+     "match": true
+    },
+    {
+     "run": "mode=- db=exec:3",
+     "match": true
+    },
+    {
+     "run": "mode=- db=commit:1",
+     "match": true
+    },
+    {
+     "run": "mode=- db=commit:2",
+     "match": true
+    },
+    {
+     "run": "mode=- db=commit:3",
+     "match": true
+    },
+    {
+     "run": "mode=- db=rollback:1",
+     "match": true
+    },
+    {
+     "run": "mode=- db=rollback:2",
+     "match": true
+    },
+    {
+     "run": "mode=- db=rollback:3",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ],
+   "rust_lines": 255,
+   "unsafe": false,
+   "review_markers": 0,
+   "status": "matches_go"
+  },
+  {
+   "program": "S11_begin_with_lock_helper",
+   "runs": [
+    {
+     "run": "mode=-",
+     "match": true
+    },
+    {
+     "run": "mode=- db=begin:1",
+     "match": true
+    },
+    {
+     "run": "mode=- db=begin:2",
+     "match": true
+    },
+    {
+     "run": "mode=- db=begin:3",
+     "match": true
+    },
+    {
+     "run": "mode=- db=exec:1",
+     "match": true
+    },
+    {
+     "run": "mode=- db=exec:2",
+     "match": true
+    },
+    {
+     "run": "mode=- db=exec:3",
+     "match": true
+    },
+    {
+     "run": "mode=- db=commit:1",
+     "match": true
+    },
+    {
+     "run": "mode=- db=commit:2",
+     "match": true
+    },
+    {
+     "run": "mode=- db=commit:3",
+     "match": true
+    },
+    {
+     "run": "mode=- db=rollback:1",
+     "match": true
+    },
+    {
+     "run": "mode=- db=rollback:2",
+     "match": true
+    },
+    {
+     "run": "mode=- db=rollback:3",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ],
+   "rust_lines": 254,
+   "unsafe": false,
+   "review_markers": 0,
+   "status": "matches_go"
+  },
+  {
+   "program": "S12_return_without_rollback",
+   "runs": [
+    {
+     "run": "mode=-",
+     "match": true
+    },
+    {
+     "run": "mode=- db=begin:1",
+     "match": true
+    },
+    {
+     "run": "mode=- db=begin:2",
+     "match": true
+    },
+    {
+     "run": "mode=- db=begin:3",
+     "match": true
+    },
+    {
+     "run": "mode=- db=exec:1",
+     "match": true
+    },
+    {
+     "run": "mode=- db=exec:2",
+     "match": true
+    },
+    {
+     "run": "mode=- db=exec:3",
+     "match": true
+    },
+    {
+     "run": "mode=- db=commit:1",
+     "match": true
+    },
+    {
+     "run": "mode=- db=commit:2",
+     "match": true
+    },
+    {
+     "run": "mode=- db=commit:3",
+     "match": true
+    },
+    {
+     "run": "mode=- db=rollback:1",
+     "match": true
+    },
+    {
+     "run": "mode=- db=rollback:2",
+     "match": true
+    },
+    {
+     "run": "mode=- db=rollback:3",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ],
+   "rust_lines": 244,
+   "unsafe": false,
+   "review_markers": 1,
+   "status": "matches_go"
+  },
+  {
+   "program": "S13_commit_partial_on_error",
+   "runs": [
+    {
+     "run": "mode=-",
+     "match": true
+    },
+    {
+     "run": "mode=- db=begin:1",
+     "match": true
+    },
+    {
+     "run": "mode=- db=begin:2",
+     "match": true
+    },
+    {
+     "run": "mode=- db=begin:3",
+     "match": true
+    },
+    {
+     "run": "mode=- db=exec:1",
+     "match": true
+    },
+    {
+     "run": "mode=- db=exec:2",
+     "match": true
+    },
+    {
+     "run": "mode=- db=exec:3",
+     "match": true
+    },
+    {
+     "run": "mode=- db=commit:1",
+     "match": true
+    },
+    {
+     "run": "mode=- db=commit:2",
+     "match": true
+    },
+    {
+     "run": "mode=- db=commit:3",
+     "match": true
+    },
+    {
+     "run": "mode=- db=rollback:1",
+     "match": true
+    },
+    {
+     "run": "mode=- db=rollback:2",
+     "match": true
+    },
+    {
+     "run": "mode=- db=rollback:3",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ],
+   "rust_lines": 249,
+   "unsafe": false,
+   "review_markers": 1,
+   "status": "matches_go"
+  },
+  {
+   "program": "S14_audit_after_commit",
+   "runs": [
+    {
+     "run": "mode=-",
+     "match": true
+    },
+    {
+     "run": "mode=- db=begin:1",
+     "match": true
+    },
+    {
+     "run": "mode=- db=begin:2",
+     "match": true
+    },
+    {
+     "run": "mode=- db=begin:3",
+     "match": true
+    },
+    {
+     "run": "mode=- db=exec:1",
+     "match": true
+    },
+    {
+     "run": "mode=- db=exec:2",
+     "match": true
+    },
+    {
+     "run": "mode=- db=exec:3",
+     "match": true
+    },
+    {
+     "run": "mode=- db=commit:1",
+     "match": true
+    },
+    {
+     "run": "mode=- db=commit:2",
+     "match": true
+    },
+    {
+     "run": "mode=- db=commit:3",
+     "match": true
+    },
+    {
+     "run": "mode=- db=rollback:1",
+     "match": true
+    },
+    {
+     "run": "mode=- db=rollback:2",
+     "match": true
+    },
+    {
+     "run": "mode=- db=rollback:3",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ],
+   "rust_lines": 248,
+   "unsafe": false,
+   "review_markers": 1,
+   "status": "matches_go"
+  },
+  {
+   "program": "S15_batch_loop_per_tx",
+   "runs": [
+    {
+     "run": "mode=-",
+     "match": true
+    },
+    {
+     "run": "mode=- db=begin:1",
+     "match": true
+    },
+    {
+     "run": "mode=- db=begin:2",
+     "match": true
+    },
+    {
+     "run": "mode=- db=begin:3",
+     "match": true
+    },
+    {
+     "run": "mode=- db=exec:1",
+     "match": true
+    },
+    {
+     "run": "mode=- db=exec:2",
+     "match": true
+    },
+    {
+     "run": "mode=- db=exec:3",
+     "match": true
+    },
+    {
+     "run": "mode=- db=commit:1",
+     "match": true
+    },
+    {
+     "run": "mode=- db=commit:2",
+     "match": true
+    },
+    {
+     "run": "mode=- db=commit:3",
+     "match": true
+    },
+    {
+     "run": "mode=- db=rollback:1",
+     "match": true
+    },
+    {
+     "run": "mode=- db=rollback:2",
+     "match": true
+    },
+    {
+     "run": "mode=- db=rollback:3",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ],
+   "rust_lines": 253,
+   "unsafe": false,
+   "review_markers": 0,
+   "status": "matches_go"
+  },
+  {
+   "program": "S16_explicit_rollback_branches",
+   "runs": [
+    {
+     "run": "mode=-",
+     "match": true
+    },
+    {
+     "run": "mode=- db=begin:1",
+     "match": true
+    },
+    {
+     "run": "mode=- db=begin:2",
+     "match": true
+    },
+    {
+     "run": "mode=- db=begin:3",
+     "match": true
+    },
+    {
+     "run": "mode=- db=exec:1",
+     "match": true
+    },
+    {
+     "run": "mode=- db=exec:2",
+     "match": true
+    },
+    {
+     "run": "mode=- db=exec:3",
+     "match": true
+    },
+    {
+     "run": "mode=- db=commit:1",
+     "match": true
+    },
+    {
+     "run": "mode=- db=commit:2",
+     "match": true
+    },
+    {
+     "run": "mode=- db=commit:3",
+     "match": true
+    },
+    {
+     "run": "mode=- db=rollback:1",
+     "match": true
+    },
+    {
+     "run": "mode=- db=rollback:2",
+     "match": true
+    },
+    {
+     "run": "mode=- db=rollback:3",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ],
+   "rust_lines": 243,
+   "unsafe": false,
+   "review_markers": 0,
+   "status": "matches_go"
+  },
+  {
+   "program": "S17_counter_and_log",
+   "runs": [
+    {
+     "run": "mode=-",
+     "match": true
+    },
+    {
+     "run": "mode=wide",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ],
+   "rust_lines": 67,
+   "unsafe": false,
+   "review_markers": 0,
+   "status": "matches_go"
+  },
+  {
+   "program": "S18_rwmutex_config_readers",
+   "runs": [
+    {
+     "run": "mode=-",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ],
+   "rust_lines": 81,
+   "unsafe": false,
+   "review_markers": 0,
+   "status": "matches_go"
+  },
+  {
+   "program": "S19_locked_helper",
+   "runs": [
+    {
+     "run": "mode=-",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ],
+   "rust_lines": 78,
+   "unsafe": false,
+   "review_markers": 0,
+   "status": "matches_go"
+  },
+  {
+   "program": "S20_unlock_before_slow_work",
+   "runs": [
+    {
+     "run": "mode=-",
+     "match": true
+    },
+    {
+     "run": "mode=large",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ],
+   "rust_lines": 81,
+   "unsafe": false,
+   "review_markers": 0,
+   "status": "matches_go"
+  },
+  {
+   "program": "S21_string_reads_unlocked",
+   "runs": [
+    {
+     "run": "mode=-",
+     "match": true
+    },
+    {
+     "run": "mode=watch",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ],
+   "rust_lines": 68,
+   "unsafe": false,
+   "review_markers": 1,
+   "status": "matches_go"
+  },
+  {
+   "program": "S22_ordered_account_locks",
+   "runs": [
+    {
+     "run": "mode=-",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ],
+   "rust_lines": 60,
+   "unsafe": false,
+   "review_markers": 0,
+   "status": "matches_go"
+  },
+  {
+   "program": "S23_begin_end_split_lock",
+   "runs": [
+    {
+     "run": "mode=-",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ],
+   "rust_lines": 79,
+   "unsafe": false,
+   "review_markers": 1,
+   "status": "matches_go"
+  },
+  {
+   "program": "S24_counter_under_rlock",
+   "runs": [
+    {
+     "run": "mode=-",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ],
+   "rust_lines": 81,
+   "unsafe": false,
+   "review_markers": 1,
+   "status": "matches_go"
+  }
+ ]
+}

@@ -1,0 +1,663 @@
+{
+ "resource_A": [
+  {
+   "repo": "spf13/cobra",
+   "pkg": "github.com/spf13/cobra",
+   "id": "powershell_completions.go:321",
+   "var": "outFile",
+   "func": "cobra.(*Command).genPowerShellCompletionFile",
+   "verdict": "correct",
+   "justification": "os.Create at powershell_completions.go:321, defer Close at :325 on every post-open path; the file is only lent as io.Writer to genPowerShellCompletion."
+  },
+  {
+   "repo": "go-gorp/gorp",
+   "pkg": "github.com/go-gorp/gorp/v3",
+   "id": "gorp.go:671",
+   "var": "?",
+   "func": "v3.begin",
+   "verdict": "correct",
+   "justification": "gorp.go:666-672: begin() just returns the *sql.Tx from Begin/BeginTx to its caller (db.go:742); pure ownership return."
+  },
+  {
+   "repo": "BurntSushi/toml",
+   "pkg": "github.com/BurntSushi/toml/cmd/tomlv",
+   "id": "cmd/tomlv/main.go:48",
+   "var": "fp",
+   "func": "tomlv.main",
+   "verdict": "correct",
+   "justification": "cmd/tomlv/main.go:48-53: fp opened, lent to read() as io.Reader, closed once at :53. Only caveat: read() can log.Fatalf with fp open (process exit), which the tool flags as exit-bypass elsewhere (s2c) but not here; no ownership conflict for a Rust translation."
+  },
+  {
+   "repo": "uptrace/bun",
+   "pkg": "github.com/uptrace/bun",
+   "id": "db.go:417",
+   "var": "conn",
+   "func": "bun.(*DB).Conn",
+   "verdict": "correct",
+   "justification": "db.go:417-424: the *sql.Conn is moved into the returned bun.Conn value (embedded field); owner is unambiguously the caller, error path returns before acquisition."
+  },
+  {
+   "repo": "jmoiron/sqlx",
+   "pkg": "github.com/jmoiron/sqlx",
+   "id": "sqlx_context.go:172",
+   "var": "rows",
+   "func": "sqlx.(*DB).QueryRowxContext",
+   "verdict": "correct",
+   "justification": "sqlx_context.go:172-173: rows moved into a returned *Row; Row.scanAny (sqlx.go:748) defers rows.Close(). Ownership return is right (note the identical qStmt variant was put in C)."
+  },
+  {
+   "repo": "hashicorp/raft",
+   "pkg": "github.com/hashicorp/raft",
+   "id": "file_snapshot.go:428",
+   "var": "parentFH",
+   "func": "raft.(*FileSnapshotSink).Close",
+   "verdict": "correct",
+   "justification": "file_snapshot.go:428-433: parentFH opened inside the noSync branch, deferred close registered immediately, no other release, no use after close."
+  },
+  {
+   "repo": "jmoiron/sqlx",
+   "pkg": "github.com/jmoiron/sqlx",
+   "id": "sqlx_context.go:352",
+   "var": "rows",
+   "func": "sqlx.(*Tx).QueryRowxContext",
+   "verdict": "correct",
+   "justification": "sqlx_context.go:352-353: same pattern as DB.QueryRowxContext, rows moved into returned *Row."
+  },
+  {
+   "repo": "jmoiron/sqlx",
+   "pkg": "github.com/jmoiron/sqlx",
+   "id": "sqlx.go:559",
+   "var": "r",
+   "func": "sqlx.(*qStmt).Queryx",
+   "verdict": "correct",
+   "justification": "sqlx.go:559-563: rows wrapped in returned *Rows; error path returns nil before wrapping; Stmt.Queryx (:547) passes it through to its caller."
+  },
+  {
+   "repo": "mholt/archives",
+   "pkg": "github.com/mholt/archives",
+   "id": "fs.go:789",
+   "var": "?",
+   "func": "archives.(*DeepFS).Open",
+   "verdict": "correct",
+   "justification": "fs.go:789: os.Open result returned directly as fs.File to the caller of DeepFS.Open."
+  },
+  {
+   "repo": "spf13/cobra",
+   "pkg": "github.com/spf13/cobra",
+   "id": "zsh_completions.go:71",
+   "var": "outFile",
+   "func": "cobra.(*Command).genZshCompletionFile",
+   "verdict": "correct",
+   "justification": "zsh_completions.go:71-75: create, defer Close, lend as io.Writer; identical to the powershell case."
+  },
+  {
+   "repo": "spf13/afero",
+   "pkg": "github.com/spf13/afero",
+   "id": "os.go:55",
+   "var": "f",
+   "func": "afero.(OsFs).Open",
+   "verdict": "correct",
+   "justification": "os.go:55-61: os.Open result returned (as afero.File interface) to the caller; nil handling only affects the error case."
+  },
+  {
+   "repo": "hashicorp/raft",
+   "pkg": "github.com/hashicorp/raft",
+   "id": "file_snapshot.go:506",
+   "var": "fh",
+   "func": "raft.(*FileSnapshotSink).writeMeta",
+   "verdict": "correct",
+   "justification": "file_snapshot.go:506-510: fh created, defer close registered right after error check; bufio/json only borrow it."
+  },
+  {
+   "repo": "klauspost/compress",
+   "pkg": "github.com/klauspost/compress/zip/internal/obscuretestdata",
+   "id": "zip/internal/obscuretestdata/obscuretestdata.go:44",
+   "var": "f",
+   "func": "obscuretestdata.ReadFile",
+   "verdict": "correct",
+   "justification": "obscuretestdata.go:44-49: open, defer Close, lent to base64.NewDecoder/io.ReadAll within the function."
+  },
+  {
+   "repo": "jmoiron/sqlx",
+   "pkg": "github.com/jmoiron/sqlx",
+   "id": "sqlx_context.go:271",
+   "var": "rows",
+   "func": "sqlx.(*Conn).QueryRowxContext",
+   "verdict": "correct",
+   "justification": "sqlx_context.go:271-272: rows moved into returned *Row (same as DB/Tx variants)."
+  },
+  {
+   "repo": "jmoiron/sqlx",
+   "pkg": "github.com/jmoiron/sqlx",
+   "id": "sqlx_context.go:214",
+   "var": "conn",
+   "func": "sqlx.(*DB).Connx",
+   "verdict": "correct",
+   "justification": "sqlx_context.go:214-219: conn moved into returned *sqlx.Conn on success; error path returns before acquisition."
+  }
+ ],
+ "resource_C": [
+  {
+   "repo": "mholt/archives",
+   "pkg": "github.com/mholt/archives",
+   "id": "fs.go:367",
+   "var": "archiveFile",
+   "func": "archives.(ArchiveFS).Open",
+   "verdict": "true-positive",
+   "justification": "fs.go:367-510: archiveFile has conditional ownership (closed by a defer only if outer err!=nil, otherwise moved into closeBoth inside the handler closure at :479). The reported double closes at :405/:408 are spurious (inner `err :=` shadows, outer err is nil, so the defer does not re-close), but the file really leaks on the dirFile and fsFile==nil returns (:508-510, outer err nil) and its ownership escapes into a closure-built wrapper.",
+   "cause": "real leak + conditional move into returned wrapper; stated double-close reasons are wrong (shadowed err not modeled)"
+  },
+  {
+   "repo": "klauspost/compress",
+   "pkg": "github.com/klauspost/compress/s2/cmd/s2c",
+   "id": "s2/cmd/s2c/main.go:578",
+   "var": "file",
+   "func": "s2c.openFile",
+   "verdict": "true-positive",
+   "justification": "s2/cmd/s2c/main.go:578 returns the file as io.ReadCloser; at the :446 call site it is closed through a sync.Once (closeOnce, :448/:531) shared with closeSource and wrapped by readahead.NewReaderSize (:449) whose Close is also called. Shared, Once-guarded ownership needs a human design decision.",
+   "cause": "genuine shared ownership via sync.Once + wrapper reader"
+  },
+  {
+   "repo": "boyter/scc",
+   "pkg": "github.com/boyter/scc/v4/scripts",
+   "id": "scripts/include.go:44",
+   "var": "file",
+   "func": "scripts.loadLanguages",
+   "verdict": "false-positive",
+   "justification": "scripts/include.go:44-56: file is lent to json.NewDecoder(file).Decode and closed exactly once on both the error (:53) and success (:56) paths.",
+   "cause": "stdlib io.Reader consumer (json.Decoder) not modeled as a borrow"
+  },
+  {
+   "repo": "pocketbase/dbx",
+   "pkg": "github.com/pocketbase/dbx",
+   "id": "query.go:339",
+   "var": "rr",
+   "func": "dbx.(*Query).Rows",
+   "verdict": "false-positive",
+   "justification": "query.go:339-351: rr is moved into the returned *Rows (:347); passing it to the optional QueryLogFunc hook (:351, documented as a logging callback) is a borrow. Borderline: a user hook could in principle consume the rows, but the API intent is clear.",
+   "cause": "call through function value (logging hook) treated as an ownership escape"
+  },
+  {
+   "repo": "jmoiron/sqlx",
+   "pkg": "github.com/jmoiron/sqlx",
+   "id": "named.go:57",
+   "var": "?",
+   "func": "sqlx.(*NamedStmt).Query",
+   "verdict": "false-positive",
+   "justification": "named.go:57 returns n.Stmt.Query(...) straight to the caller; callers such as NamedStmt.Select (named.go:~100) defer rows.Close() and only lend rows to scanAll(rowsi). Straightforward ownership return.",
+   "cause": "interface parameter of a downstream helper (scanAll rowsi) treated as unknown escape"
+  },
+  {
+   "repo": "spf13/cobra",
+   "pkg": "github.com/spf13/cobra/doc",
+   "id": "doc/yaml_docs.go:72",
+   "var": "f",
+   "func": "doc.GenYamlTreeCustom",
+   "verdict": "false-positive",
+   "justification": "doc/yaml_docs.go:72-81: create, defer f.Close(), lend f as io.Writer to GenYamlCustom. Identical to the cobra completion files the tool classified A.",
+   "cause": "interface Write call on a borrowed io.Writer not modeled"
+  },
+  {
+   "repo": "hashicorp/raft",
+   "pkg": "github.com/hashicorp/raft",
+   "id": "file_snapshot.go:207",
+   "var": "fh",
+   "func": "raft.(*FileSnapshotStore).Create",
+   "verdict": "true-positive",
+   "justification": "file_snapshot.go:207-218: fh is stored in sink.stateFile and also aliased through io.MultiWriter/bufio, then released later by finalize() via Close/Cancel; finalize returns before closing if Flush or Sync fails (:470-478), leaking the file. Struct-field ownership plus an error-path leak need review.",
+   "cause": "escape into struct field + alias; leak on finalize error path (reason cited is only the MultiWriter slice)"
+  },
+  {
+   "repo": "klauspost/compress",
+   "pkg": "github.com/klauspost/compress/s2/cmd/s2c",
+   "id": "s2/cmd/s2c/main.go:166",
+   "var": "f",
+   "func": "s2c.main",
+   "verdict": "true-positive",
+   "justification": "s2/cmd/s2c/main.go:166-175: trace file is handed to trace.Start (runtime keeps writing) and its close/trace.Stop are defers that os.Exit(0) at :332 and log.Fatal at :173 bypass, so in bench mode the trace is never stopped/flushed.",
+   "cause": "real exit-bypass of deferred cleanup"
+  },
+  {
+   "repo": "jmoiron/sqlx",
+   "pkg": "github.com/jmoiron/sqlx",
+   "id": "sqlx_context.go:409",
+   "var": "rows",
+   "func": "sqlx.(*qStmt).QueryRowxContext",
+   "verdict": "false-positive",
+   "justification": "sqlx_context.go:409-410: rows moved into returned *Row exactly like the DB/Tx/Conn variants the tool labeled A; scanAny defers rows.Close() (sqlx.go:748) and TraversalsByName never receives the rows.",
+   "cause": "spurious escape through Row struct (callee does not take the resource); inconsistent with identical A findings"
+  },
+  {
+   "repo": "klauspost/compress",
+   "pkg": "github.com/klauspost/compress/s2/cmd/s2d",
+   "id": "s2/cmd/s2d/main.go:362",
+   "var": "file",
+   "func": "s2d.openFile",
+   "verdict": "true-positive",
+   "justification": "s2/cmd/s2d/main.go:362 returns the file; at the :223 call site it is wrapped by rCounter/readahead (:256), handed to s2.Reader.Reset (:311) and closed via a closeSource closure only on some paths (replaceInput). Shared wrapper ownership needs a decision.",
+   "cause": "genuine shared ownership via wrapper readers/closures"
+  },
+  {
+   "repo": "prometheus/client_golang",
+   "pkg": "github.com/prometheus/client_golang/prometheus",
+   "id": "prometheus/registry.go:798",
+   "var": "tmp",
+   "func": "prometheus.WriteToTextfile",
+   "verdict": "false-positive",
+   "justification": "prometheus/registry.go:798-822: tmp is closed once on each path (:806/:811/:815); the later tmp.Name() calls (:819/:822) only read the stored path string, which is valid after Close in Go; MetricFamilyToText only borrows tmp as io.Writer.",
+   "cause": "os.File.Name after Close not modeled as safe metadata access; io.Writer borrow"
+  },
+  {
+   "repo": "etcd-io/bbolt",
+   "pkg": "go.etcd.io/bbolt/cmd/bbolt/command",
+   "id": "cmd/bbolt/command/command_bench.go:81",
+   "var": "f",
+   "func": "command.(*benchOptions).Validate",
+   "verdict": "false-positive",
+   "justification": "cmd/bbolt/command/command_bench.go:81-87: CreateTemp, Close, then f.Name() for the path; Name() is a field read, not I/O, so there is no use after close (Rust: take the path before dropping).",
+   "cause": "os.File.Name after Close not modeled as safe"
+  },
+  {
+   "repo": "klauspost/compress",
+   "pkg": "github.com/klauspost/compress/internal/fuzz",
+   "id": "internal/fuzz/helpers.go:36",
+   "var": "file",
+   "func": "fuzz.AddFromZip",
+   "verdict": "true-positive",
+   "justification": "internal/fuzz/helpers.go:36-92: file is never closed on any path (zip.NewReader borrows it; no Close/defer anywhere).",
+   "cause": "real leak"
+  },
+  {
+   "repo": "spf13/cobra",
+   "pkg": "github.com/spf13/cobra/doc",
+   "id": "doc/man_docs.go:72",
+   "var": "f",
+   "func": "doc.GenManTreeFromOpts",
+   "verdict": "false-positive",
+   "justification": "doc/man_docs.go:72-79: create, defer f.Close(), lend f to GenMan as io.Writer.",
+   "cause": "interface Write call on a borrowed io.Writer not modeled"
+  },
+  {
+   "repo": "spf13/cobra",
+   "pkg": "github.com/spf13/cobra",
+   "id": "completions.go:962",
+   "var": "f",
+   "func": "cobra.CompDebug",
+   "verdict": "false-positive",
+   "justification": "completions.go:962-966: OpenFile, defer f.Close(), WriteStringAndCheck(f, msg) only calls b.WriteString (cobra.go:243-245).",
+   "cause": "interface Write call on a borrowed io.StringWriter not modeled"
+  }
+ ],
+ "lock_inconsistent_fields": [
+  {
+   "repo": "etcd-io/bbolt",
+   "pkg": "go.etcd.io/bbolt",
+   "struct": "DB",
+   "field": "freelist",
+   "guard_by": "metalock",
+   "verdict": "real-race",
+   "justification": "Most sites are benign (writer-tx paths hold rwlock; db.go:714 close() runs with rwlock+metalock+mmaplock held by Close; Open's load is pre-sharing). But in ReadOnly mode PreLoadFreelist is not forced (db.go:223-229), so Tx.check calls loadFreelist lazily (tx_check.go:45) and writes db.freelist at db.go:424 without metalock while a concurrent beginTx reads it under metalock (db.go:821).",
+   "cause": "sync.Once only serializes loaders, not readers; tool's chosen guard (metalock) is also not the real discipline (rwlock/mmaplock)"
+  },
+  {
+   "repo": "prometheus/client_golang",
+   "pkg": "github.com/prometheus/client_golang/prometheus",
+   "struct": "goCollector",
+   "field": "sampleBuf",
+   "guard_by": "mu",
+   "verdict": "benign-by-design",
+   "justification": "go_collector_latest.go:319 reads len(c.sampleBuf); the slice header is set only in the constructor (:290) and never reassigned, the lock protects element writes by metrics.Read (:339).",
+   "cause": "field (slice header) written only at construction"
+  },
+  {
+   "repo": "klauspost/compress",
+   "pkg": "github.com/klauspost/compress/zstd",
+   "struct": "jobState",
+   "field": "first",
+   "guard_by": "mu",
+   "verdict": "benign-by-design",
+   "justification": "jobState.first is only read/written by the single producer goroutine (Encoder.Write/ReadFrom -> nextSlot/dispatchJob, enc_jobs.go:257-319, encoder.go:235/514) and by releaseRing after workers/flusher are joined (enc_jobs.go:217-226); its one 'held' access (:305) is incidental inside the flushedSeq critical section.",
+   "cause": "owned by single producer goroutine; incidental access under lock"
+  },
+  {
+   "repo": "hashicorp/raft",
+   "pkg": "github.com/hashicorp/raft",
+   "struct": "Raft",
+   "field": "followerNotifyCh",
+   "guard_by": "confReloadMu",
+   "verdict": "benign-by-design",
+   "justification": "followerNotifyCh is created in NewRaft (api.go:582) and never reassigned; the unlocked sites are channel receives (raft.go:211/424/955), which are synchronized by the channel.",
+   "cause": "channel field immutable after construction"
+  },
+  {
+   "repo": "etcd-io/bbolt",
+   "pkg": "go.etcd.io/bbolt",
+   "struct": "DB",
+   "field": "datasz",
+   "guard_by": "mmaplock",
+   "verdict": "benign-by-design",
+   "justification": "datasz is written only in mmap/munmap paths: munmap/invalidate run under mmaplock taken by mmap() (db.go:457) or by Close; allocate/grow/mrelock run in the single writer tx holding rwlock, and every write also holds rwlock or happens during Open. Read txs never touch datasz.",
+   "cause": "callers hold mmaplock (locked helpers) / writer serialized by rwlock"
+  },
+  {
+   "repo": "hashicorp/yamux",
+   "pkg": "github.com/hashicorp/yamux",
+   "struct": "Session",
+   "field": "shutdownCh",
+   "guard_by": "shutdownLock",
+   "verdict": "benign-by-design",
+   "justification": "Session.shutdownCh is made in newSession (session.go:114) and never reassigned; it is only closed under shutdownLock (:289) and the unlocked sites are selects on it.",
+   "cause": "channel field immutable after construction"
+  },
+  {
+   "repo": "hashicorp/go-plugin",
+   "pkg": "github.com/hashicorp/go-plugin",
+   "struct": "Client",
+   "field": "config",
+   "guard_by": "l",
+   "verdict": "benign-by-design",
+   "justification": "c.config is assigned only in NewClient (client.go:430); reattach() runs from Start with c.l held (client.go:580-616) and dialer/logStderr only read the never-reassigned pointer.",
+   "cause": "field never reassigned after construction; reattach is a locked helper"
+  },
+  {
+   "repo": "etcd-io/bbolt",
+   "pkg": "go.etcd.io/bbolt",
+   "struct": "DB",
+   "field": "dataref",
+   "guard_by": "mmaplock",
+   "verdict": "benign-by-design",
+   "justification": "dataref has the same discipline as datasz: written in munmap/invalidate under mmaplock held by mmap()/Close, read by mlock/munlock from mmap (locked) or grow (writer tx, rwlock).",
+   "cause": "callers hold mmaplock / writer serialized by rwlock"
+  },
+  {
+   "repo": "klauspost/compress",
+   "pkg": "github.com/klauspost/compress/zstd",
+   "struct": "jobState",
+   "field": "slotSeq",
+   "guard_by": "mu",
+   "verdict": "benign-by-design",
+   "justification": "slotSeq is touched only by the producer goroutine (newRing/nextSlot/dispatchJob, enc_jobs.go:274/302/415) and by releaseRing after the workers are joined; the flusher only touches flushedSeq.",
+   "cause": "owned by single producer goroutine"
+  },
+  {
+   "repo": "hashicorp/go-plugin",
+   "pkg": "github.com/hashicorp/go-plugin",
+   "struct": "Client",
+   "field": "address",
+   "guard_by": "l",
+   "verdict": "benign-by-design",
+   "justification": "address is written only in Start's path (reattach, client.go:1008, and :946) with c.l held by Start; newGRPCClient (grpc_client.go:64) runs under Client()'s lock; dialer reads it after Start has published it (happens-before via the lock), and it is never reset.",
+   "cause": "writes in locked helper; write-once before use"
+  },
+  {
+   "repo": "hashicorp/yamux",
+   "pkg": "github.com/hashicorp/yamux",
+   "struct": "Session",
+   "field": "sendDoneCh",
+   "guard_by": "streamLock",
+   "verdict": "benign-by-design",
+   "justification": "sendDoneCh is made in newSession (session.go:113) and never reassigned; sendLoop closes it (:481) and Close waits on it.",
+   "cause": "channel field immutable after construction"
+  },
+  {
+   "repo": "etcd-io/bbolt",
+   "pkg": "go.etcd.io/bbolt",
+   "struct": "DB",
+   "field": "pageSize",
+   "guard_by": "metalock",
+   "verdict": "benign-by-design",
+   "justification": "pageSize is assigned only in Open (db.go:262-264) before the DB is returned; all later accesses are reads.",
+   "cause": "written only during construction"
+  },
+  {
+   "repo": "hashicorp/yamux",
+   "pkg": "github.com/hashicorp/yamux",
+   "struct": "Stream",
+   "field": "session",
+   "guard_by": "stateLock",
+   "verdict": "benign-by-design",
+   "justification": "Stream.session is set in newStream (stream.go:72) and never reassigned; all unlocked sites are reads of the pointer.",
+   "cause": "field immutable after construction"
+  },
+  {
+   "repo": "hashicorp/yamux",
+   "pkg": "github.com/hashicorp/yamux",
+   "struct": "Session",
+   "field": "synCh",
+   "guard_by": "streamLock",
+   "verdict": "benign-by-design",
+   "justification": "synCh is created in newSession (session.go:109) and never reassigned; OpenStream's sends/receives on it (:173/:202) are channel-synchronized.",
+   "cause": "channel field immutable after construction"
+  },
+  {
+   "repo": "hashicorp/go-plugin",
+   "pkg": "github.com/hashicorp/go-plugin",
+   "struct": "Client",
+   "field": "runner",
+   "guard_by": "l",
+   "verdict": "benign-by-design",
+   "justification": "runner is written in reattach (client.go:1022) which runs under Start's c.l, and read in newGRPCClient (grpc_client.go:71) under Client()'s c.l; both listed sites actually hold the lock.",
+   "cause": "callers hold the lock (locked helpers missed)"
+  },
+  {
+   "repo": "hashicorp/yamux",
+   "pkg": "github.com/hashicorp/yamux",
+   "struct": "Stream",
+   "field": "sendWindow",
+   "guard_by": "sendLock",
+   "verdict": "benign-by-design",
+   "justification": "stream.go:483 is atomic.AddUint32(&s.sendWindow, ...); all other accesses use atomic Load/Add (:208/:231), sendLock is incidental.",
+   "cause": "atomic access not recognized"
+  },
+  {
+   "repo": "hashicorp/raft",
+   "pkg": "github.com/hashicorp/raft",
+   "struct": "Raft",
+   "field": "shutdownCh",
+   "guard_by": "shutdownLock",
+   "verdict": "benign-by-design",
+   "justification": "Raft.shutdownCh is made in NewRaft (api.go:573), never reassigned, closed under shutdownLock; unlocked sites are selects.",
+   "cause": "channel field immutable after construction"
+  },
+  {
+   "repo": "hashicorp/raft",
+   "pkg": "github.com/hashicorp/raft",
+   "struct": "followerReplication",
+   "field": "peer",
+   "guard_by": "peerLock",
+   "verdict": "real-race",
+   "justification": "peer is replaced under peerLock by the leader loop (raft.go:624-626) while the replication goroutines read s.peer without the lock at replication.go:521, :647 and :660 (s.peer.ID). raft.go:641 is on the writer's own goroutine and is fine; the others race on a multi-word Server value.",
+   "cause": "genuine unsynchronized read in replication goroutines (benign in practice since ID is stable)"
+  },
+  {
+   "repo": "hashicorp/yamux",
+   "pkg": "github.com/hashicorp/yamux",
+   "struct": "Stream",
+   "field": "establishCh",
+   "guard_by": "stateLock",
+   "verdict": "benign-by-design",
+   "justification": "establishCh is created in newStream (stream.go:82) and never reassigned; asyncNotify/select on it are channel-synchronized.",
+   "cause": "channel field immutable after construction"
+  },
+  {
+   "repo": "hashicorp/raft",
+   "pkg": "github.com/hashicorp/raft",
+   "struct": "Raft",
+   "field": "localID",
+   "guard_by": "leaderLock",
+   "verdict": "benign-by-design",
+   "justification": "localID is set in NewRaft (api.go:563) and never written again; all sites are reads.",
+   "cause": "written only during construction"
+  },
+  {
+   "repo": "etcd-io/bbolt",
+   "pkg": "go.etcd.io/bbolt",
+   "struct": "DB",
+   "field": "stats",
+   "guard_by": "statlock",
+   "verdict": "real-race",
+   "justification": "The stats pointer is set only in Open (db.go:202), so the pointer reads are benign, but loadFreelist writes db.stats.FreePageN without statlock (db.go:433); in ReadOnly mode that runs lazily from Tx.check (tx_check.go:45) concurrently with Stats(), which copies *db.stats under statlock (db.go:1114-1116).",
+   "cause": "unlocked write through the pointer in lazy freelist load (narrow, ReadOnly + concurrent Check/Stats)"
+  },
+  {
+   "repo": "boyter/scc",
+   "pkg": "github.com/boyter/scc/v4/processor",
+   "struct": "CheckDuplicates",
+   "field": "hashes",
+   "guard_by": "mux",
+   "verdict": "benign-by-design",
+   "justification": "Add/Check are documented as non-thread-safe and their only caller holds duplicates.mux around both (processor/workers.go:1623-1631).",
+   "cause": "callers hold the lock (locked helpers)"
+  },
+  {
+   "repo": "prometheus/client_golang",
+   "pkg": "github.com/prometheus/client_golang/prometheus",
+   "struct": "histogram",
+   "field": "upperBounds",
+   "guard_by": "mtx",
+   "verdict": "benign-by-design",
+   "justification": "upperBounds is set and trimmed only in newHistogram (histogram.go:576-611) before the histogram is published; findBucket only reads it.",
+   "cause": "written only during construction"
+  },
+  {
+   "repo": "hashicorp/yamux",
+   "pkg": "github.com/hashicorp/yamux",
+   "struct": "Session",
+   "field": "acceptCh",
+   "guard_by": "streamLock",
+   "verdict": "benign-by-design",
+   "justification": "acceptCh is created in newSession (session.go:110) and never reassigned; AcceptStream's receives are channel-synchronized.",
+   "cause": "channel field immutable after construction"
+  },
+  {
+   "repo": "hashicorp/raft",
+   "pkg": "github.com/hashicorp/raft",
+   "struct": "Raft",
+   "field": "leaderNotifyCh",
+   "guard_by": "confReloadMu",
+   "verdict": "benign-by-design",
+   "justification": "leaderNotifyCh is created in NewRaft (api.go:581) and never reassigned; the unlocked sites are channel receives.",
+   "cause": "channel field immutable after construction"
+  }
+ ],
+ "lock_guarded_structs": [
+  {
+   "repo": "natefinch/lumberjack",
+   "pkg": "gopkg.in/natefinch/lumberjack.v2",
+   "struct": "Logger",
+   "guarded_fields": [
+    "LocalTime",
+    "MaxSize",
+    "file",
+    "size"
+   ],
+   "verdict": "correct",
+   "justification": "file/size are only touched in Write/Close/Rotate (lock at lumberjack.go:136/166/187) or the helpers close/openNew/openExistingOrNew/max they call; LocalTime (:221) and MaxSize (:446) only via those locked helpers.",
+   "split_assessment": "Partly reasonable: file/size belong in the Mutex, but LocalTime/MaxSize are exported, user-set config that other packages can access (not visible to the tool); they should stay with the other config fields (Filename, MaxAge, ...) outside, not be split from them by happenstance."
+  },
+  {
+   "repo": "hashicorp/raft",
+   "pkg": "github.com/hashicorp/raft",
+   "struct": "InmemSnapshotStore",
+   "guarded_fields": [
+    "hasSnapshot",
+    "latest"
+   ],
+   "verdict": "correct",
+   "justification": "hasSnapshot/latest are written only in Create under Lock (inmem_snapshot.go:46-62) and read in List/Open under RLock; the constructor init is excluded.",
+   "split_assessment": "Reasonable as RwLock<Inner>; but latest is a shared sink pointer that Create returns and the caller writes to unlocked while Open reads its contents, so in Rust the sink would need Arc<Mutex<..>> as well."
+  },
+  {
+   "repo": "hashicorp/go-plugin",
+   "pkg": "github.com/hashicorp/go-plugin/internal/grpcmux",
+   "struct": "GRPCClientMuxer",
+   "guarded_fields": [
+    "acceptListeners"
+   ],
+   "verdict": "correct",
+   "justification": "acceptListeners is accessed only at grpc_client_muxer.go:76 and :86, both under acceptMutex; logger/session are set at construction and read-only.",
+   "split_assessment": "Reasonable: Mutex<HashMap> with immutable logger/session outside."
+  },
+  {
+   "repo": "hashicorp/raft",
+   "pkg": "github.com/hashicorp/raft",
+   "struct": "countingReader",
+   "guarded_fields": [
+    "bytes"
+   ],
+   "verdict": "correct",
+   "justification": "bytes is accessed only in Read (progress.go:107-109) and Count (:113-116) under mu; reader is set at construction.",
+   "split_assessment": "Reasonable, though an AtomicI64 would be simpler; note reader outside the lock needs &mut self in Read while Count takes &self."
+  },
+  {
+   "repo": "klauspost/compress",
+   "pkg": "github.com/klauspost/compress/zip",
+   "struct": "pooledFlateReader",
+   "guarded_fields": [
+    "fr"
+   ],
+   "verdict": "correct",
+   "justification": "fr is only accessed in Read/Close under mu (zip/register.go:84-103); constructor init at :76.",
+   "split_assessment": "Reasonable: Mutex<Option<Box<dyn ReadCloser>>>."
+  },
+  {
+   "repo": "gorilla/websocket",
+   "pkg": "github.com/gorilla/websocket",
+   "struct": "Conn",
+   "guarded_fields": [
+    "writeErr"
+   ],
+   "verdict": "correct",
+   "justification": "writeErr is read/written only under writeErrMu (conn.go:360-364, 383-385, 464-466, 497-499).",
+   "split_assessment": "The writeErr Mutex is fine, but the rest of the proposal is not a sound design: the 'unguarded' writer-side fields are protected by the channel-semaphore c.mu (conn.go:380-381, 443-462) and by the one-reader/one-writer contract, which a Rust layout must express (reader/writer halves), not just leave outside a lock."
+  },
+  {
+   "repo": "hashicorp/raft",
+   "pkg": "github.com/hashicorp/raft",
+   "struct": "raftState",
+   "guarded_fields": [
+    "lastLogIndex",
+    "lastLogTerm",
+    "lastSnapshotIndex",
+    "lastSnapshotTerm"
+   ],
+   "verdict": "correct",
+   "justification": "lastLogIndex/lastLogTerm/lastSnapshotIndex/lastSnapshotTerm are only accessed under lastLock (state.go:98-173).",
+   "split_assessment": "Reasonable: those four in Mutex<Inner>; currentTerm/commitIndex/lastApplied/state are accessed atomically and fit outside as atomics."
+  },
+  {
+   "repo": "klauspost/compress",
+   "pkg": "github.com/klauspost/compress/zstd",
+   "struct": "pooledZipReader",
+   "guarded_fields": [
+    "dec",
+    "pool"
+   ],
+   "verdict": "correct",
+   "justification": "dec is accessed only in Read/Close under mu (zstd/zip.go:61-85); pool only read there too.",
+   "split_assessment": "Reasonable; pool is immutable after construction and could equally sit outside the Mutex."
+  },
+  {
+   "repo": "hashicorp/go-plugin",
+   "pkg": "github.com/hashicorp/go-plugin/internal/grpcmux",
+   "struct": "GRPCServerMuxer",
+   "guarded_fields": [
+    "acceptChannels"
+   ],
+   "verdict": "correct",
+   "justification": "acceptChannels is accessed only at grpc_server_muxer.go:121 and :167, both under acceptMutex.",
+   "split_assessment": "Reasonable; sess is published once via the sessionErrCh close (OnceLock-like), others immutable."
+  },
+  {
+   "repo": "hashicorp/go-plugin",
+   "pkg": "github.com/hashicorp/go-plugin",
+   "struct": "MuxBroker",
+   "guarded_fields": [
+    "streams"
+   ],
+   "verdict": "correct",
+   "justification": "streams is accessed only under the embedded Mutex (mux_broker.go:62-64, 168-180, 193-197); nextId uses atomic.AddUint32 (:132).",
+   "split_assessment": "Reasonable: Mutex<HashMap>, nextId as AtomicU32, session immutable outside."
+  }
+ ]
+}

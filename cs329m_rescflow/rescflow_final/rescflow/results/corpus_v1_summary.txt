@@ -1,0 +1,65 @@
+RescFlow v1 analyzer over the corpus (2026-11-28 00:29)
+binary: /Users/moomalahmed/rescflow-tools/rescflow-v1
+command: cd <repo> && CGO_ENABLED=0 /Users/moomalahmed/rescflow-tools/rescflow-v1 -C <repo> -format json <import path>  (one process per package)
+timeout 120 s per package, 3 parallel workers, elapsed 363.6 s
+
+Packages: 198
+  success        198  (100.0%)
+  not-analyzed     0  (0.0%)
+  crash            0  (0.0%)
+  timeout          0  (0.0%)
+  bad-output       0  (0.0%)
+
+Analysis time (non-crashing, non-timeout runs): median 0.39 s, max 65.64 s; sum over all runs 261.5 s
+Resource records: 74   categories: A=22, C=52
+
+Per repo:
+  repo                         pkgs   ok notA crash  tmo  recs    A    B    C     sec  maxRSS  whole-repo ./...
+  spf13/afero                     5    5    0     0    0     3    3    0    0     1.4    45.6  success 1.89s recs=3
+  natefinch/lumberjack            1    1    0     0    0     4    2    0    2     0.5    26.9  success 0.25s recs=4
+  mholt/archives                  1    1    0     0    0     8    4    0    4     0.9    55.8  success 0.77s recs=8
+  fsnotify/fsnotify               4    4    0     0    0     0    0    0    0     1.7    29.1  success 0.42s recs=0
+  boyter/scc                      4    4    0     0    0     4    1    0    3    17.6   221.6  success 20.97s recs=4
+  etcd-io/bbolt                  13   13    0     0    0    13    4    0    9     5.3    61.9  success 11.18s recs=13
+  jmoiron/sqlx                    3    3    0     0    0     0    0    0    0     1.9    36.4  success 5.04s recs=0
+  go-gorp/gorp                    1    1    0     0    0     0    0    0    0     3.3    56.5  success 3.99s recs=0
+  doug-martin/goqu               14   14    0     0    0     0    0    0    0     4.7    45.9  success 0.92s recs=0
+  gocraft/dbr                     3    3    0     0    0     0    0    0    0     1.3    37.7  success 0.36s recs=0
+  uptrace/bun                    14   14    0     0    0     0    0    0    0     9.7   117.3  success 11.69s recs=0
+  go-sql-driver/mysql             3    3    0     0    0     1    0    0    1     6.4   103.0  success 6.86s recs=1
+  pocketbase/dbx                  1    1    0     0    0     0    0    0    0     0.6    41.3  success 0.72s recs=0
+  lopezator/migrator              1    1    0     0    0     0    0    0    0     0.3    26.8  success 0.29s recs=0
+  go-chi/chi                      2    2    0     0    0     0    0    0    0     1.6    39.8  success 1.34s recs=0
+  gorilla/websocket               5    5    0     0    0     0    0    0    0     5.8    52.2  success 4.81s recs=0
+  hashicorp/raft                  2    2    0     0    0     6    2    0    4     6.6   109.0  success 9.03s recs=6
+  hashicorp/go-plugin            24   24    0     0    0     4    2    0    2    21.7   103.3  success 24.47s recs=4
+  hashicorp/yamux                 1    1    0     0    0     0    0    0    0     0.5    27.4  success 4.2s recs=0
+  panjf2000/ants                  2    2    0     0    0     0    0    0    0     0.7    26.6  success 0.67s recs=0
+  hashicorp/golang-lru            4    4    0     0    0     0    0    0    0     1.1    25.2  success 0.38s recs=0
+  uber-go/zap                    15   15    0     0    0     0    0    0    0     5.1    48.4  success 1.74s recs=0
+  prometheus/client_golang       27   27    0     0    0     2    1    0    1    13.6    80.0  success 4.53s recs=2
+  spf13/cobra                     2    2    0     0    0    10    0    0   10     3.5    59.1  success 3.12s recs=10
+  BurntSushi/toml                 8    8    0     0    0     2    0    0    2     3.9    46.2  success 2.35s recs=2
+  klauspost/compress             38   38    0     0    0    17    3    0   14   141.8   302.3  success 113.74s recs=17
+
+Most common category-C reasons (number of C records citing each reason; a record can cite several):
+     40  escape: no analyzable body
+     31  fact unavailable: unknown-callee
+     13  escape: unknown
+      7  fact unavailable: dispatch-unknown
+      5  fact unavailable: exit-bypass
+      4  use after close
+      3  double close
+      1  escape: slice
+      1  fact unavailable: collection
+      1  may still be open on some path
+      1  escape: function value
+
+Coverage vs the syntactic scan (results/corpus_patterns.json):
+  os.Open/Create/OpenFile calls (syntactic, incl. other-platform files): 68
+  v1 file records: 74  {'os.Create': 22, 'os.Open': 31, 'os.OpenFile': 14, 'os.CreateTemp': 7}
+  sql.Open calls: 3, sql Begin/BeginTx calls: 12, v1 database/sql records: 0
+  Lock/RLock calls: 435 (locks not modeled by v1)
+  v1 records only *os.File acquisitions on the corpus. model.go lists database/sql kinds, but the v1 binary produced no records for sql.Open / DB.Begin / DB.Query even on a minimal program (~/rescflow-tools/corpus/repro/sql_no_records: `cd ~/rescflow-tools/corpus/repro/sql_no_records && CGO_ENABLED=0 ~/rescflow-tools/rescflow-v1 -C . -format json .` -> 0 records). Locks are not modeled. Records count acquisition sites the analyzer could see in SSA (os.CreateTemp is included; calls in other-platform files are not).
+
+Crash signatures (top 15 of 0 distinct):

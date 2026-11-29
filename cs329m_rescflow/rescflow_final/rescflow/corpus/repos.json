@@ -1,0 +1,40 @@
+{
+  "description": "RescFlow real-world corpus: selection of permissively licensed Go repositories for the static defer/resource study. Chosen for category diversity and resource-management code, not popularity. Only the root module (go list ./...) of each repo is in scope; nested modules are excluded.",
+  "repos": [
+    {"owner": "spf13", "name": "afero", "category": "file-tools", "why": "filesystem abstraction: os.Open/Create wrappers, many Close paths"},
+    {"owner": "natefinch", "name": "lumberjack", "category": "file-tools", "why": "log rotation: open/rename/close files under a mutex"},
+    {"owner": "mholt", "name": "archives", "category": "file-tools", "why": "archive/compression extraction and creation (successor of mholt/archiver)"},
+    {"owner": "fsnotify", "name": "fsnotify", "category": "file-tools", "why": "file watching: OS handles, goroutines, locks; many per-OS files"},
+    {"owner": "boyter", "name": "scc", "category": "file-tools", "why": "file-walking CLI that reads every file in a tree"},
+    {"owner": "etcd-io", "name": "bbolt", "category": "database-storage", "why": "embedded KV store: file mmap, flock, own Tx with defer tx.Rollback()"},
+    {"owner": "jmoiron", "name": "sqlx", "category": "database-storage", "why": "database/sql extensions: rows Close, Beginx wrappers"},
+    {"owner": "go-gorp", "name": "gorp", "category": "database-storage", "database_sql_tx": true, "why": "ORM: sql.DB.Begin + Tx Commit/Rollback"},
+    {"owner": "doug-martin", "name": "goqu", "category": "database-storage", "database_sql_tx": "via interfaces", "why": "SQL builder: TxDatabase.Wrap with BeginTx/Commit/Rollback through interfaces implemented by *sql.DB/*sql.Tx"},
+    {"owner": "gocraft", "name": "dbr", "category": "database-storage", "database_sql_tx": true, "why": "SQL builder: sql.DB.BeginTx + Commit/RollbackUnlessCommitted"},
+    {"owner": "uptrace", "name": "bun", "category": "database-storage", "database_sql_tx": true, "why": "ORM: BeginTx/RunInTx with Commit/Rollback, rows Close"},
+    {"owner": "go-sql-driver", "name": "mysql", "category": "database-storage", "why": "MySQL driver: net.Conn lifecycle, driver-side Tx, TLS, buffers"},
+    {"owner": "pocketbase", "name": "dbx", "category": "database-storage", "database_sql_tx": true, "why": "query builder: DB.Transactional with Begin/Commit/Rollback in deferred closure"},
+    {"owner": "lopezator", "name": "migrator", "category": "database-storage", "database_sql_tx": true, "why": "migrations: BeginTx + defer-style Rollback + Commit per migration"},
+    {"owner": "go-chi", "name": "chi", "category": "network", "why": "HTTP router/middleware: response bodies, sync.Pool, timeouts"},
+    {"owner": "gorilla", "name": "websocket", "category": "network", "why": "websocket client/server: net.Dial, connection Close, write locks"},
+    {"owner": "hashicorp", "name": "raft", "category": "network", "why": "consensus: transports, snapshots (files), locks, goroutines"},
+    {"owner": "hashicorp", "name": "go-plugin", "category": "network", "why": "plugin RPC over subprocess/gRPC: process and connection lifecycle"},
+    {"owner": "hashicorp", "name": "yamux", "category": "network", "why": "stream multiplexer: stream Close, mutex-heavy session state"},
+    {"owner": "panjf2000", "name": "ants", "category": "concurrency", "why": "goroutine pool: locks, condition variables, worker lifecycle", "replaces": "patrickmn/go-cache (no go.mod: `go list ./...` fails in module mode)"},
+    {"owner": "hashicorp", "name": "golang-lru", "category": "concurrency", "why": "LRU/ARC caches: Lock/Unlock pairs (often not deferred)"},
+    {"owner": "uber-go", "name": "zap", "category": "concurrency", "why": "logger: sinks (files), buffered writers, locks, pools"},
+    {"owner": "prometheus", "name": "client_golang", "category": "concurrency", "why": "metrics registry: RWMutex-heavy, HTTP handlers, push client (resp.Body)"},
+    {"owner": "spf13", "name": "cobra", "category": "general-tools", "why": "CLI framework: completion scripts written to files"},
+    {"owner": "BurntSushi", "name": "toml", "category": "general-tools", "why": "TOML codec: DecodeFile opens files"},
+    {"owner": "klauspost", "name": "compress", "category": "general-tools", "why": "compression: encoders/decoders with Close/Reset, goroutines, sync.Pool"}
+  ],
+  "considered_and_rejected": [
+    {"repo": "patrickmn/go-cache", "reason": "no go.mod; `go list ./...` fails under GO111MODULE=on (Go 1.26). Replaced by panjf2000/ants."},
+    {"repo": "mattn/go-sqlite3", "reason": "requires cgo"},
+    {"repo": "golang-migrate/migrate", "reason": "go.mod pulls cloud SDKs (Spanner, AWS, ...) and cgo sqlite drivers: module cache too large for the disk budget"},
+    {"repo": "pressly/goose", "reason": "go.mod pulls moby, mssql, ydb, libsql SDKs: too heavy; database/sql tx usage covered by gorp, dbr, bun, dbx, migrator"},
+    {"repo": "amacneil/dbmate", "reason": "depends on mattn/go-sqlite3 (cgo) and google.golang.org/api"},
+    {"repo": "rubenv/sql-migrate", "reason": "depends on godror and go-oci8 (cgo)"},
+    {"repo": "restic/restic, gohugoio/hugo", "reason": "too large (>150k LOC)"}
+  ]
+}

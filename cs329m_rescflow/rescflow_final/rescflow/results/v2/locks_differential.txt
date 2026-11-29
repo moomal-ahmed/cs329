@@ -1,0 +1,13 @@
+Differential test ./testdata/locks/...: {'programs': 12, 'generated': 5, 'matches_go': 5, 'review': 7, 'unsupported': 0, 'compile_failed': 0, 'runs': 450, 'runs_identical': 450}
+  L01_counter                        C  review          runs 0/0  
+  L02_clean_counter                  A  matches_go      runs 90/90  struct Counter: MUTEX_INNER (Mutex<CounterInner>); line 16: SCOPE_GUARD (deferred unlock); line 23: SCOPE_GUARD (deferred unlock); line 29: THREAD_SCOPE (WaitGroup fork/join)
+  L03_rw_cache                       A  matches_go      runs 90/90  struct Cache: MUTEX_INNER (RwLock<CacheInner>); line 16: SCOPE_GUARD (deferred unlock); line 27: SCOPE_GUARD (deferred unlock); line 34: THREAD_SCOPE (WaitGroup fork/join)
+  L04_unlock_before_slow             A  matches_go      runs 90/90  struct Queue: MUTEX_INNER (Mutex<QueueInner>); line 37: THREAD_SCOPE (WaitGroup fork/join)
+  L05_locked_helper                  B  matches_go      runs 90/90  struct Account: MUTEX_INNER (Mutex<AccountInner>); line 16: SCOPE_GUARD (deferred unlock); line 22: SCOPE_GUARD (deferred unlock); applyLocked: LOCKED_HELPER (takes the guard); line 37: SCOPE_GUARD (deferred unlock); line 43: THREAD_SCOPE (WaitGroup fork/join)
+  L06_write_under_rlock              C  review          runs 0/0  
+  L07_lock_unlock_split              C  review          runs 0/0  
+  L08_reentrant_deadlock             C  review          runs 0/0  
+  L09_global_mutex                   A  matches_go      runs 90/90  line 15: SCOPE_GUARD (deferred unlock); line 20: THREAD_SCOPE (WaitGroup fork/join)
+  L10_value_receiver_copy            C  review          runs 0/0  
+  L11_early_return_leak              C  review          runs 0/0  
+  L12_double_checked                 C  review          runs 0/0  

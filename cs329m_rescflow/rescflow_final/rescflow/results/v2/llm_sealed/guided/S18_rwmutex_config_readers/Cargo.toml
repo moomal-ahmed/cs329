@@ -1,0 +1,11 @@
+[package]
+name = "s18_rwmutex_config_readers"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "S18_rwmutex_config_readers"
+path = "src/main.rs"
+
+[dependencies]
+rescflow_rt = { path = "../../../../../rescflow_rt" }

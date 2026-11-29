@@ -1,0 +1,11 @@
+[package]
+name = "s13_commit_partial_on_error"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "S13_commit_partial_on_error"
+path = "src/main.rs"
+
+[dependencies]
+rescflow_rt = { path = "../../../../../rescflow_rt" }

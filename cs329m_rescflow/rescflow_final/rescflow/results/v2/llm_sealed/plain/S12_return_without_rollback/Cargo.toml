@@ -1,0 +1,10 @@
+[package]
+name = "s12_return_without_rollback"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "s12_return_without_rollback"
+path = "src/main.rs"
+
+[dependencies]

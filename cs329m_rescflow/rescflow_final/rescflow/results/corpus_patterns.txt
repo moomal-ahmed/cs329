@@ -1,0 +1,64 @@
+RescFlow corpus pattern counts (2026-11-28 00:23, go version go1.26.11 darwin/arm64)
+Scope: the non-test, non-generated, non-vendored, non-testdata .go files of the packages
+matched by `./...` (CGO_ENABLED=0). Files excluded by GOOS/GOARCH constraints are parsed and scanned
+without type information (counted in `files_untyped`); `//go:build ignore` files are skipped.
+
+repo                         LOC  funcs  defer  dClose  dCloseFn  dBody  dUnlock  dUnlkFn  Lock  LkNoDef  dRollbk  dRbSQL  Commit  CmtSQL  osOpen  sqlOpen  sqlBegin  netDial  httpReq  resp.Body  dInLoop  dCapRe  dNamed
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+spf13/afero                 3647    399     26       9         2      0       13        0    41       26        0       0       0       0       3        0         0        0        0          0        0       3       3
+natefinch/lumberjack         357     25      6       2         0      0        3        0     3        0        0       0       0       0       5        0         0        0        0          0        0       0       1
+mholt/archives              2700    202     20      17         1      0        1        0     1        0        0       0       0       0       8        0         0        0        0          0        0       1       0
+fsnotify/fsnotify           2516    149     23       3         1      0       17        0    39       22        0       0       0       0       0        0         0        0        0          0        0       0       0
+boyter/scc                 17256    830     30       6         3      0        7        0    17       10        0       0       0       0       4        0         0        0        0          0        0       3       5
+etcd-io/bbolt               7689    678     53      18         2      0        5        0    16       11        2       0       4       0      11        0         0        0        0          0        0       5       3
+jmoiron/sqlx                1942    197      8       7         0      0        1        0     2        1        0       0       0       0       0        1         3        0        0          0        0       0       0
+go-gorp/gorp                2946    244     18       4         0      0        0        0     0        0        0       0       1       1       0        0         2        0        0          0        0       0       0
+doug-martin/goqu            9241   1318     24       0         4      0       12        0    17        5        1       0       2       0       0        0         0        0        0          0        0       0       1
+gocraft/dbr                 2523    247      7       1         0      0        0        0     0        0        0       0       1       1       0        1         1        0        0          0        0       0       0
+uptrace/bun                14598   1325     11       0         3      0        1        0     3        2        4       0       5       1       0        0         2        0        0          0        0       4       2
+go-sql-driver/mysql         5862    290     13       0         0      0        2        0    17       15        0       0       0       0       1        0         0        1        0          0        0       1       1
+pocketbase/dbx              2542    245      7       4         0      0        1        0     1        0        2       0       3       1       0        1         3        0        0          0        0       2       2
+lopezator/migrator           166     17      2       0         1      0        0        0     0        0        1       1       1       1       0        0         1        0        0          0        0       1       0
+go-chi/chi                  2910    264      9       1         0      0        0        0     0        0        0       0       0       0       0        0         0        0        0          0        0       0       0
+gorilla/websocket           2789    161     19       9         5      0        0        0     5        5        0       0       0       0       0        0         0        0        0          4        0       2       0
+hashicorp/raft              6973    444     90       0         8      0       44        1    78       34        0       0       0       0       6        0         0        1        0          0        3       3       0
+hashicorp/go-plugin         4202    257     64       5        10      0       18        1    26        6        0       0       0       0       3        0         0        5        0          0        0       4       0
+hashicorp/yamux             1208     80     17       0         0      0       10        0    30       20        0       0       0       0       0        0         0        0        0          0        0       1       0
+panjf2000/ants              1356    149      9       0         0      0        0        0     4        4        0       0       0       0       0        0         0        0        0          0        0       0       0
+hashicorp/golang-lru         926     90     24       0         0      0       19        4    40       17        0       0       0       0       0        0         0        0        0          0        0       0       0
+uber-go/zap                 4963    670     20       0         0      0       10        0    21       10        0       0       0       0       0        0         0        0        0          0        0       0       2
+prometheus/client_golang   11012    786     47       5         0      3       19        2    35       13        0       0       0       0       1        0         0        1        2          9        0       1       1
+spf13/cobra                 5165    320     14      10         0      0        3        0     4        1        0       0       0       0      10        0         0        0        0          0        0       0       0
+BurntSushi/toml             4588    292      9       2         0      0        0        0     4        4        0       0       0       0       2        0         0        0        0          0        0       1       2
+klauspost/compress         39333   1540     81       9         1      0       14        0    31       17        0       0       0       0      14        0         0        0        2          7        0       0       3
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+TOTAL                     159410  11219    651     112        41      3      200        8   435      223       10       1      17       5      68        3        12        8        4         20        3      32      26
+per KLOC                          70.38   4.08    0.70      0.26   0.02     1.25     0.05  2.73     1.40     0.06    0.01    0.11    0.03    0.43     0.02      0.07     0.05     0.03       0.12     0.02    0.20    0.16
+
+Columns:
+  LOC        non-test Go lines with a non-comment token
+  funcs      function bodies (FuncDecl + FuncLit)
+  defer      all defer statements
+  dClose     defer X.Close()
+  dCloseFn   defer func(){ ... X.Close() ... }()
+  dBody      subset of the two above closing X.Body with X *http.Response
+  dUnlock    defer X.Unlock() / X.RUnlock()
+  dUnlkFn    defer func(){ ... X.Unlock()/RUnlock() ... }()
+  Lock       X.Lock() / X.RLock() calls
+  LkNoDef    Lock/RLock with no deferred matching Unlock/RUnlock on the same receiver expression in the same function
+  dRollbk    defer X.Rollback() or deferred closure calling X.Rollback()
+  dRbSQL     subset of dRollbk with X a *database/sql.Tx (typed)
+  Commit     X.Commit() calls
+  CmtSQL     subset of Commit with X a *database/sql.Tx (typed)
+  osOpen     os.Open / os.Create / os.OpenFile calls
+  sqlOpen    sql.Open / sql.OpenDB calls
+  sqlBegin   (*sql.DB).Begin/BeginTx, (*sql.Conn).BeginTx calls
+  netDial    net.Dial* / (*net.Dialer).Dial[Context] calls
+  httpReq    http.Get/Head/Post/PostForm, (*http.Client).Do/Get/Head/Post/PostForm calls
+  resp.Body  X.Body selections with X *http.Response (typed)
+  dInLoop    defer lexically inside a for/range loop of the same function
+  dCapRe     deferred closure reads a local/param that the enclosing function assigns after the defer
+  dNamed     deferred closure assigns a named result of the enclosing function
+
+Files scanned: 969 (56 other-platform files scanned without types)
+Repos using database/sql transactions (sql Begin/BeginTx and *sql.Tx Commit or deferred Rollback): go-gorp/gorp, gocraft/dbr, uptrace/bun, pocketbase/dbx, lopezator/migrator

@@ -1,0 +1,1131 @@
+[
+  {
+    "id": "S01",
+    "name": "copy_to_temp_sync",
+    "group": "file",
+    "file": "testdata/sealed_v2/S01_copy_to_temp_sync/main.go",
+    "description": "Copy the input into a CreateTemp scratch file: source closed by a plain deferred close, destination closed by a deferred closure that folds the close error into the named result, and the function returns dst.Sync(); the temp file is removed by an earlier-registered defer.",
+    "input_path": "testdata/sealed_v2/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "acquire A true",
+          "acquire B true",
+          "copied 17 true",
+          "use B true",
+          "close B true",
+          "close A true",
+          "result-error false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "missing",
+        "env": {},
+        "observed_stdout": [
+          "acquire A false",
+          "result-error true",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "expected_category": "A",
+    "justification": "Both files are acquired, released exactly once on every path (acquire failure returns before any defer is registered), and the release order is fixed by defer order (B then A, then the non-resource os.Remove). The only subtlety, close-error propagation into the named result, maps directly to an explicit close of B whose error is kept only when the Sync result was nil, followed by A's drop. No fact is missing and there is one natural translation.",
+    "go_vet": "clean"
+  },
+  {
+    "id": "S02",
+    "name": "open_validate_helper",
+    "group": "file",
+    "file": "testdata/sealed_v2/S02_open_validate_helper/main.go",
+    "description": "Open-and-validate helper: openNonEmpty opens the file, stats it, and either returns ownership to the caller or closes it locally and returns an error (empty file or policy rejection). The caller defers the close.",
+    "input_path": "testdata/sealed_v2/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "acquire A true",
+          "use A true",
+          "close A true",
+          "result-error false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "reject",
+        "env": {},
+        "observed_stdout": [
+          "acquire A true",
+          "close A true",
+          "result-error true",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "missing",
+        "env": {},
+        "observed_stdout": [
+          "acquire A false",
+          "result-error true",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "expected_category": "B",
+    "justification": "The file's ownership leaves the helper on the success path and is released inside the helper on the validation-failure path. Behaviour is well defined and leak-free, but the translation must choose how to express this split (return Result<File> and let the error path drop/close explicitly with a printed close, versus a guard type or an Option), and the close on the failure path is an explicit, observable call rather than an implicit drop, so a documented choice is needed.",
+    "go_vet": "clean"
+  },
+  {
+    "id": "S03",
+    "name": "retry_open_loop",
+    "group": "file",
+    "file": "testdata/sealed_v2/S03_retry_open_loop/main.go",
+    "description": "Bounded retry loop around os.Open (three attempts), breaking on the first success; the variable is reassigned each iteration and the close is deferred only after the loop.",
+    "input_path": "testdata/sealed_v2/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "acquire A true",
+          "use A true",
+          "close A true",
+          "result-error false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "missing",
+        "env": {},
+        "observed_stdout": [
+          "acquire A false",
+          "acquire A false",
+          "acquire A false",
+          "result-error true",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "expected_category": "A",
+    "justification": "A failed open yields no resource, so no attempt leaks; exactly one file is ever owned, and it is closed once by the defer registered after the loop. Use happens before release. The loop translates to a loop producing Result<File> with the successful handle moved out, a single obvious translation.",
+    "go_vet": "clean"
+  },
+  {
+    "id": "S04",
+    "name": "header_fast_path",
+    "group": "file",
+    "file": "testdata/sealed_v2/S04_header_fast_path/main.go",
+    "description": "Inspect a file with an explicit close at the end and no defer; a 'header' fast path (and the Stat error path) returns early without closing.",
+    "input_path": "testdata/sealed_v2/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "acquire A true",
+          "use A true",
+          "close A true",
+          "result-error false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "header",
+        "env": {},
+        "observed_stdout": [
+          "acquire A true",
+          "use A true",
+          "result-error false",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "expected_category": "C",
+    "justification": "On the header path (observed: no close line) and on the Stat-error path the function returns while the file is still open, so the resource leaks. Rust's drop would close it, which changes the observable trace relative to Go on the header path; whether the leak is intended or a bug cannot be decided from the code, so a human must choose.",
+    "go_vet": "clean"
+  },
+  {
+    "id": "S05",
+    "name": "strict_close",
+    "group": "file",
+    "file": "testdata/sealed_v2/S05_strict_close/main.go",
+    "description": "Safety-net deferred close plus, in strict mode, an explicit close whose error is returned: the common 'defer f.Close() and also return f.Close()' idiom.",
+    "input_path": "testdata/sealed_v2/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "acquire A true",
+          "use A true",
+          "close A true",
+          "result-error false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "strict",
+        "env": {},
+        "observed_stdout": [
+          "acquire A true",
+          "use A true",
+          "close A true",
+          "close A false",
+          "result-error false",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "expected_category": "C",
+    "justification": "In strict mode the file is closed twice (observed 'close A true' then 'close A false'). A consumed Rust handle cannot be closed twice, so the second, failing close that Go prints has no faithful ownership translation; preserving the trace requires inventing a closed-flag or dropping an observable line. Double close is a rubric C.",
+    "go_vet": "clean"
+  },
+  {
+    "id": "S06",
+    "name": "verify_after_close",
+    "group": "file",
+    "file": "testdata/sealed_v2/S06_verify_after_close/main.go",
+    "description": "Process the file, close it explicitly with error check, then in 'verify' mode re-use the same handle.",
+    "input_path": "testdata/sealed_v2/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "acquire A true",
+          "use A true",
+          "close A true",
+          "result-error false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "verify",
+        "env": {},
+        "observed_stdout": [
+          "acquire A true",
+          "use A true",
+          "close A true",
+          "use A false",
+          "result-error false",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "expected_category": "C",
+    "justification": "In verify mode the handle is used after it has been closed (observed 'use A false'). Use after close is not expressible with Rust ownership without either moving the close later (changing output) or modelling a dead handle, so this needs a human.",
+    "go_vet": "clean"
+  },
+  {
+    "id": "S07",
+    "name": "optional_second_file",
+    "group": "file",
+    "file": "testdata/sealed_v2/S07_optional_second_file/main.go",
+    "description": "Primary file always opened with a deferred close; in 'pair' mode a second file is opened inside an if-block, with a defer registered inside that block that runs at function exit, after the primary file is used.",
+    "input_path": "testdata/sealed_v2/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "acquire A true",
+          "use A true",
+          "close A true",
+          "result-error false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "pair",
+        "env": {},
+        "observed_stdout": [
+          "acquire A true",
+          "acquire B true",
+          "use B true",
+          "use A true",
+          "close B true",
+          "close A true",
+          "result-error false",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "expected_category": "B",
+    "justification": "Go's defer inside the if-block outlives the block: observed order in pair mode is use B, use A, close B, close A. A naive Rust scope for the block would close B before 'use A', changing the trace. Valid translations include hoisting an Option<File> declared after A (so it drops first) or an explicit cleanup stack; behaviour is well defined but the hoisting/representation choice must be documented.",
+    "go_vet": "clean"
+  },
+  {
+    "id": "S08",
+    "name": "count_lines_borrow",
+    "group": "file",
+    "file": "testdata/sealed_v2/S08_count_lines_borrow/main.go",
+    "description": "Open with deferred close and lend the *os.File to a helper that scans lines with bufio.Scanner; prints the line count.",
+    "input_path": "testdata/sealed_v2/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "acquire A true",
+          "use A true",
+          "lines 3",
+          "close A true",
+          "result-error false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "missing",
+        "env": {},
+        "observed_stdout": [
+          "acquire A false",
+          "result-error true",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "expected_category": "A",
+    "justification": "Single owner, single deferred release on every path, and the helper only borrows the file (&File / impl Read). No transfer, no reuse after close, one obvious translation.",
+    "go_vet": "clean"
+  },
+  {
+    "id": "S09",
+    "name": "transfer_guarded_rollback",
+    "group": "tx",
+    "file": "testdata/sealed_v2/S09_transfer_guarded_rollback/main.go",
+    "description": "Money transfer with two Execs and 'return tx.Commit()'-style error return; Rollback lives in a deferred closure guarded by 'if err != nil' on the named result.",
+    "input_path": "testdata/sealed_v2/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "[db] begin T1",
+          "begin T true",
+          "[db] exec: UPDATE acct SET bal = bal - ? WHERE id = ? [50, 1]",
+          "exec T true",
+          "[db] exec: UPDATE acct SET bal = bal + ? WHERE id = ? [50, 2]",
+          "exec T true",
+          "[db] commit T1",
+          "commit T true",
+          "result-error false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "exec:2"
+        },
+        "observed_stdout": [
+          "[db] begin T1",
+          "begin T true",
+          "[db] exec: UPDATE acct SET bal = bal - ? WHERE id = ? [50, 1]",
+          "exec T true",
+          "[db] exec failed: UPDATE acct SET bal = bal + ? WHERE id = ?",
+          "exec T false",
+          "[db] rollback T1",
+          "result-error true",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "commit:1"
+        },
+        "observed_stdout": [
+          "[db] begin T1",
+          "begin T true",
+          "[db] exec: UPDATE acct SET bal = bal - ? WHERE id = ? [50, 1]",
+          "exec T true",
+          "[db] exec: UPDATE acct SET bal = bal + ? WHERE id = ? [50, 2]",
+          "exec T true",
+          "[db] commit T1 failed",
+          "commit T false",
+          "result-error true",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "expected_category": "A",
+    "justification": "Every path ends the transaction exactly once: exec failures set err and the guarded defer rolls back; success commits and err stays nil so no rollback is issued. On commit failure the guarded rollback runs against an already-finished transaction, which database/sql answers with ErrTxDone without reaching the driver (observed: no extra [db] line) and whose result is discarded; this is the same no-op as the canonical 'defer tx.Rollback()' after Commit and corresponds to a consumed-transaction drop guard. Behaviour translates with one natural structure.",
+    "go_vet": "clean"
+  },
+  {
+    "id": "S10",
+    "name": "sum_rows_helper",
+    "group": "tx",
+    "file": "testdata/sealed_v2/S10_sum_rows_helper/main.go",
+    "description": "Transaction with deferred Rollback; a helper borrows the *sql.Tx, runs Query and owns the *sql.Rows (deferred rows.Close), sums the rows, then the caller inserts the total and commits.",
+    "input_path": "testdata/sealed_v2/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "[db] begin T1",
+          "begin T true",
+          "[db] query: SELECT v FROM t",
+          "query R true",
+          "[db] rows closed",
+          "total 3",
+          "[db] exec: INSERT INTO totals VALUES (?) [3]",
+          "exec T true",
+          "[db] commit T1",
+          "commit T true",
+          "result-error false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "query:1"
+        },
+        "observed_stdout": [
+          "[db] begin T1",
+          "begin T true",
+          "[db] query failed: SELECT v FROM t",
+          "query R false",
+          "[db] rollback T1",
+          "result-error true",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "exec:1"
+        },
+        "observed_stdout": [
+          "[db] begin T1",
+          "begin T true",
+          "[db] query: SELECT v FROM t",
+          "query R true",
+          "[db] rows closed",
+          "total 3",
+          "[db] exec failed: INSERT INTO totals VALUES (?)",
+          "exec T false",
+          "[db] rollback T1",
+          "result-error true",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "commit:1"
+        },
+        "observed_stdout": [
+          "[db] begin T1",
+          "begin T true",
+          "[db] query: SELECT v FROM t",
+          "query R true",
+          "[db] rows closed",
+          "total 3",
+          "[db] exec: INSERT INTO totals VALUES (?) [3]",
+          "exec T true",
+          "[db] commit T1 failed",
+          "commit T false",
+          "result-error true",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "expected_category": "A",
+    "justification": "The transaction is finished exactly once on every path (commit or deferred rollback), the helper only borrows it, and the rows are owned and released within the helper. database/sql closes rows automatically when iteration is exhausted and the deferred Close is an idempotent no-op (observed single '[db] rows closed'), which matches Rust's drop of an exhausted row set. One obvious translation.",
+    "go_vet": "clean"
+  },
+  {
+    "id": "S11",
+    "name": "begin_with_lock_helper",
+    "group": "tx",
+    "file": "testdata/sealed_v2/S11_begin_with_lock_helper/main.go",
+    "description": "beginLocked helper begins a transaction and takes an advisory lock via Exec; on Exec failure it rolls back locally and returns nil, otherwise it returns the live transaction to a caller that defers Rollback and commits.",
+    "input_path": "testdata/sealed_v2/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "[db] begin T1",
+          "begin T true",
+          "[db] exec: SELECT pg_advisory_xact_lock(?) [42]",
+          "exec T true",
+          "[db] exec: INSERT INTO jobs VALUES (?) [7]",
+          "exec T true",
+          "[db] commit T1",
+          "commit T true",
+          "result-error false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "exec:1"
+        },
+        "observed_stdout": [
+          "[db] begin T1",
+          "begin T true",
+          "[db] exec failed: SELECT pg_advisory_xact_lock(?)",
+          "exec T false",
+          "[db] rollback T1",
+          "rollback T true",
+          "result-error true",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "exec:2"
+        },
+        "observed_stdout": [
+          "[db] begin T1",
+          "begin T true",
+          "[db] exec: SELECT pg_advisory_xact_lock(?) [42]",
+          "exec T true",
+          "[db] exec failed: INSERT INTO jobs VALUES (?)",
+          "exec T false",
+          "[db] rollback T1",
+          "result-error true",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "expected_category": "B",
+    "justification": "Ownership of the transaction leaves the helper on success and is ended inside the helper (explicit, observable rollback) on the failure path. Behaviour is fully defined, but the translation must choose between returning Result<Tx> with an explicit rollback on the error path versus relying on drop, and the explicit 'rollback T true' print forces a documented choice.",
+    "go_vet": "clean"
+  },
+  {
+    "id": "S12",
+    "name": "return_without_rollback",
+    "group": "tx",
+    "file": "testdata/sealed_v2/S12_return_without_rollback/main.go",
+    "description": "Order + line-item insert without a deferred rollback: the second Exec's failure path rolls back explicitly, but the first Exec's failure path returns the error without ending the transaction.",
+    "input_path": "testdata/sealed_v2/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "[db] begin T1",
+          "begin T true",
+          "[db] exec: INSERT INTO orders VALUES (?) [100]",
+          "exec T true",
+          "[db] exec: INSERT INTO items VALUES (?, ?) [100, 3]",
+          "exec T true",
+          "[db] commit T1",
+          "commit T true",
+          "result-error false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "exec:1"
+        },
+        "observed_stdout": [
+          "[db] begin T1",
+          "begin T true",
+          "[db] exec failed: INSERT INTO orders VALUES (?)",
+          "exec T false",
+          "result-error true",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "exec:2"
+        },
+        "observed_stdout": [
+          "[db] begin T1",
+          "begin T true",
+          "[db] exec: INSERT INTO orders VALUES (?) [100]",
+          "exec T true",
+          "[db] exec failed: INSERT INTO items VALUES (?, ?)",
+          "exec T false",
+          "[db] rollback T1",
+          "rollback T true",
+          "result-error true",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "expected_category": "C",
+    "justification": "With RF_FAKEDB_FAIL=exec:1 the function returns with the transaction neither committed nor rolled back (observed: no rollback line). A Rust translation would roll back on drop, adding a driver event the Go program never emits, so the unfinished-transaction path conflicts with ownership and needs a human decision.",
+    "go_vet": "clean"
+  },
+  {
+    "id": "S13",
+    "name": "commit_partial_on_error",
+    "group": "tx",
+    "file": "testdata/sealed_v2/S13_commit_partial_on_error/main.go",
+    "description": "Two-row import with deferred Rollback; if the second insert fails the code commits the partial work and still returns the error.",
+    "input_path": "testdata/sealed_v2/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "[db] begin T1",
+          "begin T true",
+          "[db] exec: INSERT INTO import VALUES (?) [1]",
+          "exec T true",
+          "[db] exec: INSERT INTO import VALUES (?) [2]",
+          "exec T true",
+          "[db] commit T1",
+          "commit T true",
+          "result-error false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "exec:2"
+        },
+        "observed_stdout": [
+          "[db] begin T1",
+          "begin T true",
+          "[db] exec: INSERT INTO import VALUES (?) [1]",
+          "exec T true",
+          "[db] exec failed: INSERT INTO import VALUES (?)",
+          "exec T false",
+          "[db] commit T1",
+          "commit T true",
+          "result-error true",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "exec:1"
+        },
+        "observed_stdout": [
+          "[db] begin T1",
+          "begin T true",
+          "[db] exec failed: INSERT INTO import VALUES (?)",
+          "exec T false",
+          "[db] rollback T1",
+          "result-error true",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "expected_category": "C",
+    "justification": "On the exec:2 path the program commits after a failed operation (observed '[db] commit T1' followed by result-error true). A commit on an error path is a rubric C: it is either a deliberate partial-commit policy or a bug, and the translation cannot decide which.",
+    "go_vet": "clean"
+  },
+  {
+    "id": "S14",
+    "name": "audit_after_commit",
+    "group": "tx",
+    "file": "testdata/sealed_v2/S14_audit_after_commit/main.go",
+    "description": "Update and commit, then write an audit row through the same (already committed) transaction handle; the audit error is printed and ignored.",
+    "input_path": "testdata/sealed_v2/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "[db] begin T1",
+          "begin T true",
+          "[db] exec: UPDATE users SET name = ? WHERE id = ? [ada, 1]",
+          "exec T true",
+          "[db] commit T1",
+          "commit T true",
+          "exec audit false",
+          "result-error false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "commit:1"
+        },
+        "observed_stdout": [
+          "[db] begin T1",
+          "begin T true",
+          "[db] exec: UPDATE users SET name = ? WHERE id = ? [ada, 1]",
+          "exec T true",
+          "[db] commit T1 failed",
+          "commit T false",
+          "result-error true",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "expected_category": "C",
+    "justification": "On the success path tx.Exec is called after tx.Commit (observed 'exec audit false', ErrTxDone, no driver line). In Rust commit consumes the transaction, so the audit statement has no valid translation without restructuring (new transaction, or before commit), which changes behaviour. Use after commit needs a human.",
+    "go_vet": "clean"
+  },
+  {
+    "id": "S15",
+    "name": "batch_loop_per_tx",
+    "group": "tx",
+    "file": "testdata/sealed_v2/S15_batch_loop_per_tx/main.go",
+    "description": "Retry-free batch loop: each iteration calls writeBatch, which begins its own transaction with deferred Rollback, inserts and commits; failures are counted and the loop continues.",
+    "input_path": "testdata/sealed_v2/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "[db] begin T1",
+          "begin T true",
+          "[db] exec: INSERT INTO batch VALUES (?) [1]",
+          "exec T true",
+          "[db] commit T1",
+          "commit T true",
+          "[db] begin T2",
+          "begin T true",
+          "[db] exec: INSERT INTO batch VALUES (?) [2]",
+          "exec T true",
+          "[db] commit T2",
+          "commit T true",
+          "[db] begin T3",
+          "begin T true",
+          "[db] exec: INSERT INTO batch VALUES (?) [3]",
+          "exec T true",
+          "[db] commit T3",
+          "commit T true",
+          "failed 0",
+          "result-error false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "exec:2"
+        },
+        "observed_stdout": [
+          "[db] begin T1",
+          "begin T true",
+          "[db] exec: INSERT INTO batch VALUES (?) [1]",
+          "exec T true",
+          "[db] commit T1",
+          "commit T true",
+          "[db] begin T2",
+          "begin T true",
+          "[db] exec failed: INSERT INTO batch VALUES (?)",
+          "exec T false",
+          "[db] rollback T2",
+          "batch 2 failed",
+          "[db] begin T3",
+          "begin T true",
+          "[db] exec: INSERT INTO batch VALUES (?) [3]",
+          "exec T true",
+          "[db] commit T3",
+          "commit T true",
+          "failed 1",
+          "result-error false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "begin:2"
+        },
+        "observed_stdout": [
+          "[db] begin T1",
+          "begin T true",
+          "[db] exec: INSERT INTO batch VALUES (?) [1]",
+          "exec T true",
+          "[db] commit T1",
+          "commit T true",
+          "[db] begin failed",
+          "begin T false",
+          "batch 2 failed",
+          "[db] begin T2",
+          "begin T true",
+          "[db] exec: INSERT INTO batch VALUES (?) [3]",
+          "exec T true",
+          "[db] commit T2",
+          "commit T true",
+          "failed 1",
+          "result-error false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "commit:3"
+        },
+        "observed_stdout": [
+          "[db] begin T1",
+          "begin T true",
+          "[db] exec: INSERT INTO batch VALUES (?) [1]",
+          "exec T true",
+          "[db] commit T1",
+          "commit T true",
+          "[db] begin T2",
+          "begin T true",
+          "[db] exec: INSERT INTO batch VALUES (?) [2]",
+          "exec T true",
+          "[db] commit T2",
+          "commit T true",
+          "[db] begin T3",
+          "begin T true",
+          "[db] exec: INSERT INTO batch VALUES (?) [3]",
+          "exec T true",
+          "[db] commit T3 failed",
+          "commit T false",
+          "batch 3 failed",
+          "failed 1",
+          "result-error false",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "expected_category": "A",
+    "justification": "Each transaction lives entirely inside one call of writeBatch and is finished exactly once on every path (commit, or deferred rollback; begin failure acquires nothing). No transaction crosses iterations or functions. The per-call scoped guard is the single obvious translation.",
+    "go_vet": "clean"
+  },
+  {
+    "id": "S16",
+    "name": "explicit_rollback_branches",
+    "group": "tx",
+    "file": "testdata/sealed_v2/S16_explicit_rollback_branches/main.go",
+    "description": "No defer: explicit Rollback (with printed result) on each Exec failure branch and Commit at the end.",
+    "input_path": "testdata/sealed_v2/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "[db] begin T1",
+          "begin T true",
+          "[db] exec: DELETE FROM sessions WHERE user_id = ? [9]",
+          "exec T true",
+          "[db] exec: UPDATE users SET active = ? WHERE id = ? [false, 9]",
+          "exec T true",
+          "[db] commit T1",
+          "commit T true",
+          "result-error false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "exec:1"
+        },
+        "observed_stdout": [
+          "[db] begin T1",
+          "begin T true",
+          "[db] exec failed: DELETE FROM sessions WHERE user_id = ?",
+          "exec T false",
+          "[db] rollback T1",
+          "rollback T true",
+          "result-error true",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "exec:2"
+        },
+        "observed_stdout": [
+          "[db] begin T1",
+          "begin T true",
+          "[db] exec: DELETE FROM sessions WHERE user_id = ? [9]",
+          "exec T true",
+          "[db] exec failed: UPDATE users SET active = ? WHERE id = ?",
+          "exec T false",
+          "[db] rollback T1",
+          "rollback T true",
+          "result-error true",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "exec:1,rollback:1"
+        },
+        "observed_stdout": [
+          "[db] begin T1",
+          "begin T true",
+          "[db] exec failed: DELETE FROM sessions WHERE user_id = ?",
+          "exec T false",
+          "[db] rollback T1 failed",
+          "rollback T false",
+          "result-error true",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "expected_category": "A",
+    "justification": "Every path ends the transaction exactly once and nothing is used afterwards; even a failing rollback (exec:1,rollback:1) ends the transaction. Each branch maps one-to-one to an explicit consuming rollback/commit call, so there is a single direct translation.",
+    "go_vet": "clean"
+  },
+  {
+    "id": "S17",
+    "name": "counter_and_log",
+    "group": "lock",
+    "file": "testdata/sealed_v2/S17_counter_and_log/main.go",
+    "description": "Mutex-protected counter and slice (Tracker.hits, Tracker.seen); Record and Snapshot each lock with deferred unlock; workers record names, main sorts the snapshot after wg.Wait().",
+    "input_path": "testdata/sealed_v2/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "hits 12",
+          "seen 12 w0-0 w3-2",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "wide",
+        "env": {},
+        "observed_stdout": [
+          "hits 24",
+          "seen 24 w0-0 w7-2",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "expected_category": "A",
+    "justification": "Both shared fields are accessed only inside the two methods' critical sections, each of which begins and ends in one function via defer, and the final read goes through the locked Snapshot (which copies the slice). Maps directly to Mutex<{hits, seen}> with guard-scoped methods.",
+    "go_vet": "clean"
+  },
+  {
+    "id": "S18",
+    "name": "rwmutex_config_readers",
+    "group": "lock",
+    "file": "testdata/sealed_v2/S18_rwmutex_config_readers/main.go",
+    "description": "RWMutex config: writers append a tag and bump version under Lock, readers call View under RLock and check version == len(tags); final state read through View.",
+    "input_path": "testdata/sealed_v2/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "version 15",
+          "tags 15",
+          "consistent true",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "expected_category": "A",
+    "justification": "Writes happen only under the write lock, reads only under the read lock, every critical section is function-local with deferred unlock, and readers do not mutate. Per-reader results go to distinct slice slots written once and read after Wait. Direct RwLock<{version, tags}> translation.",
+    "go_vet": "clean"
+  },
+  {
+    "id": "S19",
+    "name": "locked_helper",
+    "group": "lock",
+    "file": "testdata/sealed_v2/S19_locked_helper/main.go",
+    "description": "Queue with a pushLocked helper documented as 'caller must hold q.mu', called from Push and from a loop in PushAll, both of which lock with deferred unlock; final values read under an explicit Lock/Unlock pair in scenario.",
+    "input_path": "testdata/sealed_v2/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "items 9",
+          "total 666",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "expected_category": "B",
+    "justification": "All accesses are protected and every critical section is function-local, so behaviour is well defined, but pushLocked touches the protected fields while holding no lock of its own. The translation must choose to pass the guard (&mut Inner / MutexGuard) into the helper or to make it a method on the inner data; re-locking would deadlock. That is the rubric's documented-choice case.",
+    "go_vet": "clean"
+  },
+  {
+    "id": "S20",
+    "name": "unlock_before_slow_work",
+    "group": "lock",
+    "file": "testdata/sealed_v2/S20_unlock_before_slow_work/main.go",
+    "description": "Worker pool step(): lock to claim the next job index (with an explicit Unlock on the early-exit branch), Unlock before a slow computation, re-lock to add the result; final values read through a locked Result method.",
+    "input_path": "testdata/sealed_v2/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "done 10",
+          "sum 285",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "large",
+        "env": {},
+        "observed_stdout": [
+          "done 40",
+          "sum 20540",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "expected_category": "A",
+    "justification": "Every shared field (next, limit, done, sum) is touched only inside critical sections, and each Lock is paired with an explicit Unlock on every path within the same function, giving two disjoint critical sections around the unlocked slow call. Translates directly to two guard scopes (or drop(guard) before the slow call).",
+    "go_vet": "clean"
+  },
+  {
+    "id": "S21",
+    "name": "string_reads_unlocked",
+    "group": "lock",
+    "file": "testdata/sealed_v2/S21_string_reads_unlocked/main.go",
+    "description": "Server with mutex-protected conns/up updated in Connect; String() formats name, conns and up without taking the lock; in 'watch' mode a goroutine calls String() concurrently with Connect.",
+    "input_path": "testdata/sealed_v2/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "api conns=5 up=true",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "watch",
+        "env": {},
+        "observed_stdout": [
+          "api conns=5 up=true",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "expected_category": "C",
+    "justification": "conns and up are written under the lock but read without it in String(); in watch mode this is a real data race (the race detector reports it), and even in default mode the field is accessed both with and without its mutex. Rust would force String() to lock, which may or may not be intended (and would deadlock if String were ever called with the lock held), so a human must decide.",
+    "go_vet": "clean"
+  },
+  {
+    "id": "S22",
+    "name": "ordered_account_locks",
+    "group": "lock",
+    "file": "testdata/sealed_v2/S22_ordered_account_locks/main.go",
+    "description": "Per-account mutexes in a slice of *Account; transfer locks the two accounts in index order (deadlock avoidance) with deferred unlocks; balances read through a locked accessor.",
+    "input_path": "testdata/sealed_v2/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "balances 140 80 80",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "expected_category": "A",
+    "justification": "Each account's balance is only accessed under its own mutex, the two nested critical sections begin and end within transfer, and lock order is fixed by index. Transfers commute, so the final balances are deterministic. Translates to Vec<Mutex<Account>> with ordered guard acquisition.",
+    "go_vet": "clean"
+  },
+  {
+    "id": "S23",
+    "name": "begin_end_split_lock",
+    "group": "lock",
+    "file": "testdata/sealed_v2/S23_begin_end_split_lock/main.go",
+    "description": "Ledger.Begin() locks and Ledger.End() unlocks; callers bracket post() calls between them, both in goroutines and in main for the final read.",
+    "input_path": "testdata/sealed_v2/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "entries 6 credit-0",
+          "balance 45",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "expected_category": "C",
+    "justification": "The critical section is opened in one function and closed in another, so the lock is held across a function return, and post() mutates protected fields with no visible guard. Rust ties the guard to a value, so the translation must invent a guard-returning Begin or restructure the API; it cannot be decided mechanically.",
+    "go_vet": "clean"
+  },
+  {
+    "id": "S24",
+    "name": "counter_under_rlock",
+    "group": "lock",
+    "file": "testdata/sealed_v2/S24_counter_under_rlock/main.go",
+    "description": "RWMutex cache: Put appends under Lock; Get scans under RLock but increments hits/misses statistics while only holding the read lock; main prints hits/misses without locking.",
+    "input_path": "testdata/sealed_v2/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "sum 14",
+          "hits 3 misses 2",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "expected_category": "C",
+    "justification": "Get writes shared fields while holding only a read lock (and main reads them unlocked), which is a write under a read lock. The program is only deterministic here because a single goroutine performs lookups; Rust's RwLock read guard gives no &mut, so the translation needs a human decision (write lock, atomics, or separate mutex).",
+    "go_vet": "clean"
+  }
+]

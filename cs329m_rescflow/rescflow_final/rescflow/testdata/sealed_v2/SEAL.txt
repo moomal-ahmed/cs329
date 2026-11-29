@@ -1,0 +1,34 @@
+RescFlow sealed evaluation set v2
+Sealed: 2026-11-28
+Programs: 24 (file 8, tx 8, lock 8)
+Run from project root: go run ./testdata/sealed_v2/<dir> testdata/sealed_v2/input.txt [mode], with env from labels.json
+
+SHA-256 (shasum -a 256) of every file:
+ccac51daf2f52e4d99a313928cd59e62bc5964c173aed42691d680beeafc79f1  ./S01_copy_to_temp_sync/main.go
+9b032e8ae1f41e1889123dbf10dffcb332cf6eeeb2ed04864c28f8f39af1bca0  ./S02_open_validate_helper/main.go
+9ebb638c262d747f0bdf6e7397c17ff79bf97dbfdf62da25059defde43b5a71d  ./S03_retry_open_loop/main.go
+e1dac8935699eaf5350e50f60f5ae2a6d1b4e31b0f491b0d56369daf713d35f6  ./S04_header_fast_path/main.go
+18f6dcc7ef9edd40334b9ceb92dd765a8527e637d3b7fdc0f9e9ba177b943163  ./S05_strict_close/main.go
+5b93f6e5867260349bcdd95b63107f38f1a4db2c069dde310cff05c2450e4c51  ./S06_verify_after_close/main.go
+42c79ce61ce59a9b0c2e9b36321ad63776c11827d0b1154f1defcc4ae6f0bccb  ./S07_optional_second_file/main.go
+ba200a2115b47600adda1b322c5cf1a876821b8af24201f1bad40efbabd4413d  ./S08_count_lines_borrow/main.go
+f2ba674a2afe02f1096d93eaf09b2f7dd5d6b0277f4848e5b1841fb882198400  ./S09_transfer_guarded_rollback/main.go
+2a257f5e396e9fb799c00d3c949451238ff2d4351c579bda7c9a4d4ae5fb705f  ./S10_sum_rows_helper/main.go
+717e34f14d3606365f0fd125a01841e32a2bbc4e368b6545851804b501349828  ./S11_begin_with_lock_helper/main.go
+38d6c898b12be9ec1002f1fb34c4e93e3c4eff144362c2df7a84aeb23543d2fb  ./S12_return_without_rollback/main.go
+23b4faab37cc4dde43a5ac88f1a2ea646cfa13c7afba89b37d408fcfccff52de  ./S13_commit_partial_on_error/main.go
+b4019e135dfb2f5e102fa66d781b0531105805fdc82ebb0ffc7ba8ea1f31e833  ./S14_audit_after_commit/main.go
+8ca9e78070144e58609f562a5661761bd83540fc00a026e351acdcd6b765113a  ./S15_batch_loop_per_tx/main.go
+bf63fdc5545a079f7c9084f3ffba365c39b75b2feabee20480b2e4632373f6bc  ./S16_explicit_rollback_branches/main.go
+f5e74816db437f178c0cfcc310154b011f0f899e9dccc235f5542f3beed18ba4  ./S17_counter_and_log/main.go
+3a90140c3943810c2495bbc42523bc34eff7ee9a5f208ae1f5386dda9fc14acf  ./S18_rwmutex_config_readers/main.go
+65c66ce878f724b0d7ef41ae570d3ef74e0eeb263bb76b9a3d9835818715f47e  ./S19_locked_helper/main.go
+7b8169dd7596bec5069f61184d8b690fd223fcd1089e0cc345d53e733a72b31d  ./S20_unlock_before_slow_work/main.go
+dee29db0b34b4f55ee3e9bc623ad335698013dd7117ba187decb575c1922c03e  ./S21_string_reads_unlocked/main.go
+f99cd1aad5ad9763605b02e3f83ead7a03a91c5ce4a514f8c48e73fb9f7f3b8c  ./S22_ordered_account_locks/main.go
+7a8238ba56a2b12142338d1c943fbe97b4be7c99819c51fc72f9e71ac6b5adab  ./S23_begin_end_split_lock/main.go
+8eac4033d14bf05f83c2dd0780043bb22e2951d19ab4d14c40f37dac53f29ce6  ./S24_counter_under_rlock/main.go
+4fdbc441ea7b546100e086ac1e4fc5ae6749b7314311c99db05be450eca12996  ./input.txt
+72f26e88f422ac2459b9748f1ec2d32b4ca7112eaf9c4694f67712d5254b9b29  ./labels.json
+
+labels.json sha256: 72f26e88f422ac2459b9748f1ec2d32b4ca7112eaf9c4694f67712d5254b9b29

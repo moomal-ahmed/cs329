@@ -1,0 +1,11 @@
+[package]
+name = "s23_begin_end_split_lock"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "S23_begin_end_split_lock"
+path = "src/main.rs"
+
+[dependencies]
+rescflow_rt = { path = "../../../../../rescflow_rt" }

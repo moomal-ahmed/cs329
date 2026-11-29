@@ -1,0 +1,10 @@
+[package]
+name = "s18_rwmutex_config_readers"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "s18_rwmutex_config_readers"
+path = "src/main.rs"
+
+[dependencies]

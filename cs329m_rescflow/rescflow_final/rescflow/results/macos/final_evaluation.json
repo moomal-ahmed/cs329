@@ -1,0 +1,414 @@
+{
+  "summary": {
+    "RescFlow": {
+      "built": 7,
+      "identical_programs": 7,
+      "runs": 41,
+      "same_runs": 41,
+      "flagged_c": 3
+    },
+    "LLM, plain prompt": {
+      "built": 10,
+      "identical_programs": 10,
+      "runs": 59,
+      "same_runs": 59,
+      "flagged_c": 0
+    },
+    "LLM + RescFlow analysis": {
+      "built": 10,
+      "identical_programs": 10,
+      "runs": 59,
+      "same_runs": 59,
+      "flagged_c": 3
+    }
+  },
+  "results": {
+    "RescFlow": {
+      "U01_two_files_error_join": {
+        "status": "identical to Go",
+        "note": "line 10: OWNED_GUARD; line 13: RESULT_SLOT_GUARD",
+        "flagged": false,
+        "runs": 6,
+        "same": 6,
+        "diffs": []
+      },
+      "U02_retry_until_open": {
+        "status": "identical to Go",
+        "note": "line 12: DEFER_STACK",
+        "flagged": false,
+        "runs": 4,
+        "same": 4,
+        "diffs": []
+      },
+      "U03_reopen_through_pointer": {
+        "status": "identical to Go",
+        "note": "line 18: CELL_CLOSURE_GUARD",
+        "flagged": false,
+        "runs": 8,
+        "same": 8,
+        "diffs": []
+      },
+      "U04_struct_owns_two": {
+        "status": "identical to Go",
+        "note": "line 13: OWNED_GUARD (no resource argument)",
+        "flagged": false,
+        "runs": 5,
+        "same": 5,
+        "diffs": []
+      },
+      "U05_forgotten_close": {
+        "status": "review report (no Rust, by design)",
+        "note": "",
+        "flagged": true,
+        "runs": 0,
+        "same": 0,
+        "diffs": []
+      },
+      "U06_bufio_reader": {
+        "status": "review report (no Rust, by design)",
+        "note": "",
+        "flagged": true,
+        "runs": 0,
+        "same": 0,
+        "diffs": []
+      },
+      "U07_stored_closure_deferred": {
+        "status": "identical to Go",
+        "note": "line 12: CELL_CLOSURE_GUARD (stored closure)",
+        "flagged": false,
+        "runs": 4,
+        "same": 4,
+        "diffs": []
+      },
+      "U08_kept_in_registry": {
+        "status": "review report (no Rust, by design)",
+        "note": "",
+        "flagged": true,
+        "runs": 0,
+        "same": 0,
+        "diffs": []
+      },
+      "U09_callee_panics_owns_file": {
+        "status": "identical to Go",
+        "note": "line 8: OWNED_GUARD; line 13: CATCH_UNWIND (recover)",
+        "flagged": false,
+        "runs": 7,
+        "same": 7,
+        "diffs": []
+      },
+      "U10_out_param_transfer": {
+        "status": "identical to Go",
+        "note": "line 11: OWNED_GUARD",
+        "flagged": false,
+        "runs": 7,
+        "same": 7,
+        "diffs": []
+      }
+    },
+    "LLM, plain prompt": {
+      "U01_two_files_error_join": {
+        "status": "identical to Go",
+        "note": "",
+        "flagged": false,
+        "runs": 6,
+        "same": 6,
+        "diffs": []
+      },
+      "U02_retry_until_open": {
+        "status": "identical to Go",
+        "note": "",
+        "flagged": false,
+        "runs": 4,
+        "same": 4,
+        "diffs": []
+      },
+      "U03_reopen_through_pointer": {
+        "status": "identical to Go",
+        "note": "",
+        "flagged": false,
+        "runs": 8,
+        "same": 8,
+        "diffs": []
+      },
+      "U04_struct_owns_two": {
+        "status": "identical to Go",
+        "note": "",
+        "flagged": false,
+        "runs": 5,
+        "same": 5,
+        "diffs": []
+      },
+      "U05_forgotten_close": {
+        "status": "identical to Go",
+        "note": "",
+        "flagged": false,
+        "runs": 6,
+        "same": 6,
+        "diffs": []
+      },
+      "U06_bufio_reader": {
+        "status": "identical to Go",
+        "note": "",
+        "flagged": false,
+        "runs": 5,
+        "same": 5,
+        "diffs": []
+      },
+      "U07_stored_closure_deferred": {
+        "status": "identical to Go",
+        "note": "",
+        "flagged": false,
+        "runs": 4,
+        "same": 4,
+        "diffs": []
+      },
+      "U08_kept_in_registry": {
+        "status": "identical to Go",
+        "note": "",
+        "flagged": false,
+        "runs": 7,
+        "same": 7,
+        "diffs": []
+      },
+      "U09_callee_panics_owns_file": {
+        "status": "identical to Go",
+        "note": "",
+        "flagged": false,
+        "runs": 7,
+        "same": 7,
+        "diffs": []
+      },
+      "U10_out_param_transfer": {
+        "status": "identical to Go",
+        "note": "",
+        "flagged": false,
+        "runs": 7,
+        "same": 7,
+        "diffs": []
+      }
+    },
+    "LLM + RescFlow analysis": {
+      "U01_two_files_error_join": {
+        "status": "identical to Go",
+        "note": "",
+        "flagged": false,
+        "runs": 6,
+        "same": 6,
+        "diffs": []
+      },
+      "U02_retry_until_open": {
+        "status": "identical to Go",
+        "note": "",
+        "flagged": false,
+        "runs": 4,
+        "same": 4,
+        "diffs": []
+      },
+      "U03_reopen_through_pointer": {
+        "status": "identical to Go",
+        "note": "",
+        "flagged": true,
+        "runs": 8,
+        "same": 8,
+        "diffs": []
+      },
+      "U04_struct_owns_two": {
+        "status": "identical to Go",
+        "note": "",
+        "flagged": true,
+        "runs": 5,
+        "same": 5,
+        "diffs": []
+      },
+      "U05_forgotten_close": {
+        "status": "identical to Go",
+        "note": "",
+        "flagged": true,
+        "runs": 6,
+        "same": 6,
+        "diffs": []
+      },
+      "U06_bufio_reader": {
+        "status": "identical to Go",
+        "note": "",
+        "flagged": true,
+        "runs": 5,
+        "same": 5,
+        "diffs": []
+      },
+      "U07_stored_closure_deferred": {
+        "status": "identical to Go",
+        "note": "",
+        "flagged": false,
+        "runs": 4,
+        "same": 4,
+        "diffs": []
+      },
+      "U08_kept_in_registry": {
+        "status": "identical to Go",
+        "note": "",
+        "flagged": true,
+        "runs": 7,
+        "same": 7,
+        "diffs": []
+      },
+      "U09_callee_panics_owns_file": {
+        "status": "identical to Go",
+        "note": "",
+        "flagged": false,
+        "runs": 7,
+        "same": 7,
+        "diffs": []
+      },
+      "U10_out_param_transfer": {
+        "status": "identical to Go",
+        "note": "",
+        "flagged": false,
+        "runs": 7,
+        "same": 7,
+        "diffs": []
+      }
+    }
+  },
+  "analysis": {
+    "U01_two_files_error_join": {
+      "acq_found": 2,
+      "acq_labelled": 2,
+      "acq_extra": [],
+      "def_found": 2,
+      "def_labelled": 2,
+      "expected": "A",
+      "decided": "A",
+      "plans": [
+        "OWNED_GUARD",
+        "RESULT_SLOT_GUARD"
+      ],
+      "review": []
+    },
+    "U02_retry_until_open": {
+      "acq_found": 1,
+      "acq_labelled": 1,
+      "acq_extra": [],
+      "def_found": 1,
+      "def_labelled": 1,
+      "expected": "A",
+      "decided": "A",
+      "plans": [
+        "OWNED_GUARD"
+      ],
+      "review": []
+    },
+    "U03_reopen_through_pointer": {
+      "acq_found": 2,
+      "acq_labelled": 2,
+      "acq_extra": [],
+      "def_found": 1,
+      "def_labelled": 1,
+      "expected": "A",
+      "decided": "A",
+      "plans": [
+        "OUT_PARAM_TRANSFER + CELL_CLOSURE_GUARD",
+        "CELL_CLOSURE_GUARD"
+      ],
+      "review": []
+    },
+    "U04_struct_owns_two": {
+      "acq_found": 2,
+      "acq_labelled": 2,
+      "acq_extra": [],
+      "def_found": 1,
+      "def_labelled": 1,
+      "expected": "A",
+      "decided": "A",
+      "plans": [
+        "OWNED_GUARD",
+        "OWNED_GUARD"
+      ],
+      "review": []
+    },
+    "U05_forgotten_close": {
+      "acq_found": 1,
+      "acq_labelled": 1,
+      "acq_extra": [],
+      "def_found": 0,
+      "def_labelled": 0,
+      "expected": "C",
+      "decided": "C",
+      "plans": [
+        "REVIEW"
+      ],
+      "review": [
+        "On at least one path `f` is never closed. Is that intended?"
+      ]
+    },
+    "U06_bufio_reader": {
+      "acq_found": 1,
+      "acq_labelled": 1,
+      "acq_extra": [],
+      "def_found": 1,
+      "def_labelled": 1,
+      "expected": "C",
+      "decided": "C",
+      "plans": [
+        "REVIEW"
+      ],
+      "review": [
+        "A fact needed to translate `f` is unavailable (unknown-callee)."
+      ]
+    },
+    "U07_stored_closure_deferred": {
+      "acq_found": 1,
+      "acq_labelled": 1,
+      "acq_extra": [],
+      "def_found": 1,
+      "def_labelled": 1,
+      "expected": "A",
+      "decided": "A",
+      "plans": [
+        "OWNED_GUARD"
+      ],
+      "review": []
+    },
+    "U08_kept_in_registry": {
+      "acq_found": 1,
+      "acq_labelled": 1,
+      "acq_extra": [],
+      "def_found": 1,
+      "def_labelled": 1,
+      "expected": "C",
+      "decided": "C",
+      "plans": [
+        "REVIEW"
+      ],
+      "review": [
+        "A fact needed to translate `f` is unavailable (collection)."
+      ]
+    },
+    "U09_callee_panics_owns_file": {
+      "acq_found": 1,
+      "acq_labelled": 1,
+      "acq_extra": [],
+      "def_found": 2,
+      "def_labelled": 2,
+      "expected": "A",
+      "decided": "A",
+      "plans": [
+        "CALLEE_OWNS + CATCH_UNWIND"
+      ],
+      "review": []
+    },
+    "U10_out_param_transfer": {
+      "acq_found": 1,
+      "acq_labelled": 1,
+      "acq_extra": [],
+      "def_found": 1,
+      "def_labelled": 1,
+      "expected": "B",
+      "decided": "B",
+      "plans": [
+        "OUT_PARAM_TRANSFER | OWNED_GUARD"
+      ],
+      "review": []
+    }
+  }
+}

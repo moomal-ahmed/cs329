@@ -1,0 +1,806 @@
+{
+ "summary": {
+  "unsealed": "2026-11-28 00:53:50 PST",
+  "seal_checked": 26,
+  "seal_mismatches": [],
+  "programs": 24,
+  "categories_agree": 17,
+  "by_group": {
+   "file": [
+    5,
+    8
+   ],
+   "tx": [
+    6,
+    8
+   ],
+   "lock": [
+    6,
+    8
+   ]
+  },
+  "confusion": {
+   "A->A": 8,
+   "A->C": 3,
+   "B->A": 3,
+   "B->B": 1,
+   "C->A": 1,
+   "C->C": 8
+  },
+  "conservative_errors": 3,
+  "unsafe_errors": 4,
+  "differential": {
+   "programs": 24,
+   "generated": 5,
+   "matches_go": 5,
+   "review": 11,
+   "unsupported": 7,
+   "compile_failed": 1,
+   "runs": 75,
+   "runs_identical": 75
+  }
+ },
+ "rows": [
+  {
+   "id": "S01",
+   "program": "S01_copy_to_temp_sync",
+   "group": "file",
+   "expected": "A",
+   "decided": "A",
+   "agree": true,
+   "resources": [
+    "src@13=A",
+    "dst@18=A"
+   ],
+   "decisions": [
+    {
+     "var": "src",
+     "category": "A",
+     "plan": "OWNED_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: file",
+      "defer@17 in S01_copy_to_temp_sync.scenario: registration always; src: value fixed at registration = {src@13}"
+     ]
+    },
+    {
+     "var": "dst",
+     "category": "A",
+     "plan": "RESULT_SLOT_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: file",
+      "defer@23 in S01_copy_to_temp_sync.scenario: registration always; dst: cell t9(dst), read at exit; err: cell t0(err), read at exit",
+      "close error flows into named result \"err\""
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "Both files are acquired, released exactly once on every path (acquire failure returns before any defer is registered), and the release order is fixed by defer order (B then A, then the non-resource os.Remove). The only subtlety, close-error propagation into the named result, maps directly to an explicit close of B whose error is kept only when the Sync result was nil, followed by A's drop. No fact is missing and there is one natural translation."
+  },
+  {
+   "id": "S02",
+   "program": "S02_open_validate_helper",
+   "group": "file",
+   "expected": "B",
+   "decided": "A",
+   "agree": false,
+   "resources": [
+    "f@13=A"
+   ],
+   "decisions": [
+    {
+     "var": "f",
+     "category": "A",
+     "plan": "OWNERSHIP_RETURN + OWNED_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: file",
+      "escape: line 28: returned to the caller of S02_open_validate_helper.openNonEmpty (ownership transfer)",
+      "defer@36 in S02_open_validate_helper.scenario: registration always; f: value fixed at registration = {f@13}"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "The file's ownership leaves the helper on the success path and is released inside the helper on the validation-failure path. Behaviour is well defined and leak-free, but the translation must choose how to express this split (return Result<File> and let the error path drop/close explicitly with a printed close, versus a guard type or an Option), and the close on the failure path is an explicit, observable call rather than an implicit drop, so a documented choice is needed."
+  },
+  {
+   "id": "S03",
+   "program": "S03_retry_open_loop",
+   "group": "file",
+   "expected": "A",
+   "decided": "C",
+   "agree": false,
+   "resources": [
+    "f@15=C"
+   ],
+   "decisions": [
+    {
+     "var": "f",
+     "category": "C",
+     "plan": "REVIEW",
+     "review": [
+      "a path leaves the file open (may still be open when S03_retry_open_loop.scenario returns at line 21 (state Open)); is that intended?"
+     ],
+     "facts": [
+      "resource kind: file",
+      "a path leaves the file open (may still be open when S03_retry_open_loop.scenario returns at line 21 (state Open)); is that intended?"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "A failed open yields no resource, so no attempt leaks; exactly one file is ever owned, and it is closed once by the defer registered after the loop. Use happens before release. The loop translates to a loop producing Result<File> with the successful handle moved out, a single obvious translation."
+  },
+  {
+   "id": "S04",
+   "program": "S04_header_fast_path",
+   "group": "file",
+   "expected": "C",
+   "decided": "C",
+   "agree": true,
+   "resources": [
+    "f@12=C"
+   ],
+   "decisions": [
+    {
+     "var": "f",
+     "category": "C",
+     "plan": "REVIEW",
+     "review": [
+      "a path leaves the file open (may still be open when S04_header_fast_path.scenario returns at line 18 (state Open)); is that intended?",
+      "a path leaves the file open (may still be open when S04_header_fast_path.scenario returns at line 22 (state Open)); is that intended?"
+     ],
+     "facts": [
+      "resource kind: file",
+      "a path leaves the file open (may still be open when S04_header_fast_path.scenario returns at line 18 (state Open)); is that intended?",
+      "a path leaves the file open (may still be open when S04_header_fast_path.scenario returns at line 22 (state Open)); is that intended?"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "On the header path (observed: no close line) and on the Stat-error path the function returns while the file is still open, so the resource leaks. Rust's drop would close it, which changes the observable trace relative to Go on the header path; whether the leak is intended or a bug cannot be decided from the code, so a human must choose."
+  },
+  {
+   "id": "S05",
+   "program": "S05_strict_close",
+   "group": "file",
+   "expected": "C",
+   "decided": "C",
+   "agree": true,
+   "resources": [
+    "f@13=C"
+   ],
+   "decisions": [
+    {
+     "var": "f",
+     "category": "C",
+     "plan": "REVIEW",
+     "review": [
+      "ends the file twice (double close: already closed when released by Close at line 17 (defer@17 at return@20)); which one is the real end?"
+     ],
+     "facts": [
+      "resource kind: file",
+      "ends the file twice (double close: already closed when released by Close at line 17 (defer@17 at return@20)); which one is the real end?"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "In strict mode the file is closed twice (observed 'close A true' then 'close A false'). A consumed Rust handle cannot be closed twice, so the second, failing close that Go prints has no faithful ownership translation; preserving the trace requires inventing a closed-flag or dropping an observable line. Double close is a rubric C."
+  },
+  {
+   "id": "S06",
+   "program": "S06_verify_after_close",
+   "group": "file",
+   "expected": "C",
+   "decided": "C",
+   "agree": true,
+   "resources": [
+    "f@12=C"
+   ],
+   "decisions": [
+    {
+     "var": "f",
+     "category": "C",
+     "plan": "REVIEW",
+     "review": [
+      "uses the file after it is closed (use after close at line 21 (call S06_verify_after_close.useFile)); Rust ownership rejects this. Which side should own the file?"
+     ],
+     "facts": [
+      "resource kind: file",
+      "uses the file after it is closed (use after close at line 21 (call S06_verify_after_close.useFile)); Rust ownership rejects this. Which side should own the file?"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "In verify mode the handle is used after it has been closed (observed 'use A false'). Use after close is not expressible with Rust ownership without either moving the close later (changing output) or modelling a dead handle, so this needs a human."
+  },
+  {
+   "id": "S07",
+   "program": "S07_optional_second_file",
+   "group": "file",
+   "expected": "B",
+   "decided": "A",
+   "agree": false,
+   "resources": [
+    "a@12=A",
+    "b@18=A"
+   ],
+   "decisions": [
+    {
+     "var": "a",
+     "category": "A",
+     "plan": "OWNED_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: file",
+      "defer@16 in S07_optional_second_file.scenario: registration always; a: value fixed at registration = {a@12}"
+     ]
+    },
+    {
+     "var": "b",
+     "category": "A",
+     "plan": "OWNED_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: file",
+      "defer@22 in S07_optional_second_file.scenario: registration always; b: value fixed at registration = {b@18}"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "Go's defer inside the if-block outlives the block: observed order in pair mode is use B, use A, close B, close A. A naive Rust scope for the block would close B before 'use A', changing the trace. Valid translations include hoisting an Option<File> declared after A (so it drops first) or an explicit cleanup stack; behaviour is well defined but the hoisting/representation choice must be documented."
+  },
+  {
+   "id": "S08",
+   "program": "S08_count_lines_borrow",
+   "group": "file",
+   "expected": "A",
+   "decided": "A",
+   "agree": true,
+   "resources": [
+    "f@24=A"
+   ],
+   "decisions": [
+    {
+     "var": "f",
+     "category": "A",
+     "plan": "OWNED_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: file",
+      "defer@28 in S08_count_lines_borrow.scenario: registration always; f: value fixed at registration = {f@24}"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "Single owner, single deferred release on every path, and the helper only borrows the file (&File / impl Read). No transfer, no reuse after close, one obvious translation."
+  },
+  {
+   "id": "S09",
+   "program": "S09_transfer_guarded_rollback",
+   "group": "tx",
+   "expected": "A",
+   "decided": "A",
+   "agree": true,
+   "resources": [
+    "tx@15=A",
+    "db@44=A"
+   ],
+   "decisions": [
+    {
+     "var": "tx",
+     "category": "A",
+     "plan": "TX_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: tx",
+      "defer@19 in S09_transfer_guarded_rollback.scenario: registration always; err: cell t0(err), read at exit; tx: cell t1(tx), read at exit"
+     ]
+    },
+    {
+     "var": "db",
+     "category": "A",
+     "plan": "OWNED_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: db",
+      "defer@49 in S09_transfer_guarded_rollback.main: registration always; db: value fixed at registration = {db@44}"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "Every path ends the transaction exactly once: exec failures set err and the guarded defer rolls back; success commits and err stays nil so no rollback is issued. On commit failure the guarded rollback runs against an already-finished transaction, which database/sql answers with ErrTxDone without reaching the driver (observed: no extra [db] line) and whose result is discarded; this is the same no-op as the canonical 'defer tx.Rollback()' after Commit and corresponds to a consumed-transaction drop guard. Behaviour translates with one natural structure."
+  },
+  {
+   "id": "S10",
+   "program": "S10_sum_rows_helper",
+   "group": "tx",
+   "expected": "A",
+   "decided": "A",
+   "agree": true,
+   "resources": [
+    "rows@15=A",
+    "tx@33=A",
+    "db@59=A"
+   ],
+   "decisions": [
+    {
+     "var": "rows",
+     "category": "A",
+     "plan": "ROWS_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: rows",
+      "defer@20 in S10_sum_rows_helper.sumRows: registration always; rows: value fixed at registration = {rows@15}"
+     ]
+    },
+    {
+     "var": "tx",
+     "category": "A",
+     "plan": "TX_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: tx",
+      "defer@37 in S10_sum_rows_helper.scenario: registration always; tx: value fixed at registration = {tx@33}"
+     ]
+    },
+    {
+     "var": "db",
+     "category": "A",
+     "plan": "OWNED_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: db",
+      "defer@64 in S10_sum_rows_helper.main: registration always; db: value fixed at registration = {db@59}"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "The transaction is finished exactly once on every path (commit or deferred rollback), the helper only borrows it, and the rows are owned and released within the helper. database/sql closes rows automatically when iteration is exhausted and the deferred Close is an idempotent no-op (observed single '[db] rows closed'), which matches Rust's drop of an exhausted row set. One obvious translation."
+  },
+  {
+   "id": "S11",
+   "program": "S11_begin_with_lock_helper",
+   "group": "tx",
+   "expected": "B",
+   "decided": "A",
+   "agree": false,
+   "resources": [
+    "tx@15=A",
+    "db@49=A"
+   ],
+   "decisions": [
+    {
+     "var": "tx",
+     "category": "A",
+     "plan": "OWNERSHIP_RETURN + TX_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: tx",
+      "escape: line 24: returned to the caller of S11_begin_with_lock_helper.beginLocked (ownership transfer)",
+      "defer@32 in S11_begin_with_lock_helper.scenario: registration always; tx: value fixed at registration = {tx@15}"
+     ]
+    },
+    {
+     "var": "db",
+     "category": "A",
+     "plan": "OWNED_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: db",
+      "defer@54 in S11_begin_with_lock_helper.main: registration always; db: value fixed at registration = {db@49}"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "Ownership of the transaction leaves the helper on success and is ended inside the helper (explicit, observable rollback) on the failure path. Behaviour is fully defined, but the translation must choose between returning Result<Tx> with an explicit rollback on the error path versus relying on drop, and the explicit 'rollback T true' print forces a documented choice."
+  },
+  {
+   "id": "S12",
+   "program": "S12_return_without_rollback",
+   "group": "tx",
+   "expected": "C",
+   "decided": "C",
+   "agree": true,
+   "resources": [
+    "tx@15=C",
+    "db@40=A"
+   ],
+   "decisions": [
+    {
+     "var": "tx",
+     "category": "C",
+     "plan": "REVIEW",
+     "review": [
+      "a path leaves the transaction unfinished (neither committed nor rolled back) (may still be open when S12_return_without_rollback.scenario returns at line 21 (state Open)); is that intended?"
+     ],
+     "facts": [
+      "resource kind: tx",
+      "a path leaves the transaction unfinished (neither committed nor rolled back) (may still be open when S12_return_without_rollback.scenario returns at line 21 (state Open)); is that intended?"
+     ]
+    },
+    {
+     "var": "db",
+     "category": "A",
+     "plan": "OWNED_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: db",
+      "defer@45 in S12_return_without_rollback.main: registration always; db: value fixed at registration = {db@40}"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "With RF_FAKEDB_FAIL=exec:1 the function returns with the transaction neither committed nor rolled back (observed: no rollback line). A Rust translation would roll back on drop, adding a driver event the Go program never emits, so the unfinished-transaction path conflicts with ownership and needs a human decision."
+  },
+  {
+   "id": "S13",
+   "program": "S13_commit_partial_on_error",
+   "group": "tx",
+   "expected": "C",
+   "decided": "A",
+   "agree": false,
+   "resources": [
+    "tx@15=A",
+    "db@41=A"
+   ],
+   "decisions": [
+    {
+     "var": "tx",
+     "category": "A",
+     "plan": "TX_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: tx",
+      "defer@19 in S13_commit_partial_on_error.scenario: registration always; tx: value fixed at registration = {tx@15}"
+     ]
+    },
+    {
+     "var": "db",
+     "category": "A",
+     "plan": "OWNED_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: db",
+      "defer@46 in S13_commit_partial_on_error.main: registration always; db: value fixed at registration = {db@41}"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "On the exec:2 path the program commits after a failed operation (observed '[db] commit T1' followed by result-error true). A commit on an error path is a rubric C: it is either a deliberate partial-commit policy or a bug, and the translation cannot decide which."
+  },
+  {
+   "id": "S14",
+   "program": "S14_audit_after_commit",
+   "group": "tx",
+   "expected": "C",
+   "decided": "C",
+   "agree": true,
+   "resources": [
+    "tx@15=C",
+    "db@41=A"
+   ],
+   "decisions": [
+    {
+     "var": "tx",
+     "category": "C",
+     "plan": "REVIEW",
+     "review": [
+      "uses the transaction after it is committed or rolled back (use after close at line 29 (call sql.(*Tx).Exec)); Rust ownership rejects this. Which side should own the transaction?"
+     ],
+     "facts": [
+      "resource kind: tx",
+      "uses the transaction after it is committed or rolled back (use after close at line 29 (call sql.(*Tx).Exec)); Rust ownership rejects this. Which side should own the transaction?"
+     ]
+    },
+    {
+     "var": "db",
+     "category": "A",
+     "plan": "OWNED_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: db",
+      "defer@46 in S14_audit_after_commit.main: registration always; db: value fixed at registration = {db@41}"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "On the success path tx.Exec is called after tx.Commit (observed 'exec audit false', ErrTxDone, no driver line). In Rust commit consumes the transaction, so the audit statement has no valid translation without restructuring (new transaction, or before commit), which changes behaviour. Use after commit needs a human."
+  },
+  {
+   "id": "S15",
+   "program": "S15_batch_loop_per_tx",
+   "group": "tx",
+   "expected": "A",
+   "decided": "A",
+   "agree": true,
+   "resources": [
+    "tx@15=A",
+    "db@48=A"
+   ],
+   "decisions": [
+    {
+     "var": "tx",
+     "category": "A",
+     "plan": "TX_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: tx",
+      "defer@19 in S15_batch_loop_per_tx.writeBatch: registration always; tx: value fixed at registration = {tx@15}"
+     ]
+    },
+    {
+     "var": "db",
+     "category": "A",
+     "plan": "OWNED_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: db",
+      "defer@53 in S15_batch_loop_per_tx.main: registration always; db: value fixed at registration = {db@48}"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "Each transaction lives entirely inside one call of writeBatch and is finished exactly once on every path (commit, or deferred rollback; begin failure acquires nothing). No transaction crosses iterations or functions. The per-call scoped guard is the single obvious translation."
+  },
+  {
+   "id": "S16",
+   "program": "S16_explicit_rollback_branches",
+   "group": "tx",
+   "expected": "A",
+   "decided": "A",
+   "agree": true,
+   "resources": [
+    "tx@15=A",
+    "db@41=A"
+   ],
+   "decisions": [
+    {
+     "var": "tx",
+     "category": "A",
+     "plan": "EXPLICIT_END",
+     "review": [],
+     "facts": [
+      "resource kind: tx",
+      "released by an explicit close, no defer"
+     ]
+    },
+    {
+     "var": "db",
+     "category": "A",
+     "plan": "OWNED_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: db",
+      "defer@46 in S16_explicit_rollback_branches.main: registration always; db: value fixed at registration = {db@41}"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "Every path ends the transaction exactly once and nothing is used afterwards; even a failing rollback (exec:1,rollback:1) ends the transaction. Each branch maps one-to-one to an explicit consuming rollback/commit call, so there is a single direct translation."
+  },
+  {
+   "id": "S17",
+   "program": "S17_counter_and_log",
+   "group": "lock",
+   "expected": "A",
+   "decided": "A",
+   "agree": true,
+   "resources": [
+    "lock Tracker=A"
+   ],
+   "decisions": [],
+   "locks": [
+    {
+     "type": "Tracker",
+     "category": "A",
+     "plan": "MUTEX_INNER",
+     "review": [],
+     "facts": [
+      "field hits: guarded (3/3 accesses hold mu, 1 writes)",
+      "field seen: guarded (3/3 accesses hold mu, 1 writes)"
+     ]
+    }
+   ],
+   "label_justification": "Both shared fields are accessed only inside the two methods' critical sections, each of which begins and ends in one function via defer, and the final read goes through the locked Snapshot (which copies the slice). Maps directly to Mutex<{hits, seen}> with guard-scoped methods."
+  },
+  {
+   "id": "S18",
+   "program": "S18_rwmutex_config_readers",
+   "group": "lock",
+   "expected": "A",
+   "decided": "A",
+   "agree": true,
+   "resources": [
+    "lock Config=A"
+   ],
+   "decisions": [],
+   "locks": [
+    {
+     "type": "Config",
+     "category": "A",
+     "plan": "MUTEX_INNER",
+     "review": [],
+     "facts": [
+      "field tags: guarded (3/3 accesses hold mu, 1 writes)",
+      "field version: guarded (3/3 accesses hold mu, 1 writes)"
+     ]
+    }
+   ],
+   "label_justification": "Writes happen only under the write lock, reads only under the read lock, every critical section is function-local with deferred unlock, and readers do not mutate. Per-reader results go to distinct slice slots written once and read after Wait. Direct RwLock<{version, tags}> translation."
+  },
+  {
+   "id": "S19",
+   "program": "S19_locked_helper",
+   "group": "lock",
+   "expected": "B",
+   "decided": "B",
+   "agree": true,
+   "resources": [
+    "lock Queue=B"
+   ],
+   "decisions": [],
+   "locks": [
+    {
+     "type": "Queue",
+     "category": "B",
+     "plan": "MUTEX_INNER + LOCKED_HELPER",
+     "review": [],
+     "facts": [
+      "field items: guarded (3/3 accesses hold mu, 1 writes)",
+      "field total: guarded (3/3 accesses hold mu, 1 writes)",
+      "helpers run with the lock held by every caller: S19_locked_helper.(*Queue).pushLocked"
+     ]
+    }
+   ],
+   "label_justification": "All accesses are protected and every critical section is function-local, so behaviour is well defined, but pushLocked touches the protected fields while holding no lock of its own. The translation must choose to pass the guard (&mut Inner / MutexGuard) into the helper or to make it a method on the inner data; re-locking would deadlock. That is the rubric's documented-choice case."
+  },
+  {
+   "id": "S20",
+   "program": "S20_unlock_before_slow_work",
+   "group": "lock",
+   "expected": "A",
+   "decided": "C",
+   "agree": false,
+   "resources": [
+    "lock Pool=C"
+   ],
+   "decisions": [],
+   "locks": [
+    {
+     "type": "Pool",
+     "category": "C",
+     "plan": "REVIEW",
+     "review": [
+      "field limit is accessed under mu on 1 of 2 accesses but not at testdata/sealed_v2/S20_unlock_before_slow_work/main.go:59 write in S20_unlock_before_slow_work.scenario: data race, or a deliberate unsynchronized access?"
+     ],
+     "facts": [
+      "field done: guarded (3/3 accesses hold mu, 1 writes)",
+      "field limit: inconsistent (1/2 accesses hold mu, 1 writes)",
+      "field next: guarded (4/4 accesses hold mu, 1 writes)",
+      "field sum: guarded (3/3 accesses hold mu, 1 writes)"
+     ]
+    }
+   ],
+   "label_justification": "Every shared field (next, limit, done, sum) is touched only inside critical sections, and each Lock is paired with an explicit Unlock on every path within the same function, giving two disjoint critical sections around the unlocked slow call. Translates directly to two guard scopes (or drop(guard) before the slow call)."
+  },
+  {
+   "id": "S21",
+   "program": "S21_string_reads_unlocked",
+   "group": "lock",
+   "expected": "C",
+   "decided": "C",
+   "agree": true,
+   "resources": [
+    "lock Server=C"
+   ],
+   "decisions": [],
+   "locks": [
+    {
+     "type": "Server",
+     "category": "C",
+     "plan": "REVIEW",
+     "review": [
+      "field conns is accessed under mu on 2 of 3 accesses but not at testdata/sealed_v2/S21_string_reads_unlocked/main.go:31 read in S21_string_reads_unlocked.(*Server).String: data race, or a deliberate unsynchronized access?",
+      "field up is accessed under mu on 1 of 2 accesses but not at testdata/sealed_v2/S21_string_reads_unlocked/main.go:31 read in S21_string_reads_unlocked.(*Server).String: data race, or a deliberate unsynchronized access?"
+     ],
+     "facts": [
+      "field conns: inconsistent (2/3 accesses hold mu, 1 writes)",
+      "field name: unguarded-read (0/1 accesses hold , 0 writes)",
+      "field up: inconsistent (1/2 accesses hold mu, 1 writes)"
+     ]
+    }
+   ],
+   "label_justification": "conns and up are written under the lock but read without it in String(); in watch mode this is a real data race (the race detector reports it), and even in default mode the field is accessed both with and without its mutex. Rust would force String() to lock, which may or may not be intended (and would deadlock if String were ever called with the lock held), so a human must decide."
+  },
+  {
+   "id": "S22",
+   "program": "S22_ordered_account_locks",
+   "group": "lock",
+   "expected": "A",
+   "decided": "C",
+   "agree": false,
+   "resources": [
+    "lock Account=C"
+   ],
+   "decisions": [],
+   "locks": [
+    {
+     "type": "Account",
+     "category": "C",
+     "plan": "REVIEW",
+     "review": [
+      "t23.mu unlocked at function exit (deferred) while not locked on any path (fatal error in Go)",
+      "t12.mu unlocked at function exit (deferred) while not locked on any path (fatal error in Go)",
+      "t6.mu may still be locked when S22_ordered_account_locks.(*Bank).transfer returns (locked on some paths only)",
+      "t17.mu may still be locked when S22_ordered_account_locks.(*Bank).transfer returns (locked on some paths only)",
+      "t10.mu unlocked at function exit (deferred) while not locked on any path (fatal error in Go)",
+      "t4.mu may still be locked when S22_ordered_account_locks.(*Bank).balance returns (locked on some paths only)"
+     ],
+     "facts": [
+      "field balance: unguarded-written (0/5 accesses hold , 2 writes)"
+     ]
+    }
+   ],
+   "label_justification": "Each account's balance is only accessed under its own mutex, the two nested critical sections begin and end within transfer, and lock order is fixed by index. Transfers commute, so the final balances are deterministic. Translates to Vec<Mutex<Account>> with ordered guard acquisition."
+  },
+  {
+   "id": "S23",
+   "program": "S23_begin_end_split_lock",
+   "group": "lock",
+   "expected": "C",
+   "decided": "C",
+   "agree": true,
+   "resources": [
+    "lock Ledger=C"
+   ],
+   "decisions": [],
+   "locks": [
+    {
+     "type": "Ledger",
+     "category": "C",
+     "plan": "REVIEW",
+     "review": [
+      "S23_begin_end_split_lock.(*Ledger).Begin returns with Ledger.mu locked: the critical section spans functions (Rust would have to return the guard)",
+      "S23_begin_end_split_lock.(*Ledger).End unlocks Ledger.mu that its caller locked: the critical section spans functions"
+     ],
+     "facts": [
+      "field balance: guarded (3/3 accesses hold mu, 1 writes)",
+      "field entries: guarded (3/3 accesses hold mu, 1 writes)"
+     ]
+    }
+   ],
+   "label_justification": "The critical section is opened in one function and closed in another, so the lock is held across a function return, and post() mutates protected fields with no visible guard. Rust ties the guard to a value, so the translation must invent a guard-returning Begin or restructure the API; it cannot be decided mechanically."
+  },
+  {
+   "id": "S24",
+   "program": "S24_counter_under_rlock",
+   "group": "lock",
+   "expected": "C",
+   "decided": "C",
+   "agree": true,
+   "resources": [
+    "lock Cache=C"
+   ],
+   "decisions": [],
+   "locks": [
+    {
+     "type": "Cache",
+     "category": "C",
+     "plan": "REVIEW",
+     "review": [
+      "field hits is accessed under mu on 2 of 3 accesses but not at testdata/sealed_v2/S24_counter_under_rlock/main.go:68 read in S24_counter_under_rlock.scenario: data race, or a deliberate unsynchronized access?",
+      "field misses is accessed under mu on 2 of 3 accesses but not at testdata/sealed_v2/S24_counter_under_rlock/main.go:68 read in S24_counter_under_rlock.scenario: data race, or a deliberate unsynchronized access?"
+     ],
+     "facts": [
+      "field hits: inconsistent (2/3 accesses hold mu, 1 writes)",
+      "field keys: guarded (3/3 accesses hold mu, 1 writes)",
+      "field misses: inconsistent (2/3 accesses hold mu, 1 writes)",
+      "field vals: guarded (3/3 accesses hold mu, 1 writes)"
+     ]
+    }
+   ],
+   "label_justification": "Get writes shared fields while holding only a read lock (and main reads them unlocked), which is a write under a read lock. The program is only deterministic here because a single goroutine performs lookups; Rust's RwLock read guard gives no &mut, so the translation needs a human decision (write lock, atomics, or separate mutex)."
+  }
+ ]
+}

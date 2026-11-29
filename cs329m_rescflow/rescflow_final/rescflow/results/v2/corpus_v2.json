@@ -1,0 +1,222 @@
+{
+ "binary": "/Users/moomalahmed/rescflow-tools/rescflow-v2",
+ "packages": 198,
+ "status": {
+  "ok": 198
+ },
+ "time_median_s": 0.30863380432128906,
+ "time_max_s": 47.69541573524475,
+ "time_total_s": 259.9694631099701,
+ "resource_records": 116,
+ "resource_by_kind_category": {
+  "conn:A": 2,
+  "db:C": 3,
+  "file:A": 46,
+  "file:C": 28,
+  "rows:A": 18,
+  "rows:C": 6,
+  "stmt:A": 1,
+  "tx:A": 6,
+  "tx:C": 6
+ },
+ "resource_C_reasons": [
+  [
+   "escapes where ownership cannot be followed",
+   64
+  ],
+  [
+   "fact unavailable",
+   36
+  ],
+  [
+   "a path leaves the file open",
+   10
+  ],
+  [
+   "ends the file twice",
+   9
+  ],
+  [
+   "uses the file after it is closed",
+   9
+  ],
+  [
+   "on some path",
+   3
+  ],
+  [
+   "a path leaves the db open",
+   3
+  ]
+ ],
+ "lock_structs": 88,
+ "lock_categories": {
+  "B": 9,
+  "A": 44,
+  "C": 35
+ },
+ "lock_field_status": {
+  "unguarded-written": 86,
+  "inconsistent": 108,
+  "guarded": 126,
+  "unguarded-read": 105,
+  "init-only": 28
+ },
+ "lock_C_reasons": [
+  [
+   "inconsistent field",
+   108
+  ],
+  [
+   "sync.Locker interface",
+   13
+  ],
+  [
+   "cross-function critical section",
+   4
+  ],
+  [
+   "other",
+   4
+  ],
+  [
+   "unlock of unlocked",
+   4
+  ],
+  [
+   "mutex copied",
+   4
+  ],
+  [
+   "may still be locked at return",
+   3
+  ]
+ ],
+ "per_repo": {
+  "BurntSushi/toml": {
+   "file:A": 2
+  },
+  "boyter/scc": {
+   "lock:A": 5,
+   "file:A": 3,
+   "lock:C": 2,
+   "file:C": 1
+  },
+  "doug-martin/goqu": {
+   "lock:A": 3,
+   "lock:C": 1
+  },
+  "etcd-io/bbolt": {
+   "lock:C": 1,
+   "file:C": 5,
+   "file:A": 8
+  },
+  "fsnotify/fsnotify": {
+   "lock:C": 1,
+   "lock:A": 1
+  },
+  "go-gorp/gorp": {
+   "tx:A": 2
+  },
+  "go-sql-driver/mysql": {
+   "file:C": 1,
+   "lock:A": 6
+  },
+  "gocraft/dbr": {
+   "db:C": 1,
+   "tx:A": 1
+  },
+  "gorilla/websocket": {
+   "lock:B": 1,
+   "lock:A": 1
+  },
+  "hashicorp/go-plugin": {
+   "file:A": 4,
+   "lock:C": 2,
+   "lock:B": 2,
+   "lock:A": 3
+  },
+  "hashicorp/golang-lru": {
+   "lock:B": 1,
+   "lock:A": 1,
+   "lock:C": 1
+  },
+  "hashicorp/raft": {
+   "file:A": 5,
+   "file:C": 1,
+   "lock:A": 6,
+   "lock:C": 8,
+   "lock:B": 1
+  },
+  "hashicorp/yamux": {
+   "lock:C": 2,
+   "lock:A": 1
+  },
+  "jmoiron/sqlx": {
+   "rows:C": 4,
+   "db:C": 1,
+   "tx:A": 3,
+   "rows:A": 14,
+   "conn:A": 1,
+   "lock:A": 2
+  },
+  "klauspost/compress": {
+   "file:A": 7,
+   "file:C": 10,
+   "lock:A": 7,
+   "lock:C": 3
+  },
+  "lopezator/migrator": {
+   "rows:A": 1,
+   "tx:C": 1
+  },
+  "mholt/archives": {
+   "file:A": 4,
+   "file:C": 4,
+   "lock:B": 1
+  },
+  "natefinch/lumberjack": {
+   "file:A": 2,
+   "file:C": 2,
+   "lock:B": 1
+  },
+  "panjf2000/ants": {
+   "lock:C": 1
+  },
+  "pocketbase/dbx": {
+   "db:C": 1,
+   "tx:C": 3,
+   "rows:C": 2,
+   "lock:A": 1
+  },
+  "prometheus/client_golang": {
+   "file:A": 1,
+   "file:C": 1,
+   "lock:C": 9,
+   "lock:B": 1
+  },
+  "spf13/afero": {
+   "file:A": 3,
+   "lock:B": 1,
+   "lock:A": 2,
+   "lock:C": 1
+  },
+  "spf13/cobra": {
+   "file:A": 7,
+   "file:C": 3
+  },
+  "uber-go/zap": {
+   "lock:A": 5,
+   "lock:C": 2
+  },
+  "uptrace/bun": {
+   "rows:A": 3,
+   "conn:A": 1,
+   "tx:C": 2,
+   "stmt:A": 1,
+   "lock:C": 1
+  }
+ },
+ "crashes": [],
+ "timeouts": []
+}

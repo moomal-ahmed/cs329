@@ -1,0 +1,11 @@
+[package]
+name = "s08_count_lines_borrow"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "S08_count_lines_borrow"
+path = "src/main.rs"
+
+[dependencies]
+rescflow_rt = { path = "../../../../../rescflow_rt" }

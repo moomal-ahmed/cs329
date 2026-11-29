@@ -1,0 +1,10 @@
+[package]
+name = "s22_ordered_account_locks"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "s22_ordered_account_locks"
+path = "src/main.rs"
+
+[dependencies]

@@ -1,0 +1,2 @@
+Differential test ./testdata/final_unseen/U06_bufio_reader: {'programs': 1, 'generated': 1, 'matches_go': 1, 'review': 0, 'unsupported': 0, 'compile_failed': 0, 'runs': 5, 'runs_identical': 5}
+  U06_bufio_reader                   A  matches_go      runs 5/5  line 10: OWNED_GUARD
