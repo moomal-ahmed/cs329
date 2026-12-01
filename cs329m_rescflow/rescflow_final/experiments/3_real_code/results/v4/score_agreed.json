@@ -1,0 +1,257 @@
+{
+ "tag": "v4",
+ "agreed_only": true,
+ "functions": {
+  "fresh/test|all": {
+   "n": 88,
+   "analyzed": 87,
+   "agree": 72,
+   "missed": 1,
+   "label_C": 2,
+   "false_alarm": 7,
+   "label_AB": 84,
+   "no_resource": 6,
+   "confusion": {
+    "A->A": 70,
+    "A->B": 1,
+    "A->C": 5,
+    "A->X": 6,
+    "X->X": 1,
+    "C->A": 1,
+    "B->C": 2,
+    "C->C": 1
+   }
+  },
+  "fresh/test|db": {
+   "n": 28,
+   "analyzed": 28,
+   "agree": 22,
+   "missed": 0,
+   "label_C": 0,
+   "false_alarm": 2,
+   "label_AB": 27,
+   "no_resource": 4,
+   "confusion": {
+    "A->A": 21,
+    "A->C": 2,
+    "A->X": 4,
+    "X->X": 1
+   }
+  },
+  "fresh/test|file": {
+   "n": 30,
+   "analyzed": 29,
+   "agree": 26,
+   "missed": 0,
+   "label_C": 1,
+   "false_alarm": 2,
+   "label_AB": 28,
+   "no_resource": 0,
+   "confusion": {
+    "A->B": 1,
+    "A->A": 25,
+    "B->C": 2,
+    "C->C": 1
+   }
+  },
+  "fresh/test|lock": {
+   "n": 30,
+   "analyzed": 30,
+   "agree": 24,
+   "missed": 1,
+   "label_C": 1,
+   "false_alarm": 3,
+   "label_AB": 29,
+   "no_resource": 2,
+   "confusion": {
+    "A->A": 24,
+    "A->X": 2,
+    "C->A": 1,
+    "A->C": 3
+   }
+  },
+  "main/dev|all": {
+   "n": 74,
+   "analyzed": 69,
+   "agree": 50,
+   "missed": 3,
+   "label_C": 8,
+   "false_alarm": 7,
+   "label_AB": 59,
+   "no_resource": 8,
+   "confusion": {
+    "C->C": 5,
+    "A->C": 7,
+    "A->A": 43,
+    "C->A": 2,
+    "B->A": 1,
+    "B->B": 1,
+    "A->X": 5,
+    "X->A": 1,
+    "X->X": 1,
+    "C->X": 1,
+    "B->X": 2
+   }
+  },
+  "main/dev|db": {
+   "n": 25,
+   "analyzed": 24,
+   "agree": 13,
+   "missed": 2,
+   "label_C": 3,
+   "false_alarm": 4,
+   "label_AB": 19,
+   "no_resource": 5,
+   "confusion": {
+    "A->C": 4,
+    "A->X": 2,
+    "A->A": 11,
+    "X->A": 1,
+    "C->A": 1,
+    "X->X": 1,
+    "C->C": 1,
+    "C->X": 1,
+    "B->X": 2
+   }
+  },
+  "main/dev|file": {
+   "n": 24,
+   "analyzed": 22,
+   "agree": 15,
+   "missed": 1,
+   "label_C": 4,
+   "false_alarm": 3,
+   "label_AB": 18,
+   "no_resource": 2,
+   "confusion": {
+    "C->C": 3,
+    "A->C": 3,
+    "A->A": 12,
+    "C->A": 1,
+    "B->A": 1,
+    "A->X": 2
+   }
+  },
+  "main/dev|lock": {
+   "n": 25,
+   "analyzed": 23,
+   "agree": 22,
+   "missed": 0,
+   "label_C": 1,
+   "false_alarm": 0,
+   "label_AB": 22,
+   "no_resource": 1,
+   "confusion": {
+    "A->A": 20,
+    "B->B": 1,
+    "C->C": 1,
+    "A->X": 1
+   }
+  },
+  "main/test|all": {
+   "n": 290,
+   "analyzed": 249,
+   "agree": 193,
+   "missed": 4,
+   "label_C": 24,
+   "false_alarm": 29,
+   "label_AB": 217,
+   "no_resource": 19,
+   "confusion": {
+    "A->A": 165,
+    "X->X": 8,
+    "C->C": 20,
+    "A->C": 25,
+    "A->X": 18,
+    "B->C": 4,
+    "C->A": 4,
+    "B->X": 1,
+    "B->A": 4
+   }
+  },
+  "main/test|db": {
+   "n": 96,
+   "analyzed": 80,
+   "agree": 58,
+   "missed": 0,
+   "label_C": 4,
+   "false_alarm": 9,
+   "label_AB": 68,
+   "no_resource": 13,
+   "confusion": {
+    "X->X": 8,
+    "A->A": 46,
+    "A->C": 7,
+    "C->C": 4,
+    "A->X": 13,
+    "B->C": 2
+   }
+  },
+  "main/test|file": {
+   "n": 96,
+   "analyzed": 85,
+   "agree": 60,
+   "missed": 2,
+   "label_C": 18,
+   "false_alarm": 16,
+   "label_AB": 67,
+   "no_resource": 3,
+   "confusion": {
+    "A->A": 44,
+    "C->C": 16,
+    "A->C": 14,
+    "B->C": 2,
+    "B->X": 1,
+    "A->X": 2,
+    "B->A": 4,
+    "C->A": 2
+   }
+  },
+  "main/test|lock": {
+   "n": 98,
+   "analyzed": 84,
+   "agree": 75,
+   "missed": 2,
+   "label_C": 2,
+   "false_alarm": 4,
+   "label_AB": 82,
+   "no_resource": 3,
+   "confusion": {
+    "A->A": 75,
+    "C->A": 2,
+    "A->X": 3,
+    "A->C": 4
+   }
+  }
+ },
+ "bugfix": {
+  "dev|y": {
+   "n": 0,
+   "analyzed": 0,
+   "flag_buggy": 0,
+   "flag_fixed": 0,
+   "caught_and_cleared": 0
+  },
+  "dev|n": {
+   "n": 0,
+   "analyzed": 0,
+   "flag_buggy": 0,
+   "flag_fixed": 0,
+   "caught_and_cleared": 0
+  },
+  "test|y": {
+   "n": 10,
+   "analyzed": 9,
+   "flag_buggy": 2,
+   "flag_fixed": 2,
+   "caught_and_cleared": 0
+  },
+  "test|n": {
+   "n": 10,
+   "analyzed": 9,
+   "flag_buggy": 0,
+   "flag_fixed": 1,
+   "caught_and_cleared": 0
+  }
+ }
+}

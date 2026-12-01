@@ -1,0 +1,647 @@
+{
+ "pattern": "./testdata/tx/...",
+ "summary": {
+  "programs": 10,
+  "generated": 7,
+  "matches_go": 7,
+  "review": 3,
+  "unsupported": 0,
+  "compile_failed": 0,
+  "runs": 131,
+  "runs_identical": 131
+ },
+ "rows": [
+  {
+   "program": "T01_commit_defer_rollback",
+   "category": "A",
+   "status": "matches_go",
+   "forms": [
+    "line 16: TX_GUARD",
+    "line 28: OWNED_GUARD"
+   ],
+   "unsupported": [],
+   "runs": [
+    {
+     "run": "mode=- inject=-",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:3",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ]
+  },
+  {
+   "program": "T02_two_execs_early_return",
+   "category": "A",
+   "status": "matches_go",
+   "forms": [
+    "line 16: TX_GUARD",
+    "line 33: OWNED_GUARD"
+   ],
+   "unsupported": [],
+   "runs": [
+    {
+     "run": "mode=- inject=-",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:3",
+     "match": true
+    },
+    {
+     "run": "mode=abort inject=-",
+     "match": true
+    },
+    {
+     "run": "mode=abort inject=begin:1",
+     "match": true
+    },
+    {
+     "run": "mode=abort inject=begin:2",
+     "match": true
+    },
+    {
+     "run": "mode=abort inject=begin:3",
+     "match": true
+    },
+    {
+     "run": "mode=abort inject=exec:1",
+     "match": true
+    },
+    {
+     "run": "mode=abort inject=exec:2",
+     "match": true
+    },
+    {
+     "run": "mode=abort inject=exec:3",
+     "match": true
+    },
+    {
+     "run": "mode=abort inject=commit:1",
+     "match": true
+    },
+    {
+     "run": "mode=abort inject=commit:2",
+     "match": true
+    },
+    {
+     "run": "mode=abort inject=commit:3",
+     "match": true
+    },
+    {
+     "run": "mode=abort inject=rollback:1",
+     "match": true
+    },
+    {
+     "run": "mode=abort inject=rollback:2",
+     "match": true
+    },
+    {
+     "run": "mode=abort inject=rollback:3",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ]
+  },
+  {
+   "program": "T03_explicit_rollback_no_defer",
+   "category": "A",
+   "status": "matches_go",
+   "forms": [
+    "line 29: OWNED_GUARD"
+   ],
+   "unsupported": [],
+   "runs": [
+    {
+     "run": "mode=- inject=-",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:3",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ]
+  },
+  {
+   "program": "T04_deferred_commit",
+   "category": "C",
+   "status": "review",
+   "forms": [],
+   "unsupported": [],
+   "runs": []
+  },
+  {
+   "program": "T05_forgotten_end",
+   "category": "C",
+   "status": "review",
+   "forms": [],
+   "unsupported": [],
+   "runs": []
+  },
+  {
+   "program": "T06_use_after_commit",
+   "category": "C",
+   "status": "review",
+   "forms": [],
+   "unsupported": [],
+   "runs": []
+  },
+  {
+   "program": "T07_helper_borrows",
+   "category": "A",
+   "status": "matches_go",
+   "forms": [
+    "line 21: TX_GUARD",
+    "line 32: OWNED_GUARD"
+   ],
+   "unsupported": [],
+   "runs": [
+    {
+     "run": "mode=- inject=-",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:3",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ]
+  },
+  {
+   "program": "T08_two_transactions",
+   "category": "A",
+   "status": "matches_go",
+   "forms": [
+    "line 16: TX_GUARD",
+    "line 19: TX_GUARD",
+    "line 37: OWNED_GUARD"
+   ],
+   "unsupported": [],
+   "runs": [
+    {
+     "run": "mode=- inject=-",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:3",
+     "match": true
+    },
+    {
+     "run": "mode=first inject=-",
+     "match": true
+    },
+    {
+     "run": "mode=first inject=begin:1",
+     "match": true
+    },
+    {
+     "run": "mode=first inject=begin:2",
+     "match": true
+    },
+    {
+     "run": "mode=first inject=begin:3",
+     "match": true
+    },
+    {
+     "run": "mode=first inject=exec:1",
+     "match": true
+    },
+    {
+     "run": "mode=first inject=exec:2",
+     "match": true
+    },
+    {
+     "run": "mode=first inject=exec:3",
+     "match": true
+    },
+    {
+     "run": "mode=first inject=commit:1",
+     "match": true
+    },
+    {
+     "run": "mode=first inject=commit:2",
+     "match": true
+    },
+    {
+     "run": "mode=first inject=commit:3",
+     "match": true
+    },
+    {
+     "run": "mode=first inject=rollback:1",
+     "match": true
+    },
+    {
+     "run": "mode=first inject=rollback:2",
+     "match": true
+    },
+    {
+     "run": "mode=first inject=rollback:3",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ]
+  },
+  {
+   "program": "T09_commit_error_checked",
+   "category": "A",
+   "status": "matches_go",
+   "forms": [
+    "line 16: TX_GUARD",
+    "line 31: OWNED_GUARD"
+   ],
+   "unsupported": [],
+   "runs": [
+    {
+     "run": "mode=- inject=-",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:3",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ]
+  },
+  {
+   "program": "T10_begin_helper_returns",
+   "category": "A",
+   "status": "matches_go",
+   "forms": [
+    "line 22: TX_GUARD",
+    "line 33: OWNED_GUARD"
+   ],
+   "unsupported": [],
+   "runs": [
+    {
+     "run": "mode=- inject=-",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:3",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ]
+  }
+ ]
+}

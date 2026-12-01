@@ -1,0 +1,86 @@
+Differential test ./testdata/sealed_v2/...: {'programs': 24, 'generated': 10, 'matches_go': 9, 'review': 11, 'unsupported': 1, 'compile_failed': 2, 'runs': 208, 'runs_identical': 181}
+  S01_copy_to_temp_sync              A  unsupported     runs 0/0  
+      unsupported: line 18: call to os.CreateTemp (no model for it)
+      unsupported: line 22: call to dst.Name (no model for it)
+  S02_open_validate_helper           A  matches_go      runs 45/45  line 19: RUSTYGO_BRIDGE (errors.New); line 22: RUSTYGO_BRIDGE (errors.New); line 36: OWNED_GUARD
+  S03_retry_open_loop                C  review          runs 0/0  
+  S04_header_fast_path               C  review          runs 0/0  
+  S05_strict_close                   C  review          runs 0/0  
+  S06_verify_after_close             C  review          runs 0/0  
+  S07_optional_second_file           A  compile_failed  runs 0/0  line 16: OWNED_GUARD; line 22: OPTION_GUARD
+      error[E0597]: `b` does not live long enough
+        --> src/main.rs:36:13
+         |
+      28 | let b = RefCell::new(__t6);
+         |     - binding `b` declared here
+      ...
+      36 | let __c11 = &b;
+         |             ^^ borrowed value does not live long enough
+      ...
+      39 | }
+         | - `b` dropped here while still borrowed
+      ...
+      44 | }
+         | - borrow might be used here, when `_d2` is dropped and runs the destructor for type `Option<Defer<{closure@src/main.rs:37:23: 37:30}>>`
+         |
+         = note: values in a scope are dropped in the opposite order they are defined
+      
+      For more information about this error, try `rustc --explain E0597`.
+      error: could not compile `gen_s07_optional_second_file` (bin "prog") due to 1 previous error
+  S08_count_lines_borrow             A  matches_go      runs 30/30  line 28: OWNED_GUARD
+  S09_transfer_guarded_rollback      A  matches_go      runs 15/15  line 19: CELL_CLOSURE_GUARD; line 49: OWNED_GUARD
+  S10_sum_rows_helper                A  matches_go      runs 15/15  line 20: OWNED_GUARD; line 37: TX_GUARD; line 64: OWNED_GUARD
+  S11_begin_with_lock_helper         A  matches_go      runs 15/15  line 32: TX_GUARD; line 54: OWNED_GUARD
+  S12_return_without_rollback        C  review          runs 0/0  
+  S13_commit_partial_on_error        A  matches_go      runs 15/15  line 19: TX_GUARD; line 46: OWNED_GUARD
+  S14_audit_after_commit             C  review          runs 0/0  
+  S15_batch_loop_per_tx              A  matches_go      runs 15/15  line 19: TX_GUARD; line 53: OWNED_GUARD
+  S16_explicit_rollback_branches     A  matches_go      runs 15/15  line 46: OWNED_GUARD
+  S17_counter_and_log                A  differs         runs 1/28  struct Tracker: MUTEX_INNER (Mutex<TrackerInner>); line 25: SCOPE_GUARD (deferred unlock); line 32: SCOPE_GUARD (deferred unlock); line 33: RUSTYGO_BRIDGE (builtin append); line 43: THREAD_SCOPE (WaitGroup fork/join); line 49: RUSTYGO_BRIDGE (fmt.Sprintf)
+      DIFF mode=- inject=-: go={'rc': 0, 'out': 'hits 12\nseen 12 w0-0 w3-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=- inject=begin:1: go={'rc': 0, 'out': 'hits 12\nseen 12 w0-0 w3-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=- inject=begin:2: go={'rc': 0, 'out': 'hits 12\nseen 12 w0-0 w3-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=- inject=begin:3: go={'rc': 0, 'out': 'hits 12\nseen 12 w0-0 w3-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=- inject=exec:1: go={'rc': 0, 'out': 'hits 12\nseen 12 w0-0 w3-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=- inject=exec:2: go={'rc': 0, 'out': 'hits 12\nseen 12 w0-0 w3-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=- inject=exec:3: go={'rc': 0, 'out': 'hits 12\nseen 12 w0-0 w3-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=- inject=commit:1: go={'rc': 0, 'out': 'hits 12\nseen 12 w0-0 w3-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=- inject=commit:2: go={'rc': 0, 'out': 'hits 12\nseen 12 w0-0 w3-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=- inject=commit:3: go={'rc': 0, 'out': 'hits 12\nseen 12 w0-0 w3-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=- inject=rollback:1: go={'rc': 0, 'out': 'hits 12\nseen 12 w0-0 w3-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=- inject=rollback:2: go={'rc': 0, 'out': 'hits 12\nseen 12 w0-0 w3-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=- inject=rollback:3: go={'rc': 0, 'out': 'hits 12\nseen 12 w0-0 w3-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=wide inject=-: go={'rc': 0, 'out': 'hits 24\nseen 24 w0-0 w7-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=wide inject=begin:1: go={'rc': 0, 'out': 'hits 24\nseen 24 w0-0 w7-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=wide inject=begin:2: go={'rc': 0, 'out': 'hits 24\nseen 24 w0-0 w7-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=wide inject=begin:3: go={'rc': 0, 'out': 'hits 24\nseen 24 w0-0 w7-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=wide inject=exec:1: go={'rc': 0, 'out': 'hits 24\nseen 24 w0-0 w7-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=wide inject=exec:2: go={'rc': 0, 'out': 'hits 24\nseen 24 w0-0 w7-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=wide inject=exec:3: go={'rc': 0, 'out': 'hits 24\nseen 24 w0-0 w7-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=wide inject=commit:1: go={'rc': 0, 'out': 'hits 24\nseen 24 w0-0 w7-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=wide inject=commit:2: go={'rc': 0, 'out': 'hits 24\nseen 24 w0-0 w7-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=wide inject=commit:3: go={'rc': 0, 'out': 'hits 24\nseen 24 w0-0 w7-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=wide inject=rollback:1: go={'rc': 0, 'out': 'hits 24\nseen 24 w0-0 w7-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=wide inject=rollback:2: go={'rc': 0, 'out': 'hits 24\nseen 24 w0-0 w7-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=wide inject=rollback:3: go={'rc': 0, 'out': 'hits 24\nseen 24 w0-0 w7-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF missing file: go={'rc': 0, 'out': 'hits 12\nseen 12 w0-0 w3-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+  S18_rwmutex_config_readers         A  compile_failed  runs 0/0  struct Config: MUTEX_INNER (RwLock<ConfigInner>); line 24: SCOPE_GUARD (deferred unlock); line 31: SCOPE_GUARD (deferred unlock); line 39: THREAD_SCOPE (WaitGroup fork/join); line 45: RUSTYGO_BRIDGE (fmt.Sprintf)
+      error[E0596]: cannot borrow `consistent` as mutable, as it is not declared as mutable
+        --> src/main.rs:70:1
+         |
+      70 | consistent[(r.clone()) as usize] = ok.clone();
+         | ^^^^^^^^^^ cannot borrow as mutable
+         |
+      help: consider changing this to be mutable
+         |
+      53 | let mut consistent = consistent.clone();
+         |     +++
+      
+      For more information about this error, try `rustc --explain E0596`.
+      error: could not compile `gen_s18_rwmutex_config_readers` (bin "prog") due to 1 previous error
+  S19_locked_helper                  B  matches_go      runs 15/15  struct Queue: MUTEX_INNER (Mutex<QueueInner>); pushLocked: LOCKED_HELPER (takes the guard); line 30: SCOPE_GUARD (deferred unlock); line 36: SCOPE_GUARD (deferred unlock); line 44: THREAD_SCOPE (WaitGroup fork/join)
+  S20_unlock_before_slow_work        C  review          runs 0/0  
+  S21_string_reads_unlocked          C  review          runs 0/0  
+  S22_ordered_account_locks          C  review          runs 0/0  
+  S23_begin_end_split_lock           C  review          runs 0/0  
+  S24_counter_under_rlock            C  review          runs 0/0  

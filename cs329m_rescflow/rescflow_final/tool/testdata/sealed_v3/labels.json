@@ -1,0 +1,2318 @@
+[
+  {
+    "id": "V01",
+    "name": "du",
+    "group": "file",
+    "file": "testdata/sealed_v3/V01_du/main.go",
+    "description": "Recursive disk-usage walk: opens the path, stats it, closes and returns early for a regular file, otherwise Readdir, explicit close (error checked), then recursion into subdirectories with an output callback that may report context cancellation.",
+    "source": {
+      "repo": "nyaosorg/nyagos",
+      "commit": "1444dca2ecdbe28c6461333579bc4e0978212751",
+      "file": "internal/commands/du.go",
+      "lines": "17-64",
+      "url": "https://github.com/nyaosorg/nyagos/blob/1444dca2ecdbe28c6461333579bc4e0978212751/internal/commands/du.go#L17-L64",
+      "function": "_du"
+    },
+    "adaptation_notes": "Kept _du verbatim apart from fmt.Println open/close events (closes go through a closeFile helper that prints); formatByHumanize is a small stand-in; cmdDiskUsed is reproduced with plain args instead of the nyagos Param type. main builds a small directory tree next to the input for the dir/summary/cancel modes and removes it.",
+    "expected_category": "C",
+    "justification": "If fd.Stat() fails after a successful os.Open, _du returns 0, err without closing fd: a descriptor leak on that path (the original bug is preserved). Every other path closes fd exactly once. The leaking path is not reachable with ordinary files, so it does not show up in the observed runs; a reviewer must still see it.",
+    "input_path": "testdata/sealed_v3/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "open testdata/sealed_v3/input.txt true",
+          "close testdata/sealed_v3/input.txt true",
+          "     4K testdata/sealed_v3/input.txt",
+          "code 0 err false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "missing",
+        "env": {},
+        "observed_stdout": [
+          "open testdata/sealed_v3/input.txt.missing false",
+          "testdata/sealed_v3/input.txt.missing: open testdata/sealed_v3/input.txt.missing: no such file or directory",
+          "code 0 err false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "dir",
+        "env": {},
+        "observed_stdout": [
+          "open testdata/sealed_v3/input.txt.du true",
+          "close testdata/sealed_v3/input.txt.du true",
+          "open testdata/sealed_v3/input.txt.du/sub true",
+          "close testdata/sealed_v3/input.txt.du/sub true",
+          "     4K testdata/sealed_v3/input.txt.du/sub",
+          "    16K testdata/sealed_v3/input.txt.du",
+          "code 0 err false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "summary",
+        "env": {},
+        "observed_stdout": [
+          "open testdata/sealed_v3/input.txt.du true",
+          "close testdata/sealed_v3/input.txt.du true",
+          "open testdata/sealed_v3/input.txt.du/sub true",
+          "close testdata/sealed_v3/input.txt.du/sub true",
+          "    16K testdata/sealed_v3/input.txt.du",
+          "code 0 err false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "cancel",
+        "env": {},
+        "observed_stdout": [
+          "open testdata/sealed_v3/input.txt.du true",
+          "close testdata/sealed_v3/input.txt.du true",
+          "open testdata/sealed_v3/input.txt.du/sub true",
+          "close testdata/sealed_v3/input.txt.du/sub true",
+          "     4K testdata/sealed_v3/input.txt.du/sub",
+          "testdata/sealed_v3/input.txt.du: context canceled",
+          "code 0 err true",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "go_vet": "clean"
+  },
+  {
+    "id": "V02",
+    "name": "sync_result_save",
+    "group": "file",
+    "file": "testdata/sealed_v3/V02_sync_result_save/main.go",
+    "description": "Append one JSON line to a sync-result log: MkdirAll the parent, OpenFile with O_APPEND|O_CREATE, deferred closure closes and logs a close error, returns the Write error.",
+    "source": {
+      "repo": "liweiyi88/onedump",
+      "commit": "8665040f68ffb141a1f5030235eb2c025b87e090",
+      "file": "binlog/syncer.go",
+      "lines": "49-82",
+      "url": "https://github.com/liweiyi88/onedump/blob/8665040f68ffb141a1f5030235eb2c025b87e090/binlog/syncer.go#L49-L82",
+      "function": "syncResult.save"
+    },
+    "adaptation_notes": "slog.Error replaced by fmt.Println; time.Now().UTC() in newSyncResult replaced by a fixed time; the default result file name is changed to an rf-specific name in the input's directory. main calls save twice and prints the log, then removes it.",
+    "expected_category": "A",
+    "justification": "One file, opened once, closed exactly once by the deferred closure on every path after a successful open; every early return happens before the open. The close error is only logged, as in the original.",
+    "input_path": "testdata/sealed_v3/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "open rf-v02-binlog-sync.log true",
+          "close rf-v02-binlog-sync.log true",
+          "save 0 err false",
+          "open rf-v02-binlog-sync.log true",
+          "close rf-v02-binlog-sync.log true",
+          "save 1 err false",
+          "logged {\"finished_at\":\"2026-01-02T03:04:05Z\",\"files\":[\"binlog.000002\",\"binlog.000001\"],\"ok\":true,\"error\":\"\"}",
+          "logged {\"finished_at\":\"2026-01-02T03:04:05Z\",\"files\":[\"binlog.000002\",\"binlog.000001\"],\"ok\":true,\"error\":\"\"}",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "logfile",
+        "env": {},
+        "observed_stdout": [
+          "open custom.log true",
+          "close custom.log true",
+          "save 0 err false",
+          "open custom.log true",
+          "close custom.log true",
+          "save 1 err false",
+          "logged {\"finished_at\":\"2026-01-02T03:04:05Z\",\"files\":[\"binlog.000002\",\"binlog.000001\"],\"ok\":true,\"error\":\"\"}",
+          "logged {\"finished_at\":\"2026-01-02T03:04:05Z\",\"files\":[\"binlog.000002\",\"binlog.000001\"],\"ok\":true,\"error\":\"\"}",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "baddir",
+        "env": {},
+        "observed_stdout": [
+          "save 0 err true",
+          "fail to create result log directory, error: mkdir testdata/sealed_v3/input.txt: not a directory",
+          "save 1 err true",
+          "fail to create result log directory, error: mkdir testdata/sealed_v3/input.txt: not a directory",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "failed",
+        "env": {},
+        "observed_stdout": [
+          "open rf-v02-binlog-sync.log true",
+          "close rf-v02-binlog-sync.log true",
+          "save 0 err false",
+          "open rf-v02-binlog-sync.log true",
+          "close rf-v02-binlog-sync.log true",
+          "save 1 err false",
+          "logged {\"finished_at\":\"2026-01-02T03:04:05Z\",\"files\":[\"binlog.000002\",\"binlog.000001\"],\"ok\":false,\"error\":\"upload interrupted\"}",
+          "logged {\"finished_at\":\"2026-01-02T03:04:05Z\",\"files\":[\"binlog.000002\",\"binlog.000001\"],\"ok\":false,\"error\":\"upload interrupted\"}",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "go_vet": "clean"
+  },
+  {
+    "id": "V03",
+    "name": "is_likely_binary",
+    "group": "file",
+    "file": "testdata/sealed_v3/V03_is_likely_binary/main.go",
+    "description": "Sniff the first 8000 bytes for a NUL byte; the file is closed by a deferred closure; open failure returns false before the defer.",
+    "source": {
+      "repo": "clawbench-dev/clawbench",
+      "commit": "ea78ced326df2d607f7a3853b873d048a1e5084c",
+      "file": "internal/agentcore/tools/read.go",
+      "lines": "219-232",
+      "url": "https://github.com/clawbench-dev/clawbench/blob/ea78ced326df2d607f7a3853b873d048a1e5084c/internal/agentcore/tools/read.go#L219-L232",
+      "function": "isLikelyBinary"
+    },
+    "adaptation_notes": "Function body unchanged except for open/close prints. imageMediaType is copied from the same file and a small classify caller added.",
+    "expected_category": "A",
+    "justification": "Single file, deferred close registered immediately after a successful open, every return after it runs the close exactly once.",
+    "input_path": "testdata/sealed_v3/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "open input.txt true",
+          "close input.txt true",
+          "kind text",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "binary",
+        "env": {},
+        "observed_stdout": [
+          "open input.txt.bin true",
+          "close input.txt.bin true",
+          "kind binary",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "empty",
+        "env": {},
+        "observed_stdout": [
+          "open input.txt.empty true",
+          "close input.txt.empty true",
+          "kind text",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "missing",
+        "env": {},
+        "observed_stdout": [
+          "open input.txt.missing false",
+          "kind text",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "image",
+        "env": {},
+        "observed_stdout": [
+          "kind image image/png",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "go_vet": "clean"
+  },
+  {
+    "id": "V04",
+    "name": "spool_archive",
+    "group": "file",
+    "file": "testdata/sealed_v3/V04_spool_archive/main.go",
+    "description": "Spool a reader into a CreateTemp file: named results, a deferred closure that removes the temp file when err != nil, explicit close whose error is folded into err.",
+    "source": {
+      "repo": "skyelan1999/aide",
+      "commit": "540cabd6d0a0e689e2fd1bd71ed39edffc7a0681",
+      "file": "internal/server/archive_io.go",
+      "lines": "31-50",
+      "url": "https://github.com/skyelan1999/aide/blob/540cabd6d0a0e689e2fd1bd71ed39edffc7a0681/internal/server/archive_io.go#L31-L50",
+      "function": "spoolArchiveReaderContext"
+    },
+    "adaptation_notes": "Logic unchanged; the close statement is split into two lines so the close can be printed, and the remove in the defer prints whether it succeeded. Temp directory is a folder next to the input instead of an arbitrary dir.",
+    "expected_category": "C",
+    "justification": "The descriptor is closed exactly once, but the cleanup of the temp file is broken: the error returns are `return \"\", 0, err`, which assign name = \"\" before the deferred closure runs, so os.Remove(name) removes \"\" and the payload file is left on disk (observed in mode cancel: 'remove payload false', 'left in spool dir 1'). The intended remove-on-error never happens; the original bug is preserved.",
+    "input_path": "testdata/sealed_v3/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "create payload true",
+          "close payload true",
+          "spooled 62 err false named true",
+          "readback true 4 lines",
+          "left in spool dir 1",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "cancel",
+        "env": {},
+        "observed_stdout": [
+          "create payload true",
+          "close payload true",
+          "remove payload false",
+          "spooled 0 err true named false",
+          "left in spool dir 1",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "baddir",
+        "env": {},
+        "observed_stdout": [
+          "create payload false",
+          "spooled 0 err true named false",
+          "left in spool dir 0",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "go_vet": "clean"
+  },
+  {
+    "id": "V05",
+    "name": "parse_proc_net",
+    "group": "file",
+    "file": "testdata/sealed_v3/V05_parse_proc_net/main.go",
+    "description": "Parse a /proc/net/{tcp,udp6}-style table: os.Open, deferred errutil.Close, bufio.Scanner loop with hex address/state parsing, returns connections and scanner.Err().",
+    "source": {
+      "repo": "karol-broda/snitch",
+      "commit": "9b1d21d134f02eda61edd0fc1512cac05fd71a69",
+      "file": "internal/collector/collector_linux.go",
+      "lines": "317-389",
+      "url": "https://github.com/karol-broda/snitch/blob/9b1d21d134f02eda61edd0fc1512cac05fd71a69/internal/collector/collector_linux.go#L317-L389",
+      "function": "parseProcNet"
+    },
+    "adaptation_notes": "Body unchanged except TS: time.Now() removed from Connection for determinism. parseState and parseHexAddr copied verbatim; errutil.Close, simplifyIPv6 and guessNetworkInterface are small stand-ins. The table is written next to the input instead of reading /proc.",
+    "expected_category": "A",
+    "justification": "One file, closed by a defer registered right after a successful open; all returns follow the defer.",
+    "input_path": "testdata/sealed_v3/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "open input.txt.net true",
+          "close input.txt.net true",
+          "parsed 2 err false",
+          "tcp IPv4 LISTEN 127.0.0.1:3306 -> *:0 inode=4242 pid=10 proc=\"redis\" user=\"app\" if=\"lo\"",
+          "tcp IPv4 ESTABLISHED 10.0.2.15:53940 -> 192.168.1.46:443 inode=5151 pid=0 proc=\"\" user=\"\" if=\"eth0\"",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "udp6",
+        "env": {},
+        "observed_stdout": [
+          "open input.txt.net true",
+          "close input.txt.net true",
+          "parsed 2 err false",
+          "udp6 IPv6 LISTEN *:53 -> *:0 inode=7777 pid=20 proc=\"dnsd\" user=\"dns\" if=\"\"",
+          "udp6 IPv6 ESTABLISHED 0:0:0:0:0:0:0:1:8080 -> 0:0:0:0:0:0:0:1:40960 inode=8888 pid=0 proc=\"\" user=\"\" if=\"lo\"",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "missing",
+        "env": {},
+        "observed_stdout": [
+          "open input.txt.net.missing false",
+          "parsed 0 err true",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "go_vet": "clean"
+  },
+  {
+    "id": "V06",
+    "name": "plan9_tty",
+    "group": "file",
+    "file": "testdata/sealed_v3/V06_plan9_tty/main.go",
+    "description": "Open /dev/cons and /dev/consctl (closing cons if consctl fails), best-effort open of /dev/wctl (may be nil), and hand all three files to a returned p9Tty whose Close closes them (wctl only if non-nil) and is idempotent via an atomic flag.",
+    "source": {
+      "repo": "gdamore/tcell",
+      "commit": "0964224ffab48c791b257e53c122399fd373df45",
+      "file": "tty/tty_plan9.go",
+      "lines": "77-97",
+      "url": "https://github.com/gdamore/tcell/blob/0964224ffab48c791b257e53c122399fd373df45/tty/tty_plan9.go#L77-L97",
+      "function": "newPlan9TTY"
+    },
+    "adaptation_notes": "Device paths are files in a folder next to the input; the ignored wctl error is named only to print it; p9Tty.Close copied (minus the resize watcher). The Tty interface return is replaced by *p9Tty.",
+    "expected_category": "B",
+    "justification": "Correct, but ownership of up to three files leaves the constructor inside a struct, one of them optional (nil when /dev/wctl is missing), and release happens in a separate idempotent Close method. A human must check that the struct owns the files and that the wctl nil case is handled.",
+    "input_path": "testdata/sealed_v3/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "open cons true",
+          "open consctl true",
+          "open wctl true",
+          "tty err false",
+          "has wctl true",
+          "write cons true",
+          "close cons true",
+          "close consctl true",
+          "close wctl true",
+          "close1 true",
+          "close2 true",
+          "consctl rawoff",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "nowctl",
+        "env": {},
+        "observed_stdout": [
+          "open cons true",
+          "open consctl true",
+          "open wctl false",
+          "tty err false",
+          "has wctl false",
+          "write cons true",
+          "close cons true",
+          "close consctl true",
+          "close1 true",
+          "close2 true",
+          "consctl rawoff",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "noconsctl",
+        "env": {},
+        "observed_stdout": [
+          "open cons true",
+          "open consctl false",
+          "close cons true",
+          "tty err true",
+          "true",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "nocons",
+        "env": {},
+        "observed_stdout": [
+          "open cons false",
+          "tty err true",
+          "true",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "go_vet": "clean"
+  },
+  {
+    "id": "V07",
+    "name": "save_archive_manifest",
+    "group": "file",
+    "file": "testdata/sealed_v3/V07_save_archive_manifest/main.go",
+    "description": "Write '<sha> <size>' to a CreateTemp part file, close it explicitly on the write-error path and the success path, then rename into place; a defer removes the temp name (a no-op after a successful rename).",
+    "source": {
+      "repo": "sorry510/go_binance_futures",
+      "commit": "b368cdd6a0bed45c3c50b5352beaad27353ee72f",
+      "file": "service/historicalmarket/archive_cache.go",
+      "lines": "106-121",
+      "url": "https://github.com/sorry510/go_binance_futures/blob/b368cdd6a0bed45c3c50b5352beaad27353ee72f/service/historicalmarket/archive_cache.go#L106-L121",
+      "function": "PublicDataClient.saveArchiveManifest"
+    },
+    "adaptation_notes": "Logic unchanged; close and remove print their outcome. cacheDir is a folder next to the input.",
+    "expected_category": "A",
+    "justification": "The file handle is closed exactly once on both paths after creation, the temp name is always removed or renamed. Nothing is leaked.",
+    "input_path": "testdata/sealed_v3/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "create part true",
+          "close part true",
+          "remove part existed false",
+          "save err false",
+          "manifest size 62 sha-match true",
+          "cache entries BTCUSDT-trades-2026-01.zip.sha256",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "badtarget",
+        "env": {},
+        "observed_stdout": [
+          "create part true",
+          "close part true",
+          "remove part existed true",
+          "save err true",
+          "cache entries ",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "nocache",
+        "env": {},
+        "observed_stdout": [
+          "create part false",
+          "save err true",
+          "cache entries ",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "go_vet": "clean"
+  },
+  {
+    "id": "V08",
+    "name": "includefile_main",
+    "group": "file",
+    "file": "testdata/sealed_v3/V08_includefile_main/main.go",
+    "description": "Code generator: read the input, render it into Go source, gofmt it, os.Create the output and defer its Close, Write the bytes ignoring the error; log.Fatal on every failure.",
+    "source": {
+      "repo": "google/kf",
+      "commit": "187751e1c897756d59c3ace96b928874cda15534",
+      "file": "pkg/kf/internal/tools/includefile/includefile.go",
+      "lines": "32-69",
+      "url": "https://github.com/google/kf/blob/187751e1c897756d59c3ace96b928874cda15534/pkg/kf/internal/tools/includefile/includefile.go#L32-L69",
+      "function": "main"
+    },
+    "adaptation_notes": "The original main becomes generate(pkg, variable, file) (flags become parameters) and the includefile.Params renderer is a text/template stand-in. The output is created next to the input; main prints and removes it. log writes to stdout without timestamps.",
+    "expected_category": "A",
+    "justification": "The output file is closed exactly once by the defer; the only log.Fatal that runs after os.Create is on Create failure, before the defer exists. Ignoring the Write/Close errors loses errors but not the resource.",
+    "input_path": "testdata/sealed_v3/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "create output true",
+          "close output true",
+          "read output true",
+          "| // Code generated by includefile. DO NOT EDIT.",
+          "| // Source: input.txt",
+          "| package manifests",
+          "| ",
+          "| const Banner = \"alpha line one\\nbeta line two\\ngamma line three\\ndelta line four\\n\"",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "missing",
+        "env": {},
+        "observed_stdout": [
+          "could not read contents open testdata/sealed_v3/input.txt.missing: no such file or directory"
+        ],
+        "observed_exit": 1
+      },
+      {
+        "mode": "badvar",
+        "env": {},
+        "observed_stdout": [
+          "4:7: expected 'IDENT', found 1"
+        ],
+        "observed_exit": 1
+      },
+      {
+        "mode": "nopkg",
+        "env": {},
+        "observed_stdout": [
+          "package must be set"
+        ],
+        "observed_exit": 1
+      },
+      {
+        "mode": "badout",
+        "env": {},
+        "observed_stdout": [
+          "create output false",
+          "open testdata/sealed_v3/no-such-dir/zz_generated.include.banner.go: no such file or directory"
+        ],
+        "observed_exit": 1
+      }
+    ],
+    "go_vet": "clean"
+  },
+  {
+    "id": "V09",
+    "name": "load_evidence_lines",
+    "group": "file",
+    "file": "testdata/sealed_v3/V09_load_evidence_lines/main.go",
+    "description": "Read up to maxLines lines from a file with bufio.Scanner; empty path and open failure return placeholder lines; deferred close.",
+    "source": {
+      "repo": "youki992/VscanPlus",
+      "commit": "714a0e276a538a22c1a6215c71458a8b59a920ef",
+      "file": "pkg/aiassist/kimi.go",
+      "lines": "134-156",
+      "url": "https://github.com/youki992/VscanPlus/blob/714a0e276a538a22c1a6215c71458a8b59a920ef/pkg/aiassist/kimi.go#L134-L156",
+      "function": "loadEvidenceLines"
+    },
+    "adaptation_notes": "Unchanged apart from open/close prints and using the base name in the placeholder message; a small buildPrompt caller prints the result.",
+    "expected_category": "A",
+    "justification": "Single file with a deferred close right after a successful open; all returns after it close exactly once.",
+    "input_path": "testdata/sealed_v3/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "open input.txt true",
+          "close input.txt true",
+          "Evidence:",
+          "1. alpha line one",
+          "2. beta line two",
+          "3. gamma line three",
+          "4. delta line four",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "limit",
+        "env": {},
+        "observed_stdout": [
+          "open input.txt true",
+          "close input.txt true",
+          "Evidence:",
+          "1. alpha line one",
+          "2. beta line two",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "missing",
+        "env": {},
+        "observed_stdout": [
+          "open input.txt.missing false",
+          "Evidence:",
+          "1. (cannot read input.txt.missing: open testdata/sealed_v3/input.txt.missing: no such file or directory)",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "nopath",
+        "env": {},
+        "observed_stdout": [
+          "Evidence:",
+          "1. (no output file configured)",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "empty",
+        "env": {},
+        "observed_stdout": [
+          "open input.txt.empty true",
+          "close input.txt.empty true",
+          "Evidence:",
+          "1. (output file has no lines yet)",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "go_vet": "clean"
+  },
+  {
+    "id": "V10",
+    "name": "write_chunk",
+    "group": "file",
+    "file": "testdata/sealed_v3/V10_write_chunk/main.go",
+    "description": "Open the upload's binary file for append, io.Copy the chunk, update the offset, close explicitly on the copy-error path and return file.Close() on success (deliberately no defer).",
+    "source": {
+      "repo": "tus/tusd",
+      "commit": "209b90d186d36d0935ee14ca1fc02b296d07a44c",
+      "file": "pkg/filestore/filestore.go",
+      "lines": "301-317",
+      "url": "https://github.com/tus/tusd/blob/209b90d186d36d0935ee14ca1fc02b296d07a44c/pkg/filestore/filestore.go#L301-L317",
+      "function": "fileUpload.WriteChunk"
+    },
+    "adaptation_notes": "Unchanged except that the final `return n, file.Close()` is split into two lines to print the close. FileInfo is a stand-in; a failing reader simulates a dropped connection.",
+    "expected_category": "A",
+    "justification": "Every path after a successful open closes the file exactly once, explicitly; close error is returned on the success path.",
+    "input_path": "testdata/sealed_v3/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "open bin true",
+          "close bin true",
+          "chunk 0 n 12 err false offset 12",
+          "open bin true",
+          "close bin true",
+          "chunk 1 n 13 err false offset 25",
+          "stored true first-chunk;second-chunk;",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "readerr",
+        "env": {},
+        "observed_stdout": [
+          "open bin true",
+          "close bin true",
+          "chunk 0 n 12 err false offset 12",
+          "open bin true",
+          "close bin true",
+          "chunk 1 n 7 err true offset 19",
+          "stored true first-chunk;partial",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "missing",
+        "env": {},
+        "observed_stdout": [
+          "open bin false",
+          "chunk 0 n 0 err true offset 0",
+          "open bin false",
+          "chunk 1 n 0 err true offset 0",
+          "stored false ",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "go_vet": "clean"
+  },
+  {
+    "id": "V11",
+    "name": "server_transaction",
+    "group": "db",
+    "file": "testdata/sealed_v3/V11_server_transaction/main.go",
+    "description": "Test helper that swaps the server's DB handle for a transaction (s.db = s.db.Begin()) and returns a closure that rolls it back, restores the original handle and panics on a rollback error.",
+    "source": {
+      "repo": "go-goyave/goyave",
+      "commit": "68d71ce150c24a3a0610d5c2b113538e375c3121",
+      "file": "server.go",
+      "lines": "366-379",
+      "url": "https://github.com/go-goyave/goyave/blob/68d71ce150c24a3a0610d5c2b113538e375c3121/server.go#L366-L379",
+      "function": "Server.Transaction"
+    },
+    "adaptation_notes": "*gorm.DB is replaced by a small gormDB stand-in over database/sql keeping GORM semantics: Begin returns a handle with Error set on failure, Exec short-circuits on a prior Error, Rollback on a handle without a transaction yields an invalid-transaction error. goyave's errors.NewSkip is replaced by errors.New. A test-like caller defers the returned closure.",
+    "expected_category": "B",
+    "justification": "Correct when used as intended, but the transaction is owned by a returned closure stored across the server's mutable db field (not concurrency-safe by its own comment); release depends on the caller invoking the closure exactly once, and on Begin failure the closure panics instead of rolling back. A human must check the hand-off.",
+    "input_path": "testdata/sealed_v3/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "[db] begin T1",
+          "in transaction true",
+          "[db] exec: INSERT INTO users (name) VALUES (?) [alice]",
+          "insert err false",
+          "[db] exec: UPDATE users SET name = ? WHERE id = ? [bob, 1]",
+          "update err false",
+          "[db] rollback T1",
+          "restored true",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "nodb",
+        "env": {},
+        "observed_stdout": [],
+        "observed_exit": 2
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "begin:1"
+        },
+        "observed_stdout": [
+          "[db] begin failed",
+          "in transaction false",
+          "insert err true",
+          "update err true"
+        ],
+        "observed_exit": 2
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "exec:1"
+        },
+        "observed_stdout": [
+          "[db] begin T1",
+          "in transaction true",
+          "[db] exec failed: INSERT INTO users (name) VALUES (?)",
+          "insert err true",
+          "[db] exec: UPDATE users SET name = ? WHERE id = ? [bob, 1]",
+          "update err false",
+          "[db] rollback T1",
+          "restored true",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "rollback:1"
+        },
+        "observed_stdout": [
+          "[db] begin T1",
+          "in transaction true",
+          "[db] exec: INSERT INTO users (name) VALUES (?) [alice]",
+          "insert err false",
+          "[db] exec: UPDATE users SET name = ? WHERE id = ? [bob, 1]",
+          "update err false",
+          "[db] rollback T1 failed"
+        ],
+        "observed_exit": 2
+      }
+    ],
+    "go_vet": "clean"
+  },
+  {
+    "id": "V12",
+    "name": "list_tasks_from_db",
+    "group": "db",
+    "file": "testdata/sealed_v3/V12_list_tasks_from_db/main.go",
+    "description": "Query recent scheduled tasks, defer rows.Close, scan 14 columns per row (skipping rows that fail to scan), parse timestamps; falls back to the in-memory list when db is nil or the query fails.",
+    "source": {
+      "repo": "wgpsec/redc",
+      "commit": "f1766ece33f02eec212d949fda72430f5a1f49d0",
+      "file": "mod/scheduler.go",
+      "lines": "561-612",
+      "url": "https://github.com/wgpsec/redc/blob/f1766ece33f02eec212d949fda72430f5a1f49d0/mod/scheduler.go#L561-L612",
+      "function": "TaskScheduler.ListAllTasksFromDB"
+    },
+    "adaptation_notes": "fakedb returns a single int64 column (values 1 and 2) per query, so the multi-column Scan is replaced by a one-column Scan whose value selects a row from an in-file fixture table holding the real column values; mode 'badscan' scans into two destinations to force the Scan-error path. time.Now() is replaced by a fixed time; ListTasks (in-memory, RLock + defer RUnlock) is a stand-in sorted by schedule.",
+    "expected_category": "A",
+    "justification": "One result set, closed by a defer right after the query error check; the scan error path continues inside the loop. Nothing else is acquired on the database path.",
+    "input_path": "testdata/sealed_v3/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "[db] query: SELECT id, case_id, case_name, action, scheduled_at, created_at, status, error, COALESCE(repeat_type, 'once'), COALESCE(repeat_interval, 0), completed_at, COALESCE(ssh_command, ''), COALESCE(task_result, ''), COALESCE(notify_enabled, 0) FROM scheduled_tasks WHERE created_at > ? OR status = 'pending' ORDER BY scheduled_at DESC [2026-03-03T12:00:00Z]",
+          "[db] rows closed",
+          "tasks 2",
+          "t-1 pending once 0 2026-03-11T08:00:00Z err= completed=false notify=true",
+          "t-2 failed daily 86400 2026-03-08T08:00:00Z err=ssh timeout completed=true notify=false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "nodb",
+        "env": {},
+        "observed_stdout": [
+          "tasks 2",
+          "mem-1 pending once 0 2026-03-10T13:00:00Z err= completed=false notify=false",
+          "mem-2 done once 0 2026-03-10T11:00:00Z err= completed=false notify=false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "badscan",
+        "env": {},
+        "observed_stdout": [
+          "[db] query: SELECT id, case_id, case_name, action, scheduled_at, created_at, status, error, COALESCE(repeat_type, 'once'), COALESCE(repeat_interval, 0), completed_at, COALESCE(ssh_command, ''), COALESCE(task_result, ''), COALESCE(notify_enabled, 0) FROM scheduled_tasks WHERE created_at > ? OR status = 'pending' ORDER BY scheduled_at DESC [2026-03-03T12:00:00Z]",
+          "[db] rows closed",
+          "tasks 0",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "query:1"
+        },
+        "observed_stdout": [
+          "[db] query failed: SELECT id, case_id, case_name, action, scheduled_at, created_at, status, error, COALESCE(repeat_type, 'once'), COALESCE(repeat_interval, 0), completed_at, COALESCE(ssh_command, ''), COALESCE(task_result, ''), COALESCE(notify_enabled, 0) FROM scheduled_tasks WHERE created_at > ? OR status = 'pending' ORDER BY scheduled_at DESC",
+          "tasks 2",
+          "mem-1 pending once 0 2026-03-10T13:00:00Z err= completed=false notify=false",
+          "mem-2 done once 0 2026-03-10T11:00:00Z err= completed=false notify=false",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "go_vet": "clean"
+  },
+  {
+    "id": "V13",
+    "name": "albums_without_images",
+    "group": "db",
+    "file": "testdata/sealed_v3/V13_albums_without_images/main.go",
+    "description": "Query albums, explicitly close the rows on a Scan error and after the loop (close error returned), check rows.Err, then call artistsForRelease (its own query with defer Close) per album; finally returns rows.Err() on the already-closed rows.",
+    "source": {
+      "repo": "gabehf/Koito",
+      "commit": "a23513a667536d6cbe994cdca75ea40ef1383fe6",
+      "file": "internal/db/sqlite/album.go",
+      "lines": "509-552",
+      "url": "https://github.com/gabehf/Koito/blob/a23513a667536d6cbe994cdca75ea40ef1383fe6/internal/db/sqlite/album.go#L509-L552",
+      "function": "Sqlite.AlbumsWithoutImages"
+    },
+    "adaptation_notes": "fakedb returns a single int64 column (values 1 and 2) per query, so the multi-column Scan is replaced by a one-column Scan whose value selects a row from an in-file fixture table holding the real column values; mode 'badscan' scans into two destinations to force the Scan-error path. models.Album, parseNullableUUID, catalog.BuildImageList and artistsForRelease are stand-ins.",
+    "expected_category": "A",
+    "justification": "The first result set is closed explicitly on the scan-error path and after the loop (database/sql also auto-closes at end of iteration; the second Close is idempotent); the helper's rows are closed by defer. Every result set is released on every path.",
+    "input_path": "testdata/sealed_v3/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "[db] query: SELECT id, musicbrainz_id, image, image_source, various_artists, title FROM releases_with_title WHERE image IS NULL AND id > ? ORDER BY id ASC LIMIT 20 [0]",
+          "[db] rows closed",
+          "[db] query: SELECT a.name FROM artist_releases ar JOIN artists a ON a.id = ar.artist_id WHERE ar.release_id = ? [1]",
+          "[db] rows closed",
+          "[db] query: SELECT a.name FROM artist_releases ar JOIN artists a ON a.id = ar.artist_id WHERE ar.release_id = ? [2]",
+          "[db] rows closed",
+          "albums 2 err false",
+          "1 Blue Train 3f2a-01 false artist-1-1+artist-1-2 0",
+          "2 Jazz Classics <nil> true artist-2-1+artist-2-2 0",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "badscan",
+        "env": {},
+        "observed_stdout": [
+          "[db] query: SELECT id, musicbrainz_id, image, image_source, various_artists, title FROM releases_with_title WHERE image IS NULL AND id > ? ORDER BY id ASC LIMIT 20 [0]",
+          "[db] rows closed",
+          "albums 0 err true",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "query:1"
+        },
+        "observed_stdout": [
+          "[db] query failed: SELECT id, musicbrainz_id, image, image_source, various_artists, title FROM releases_with_title WHERE image IS NULL AND id > ? ORDER BY id ASC LIMIT 20",
+          "albums 0 err true",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "query:2"
+        },
+        "observed_stdout": [
+          "[db] query: SELECT id, musicbrainz_id, image, image_source, various_artists, title FROM releases_with_title WHERE image IS NULL AND id > ? ORDER BY id ASC LIMIT 20 [0]",
+          "[db] rows closed",
+          "[db] query failed: SELECT a.name FROM artist_releases ar JOIN artists a ON a.id = ar.artist_id WHERE ar.release_id = ?",
+          "albums 0 err true",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "query:3"
+        },
+        "observed_stdout": [
+          "[db] query: SELECT id, musicbrainz_id, image, image_source, various_artists, title FROM releases_with_title WHERE image IS NULL AND id > ? ORDER BY id ASC LIMIT 20 [0]",
+          "[db] rows closed",
+          "[db] query: SELECT a.name FROM artist_releases ar JOIN artists a ON a.id = ar.artist_id WHERE ar.release_id = ? [1]",
+          "[db] rows closed",
+          "[db] query failed: SELECT a.name FROM artist_releases ar JOIN artists a ON a.id = ar.artist_id WHERE ar.release_id = ?",
+          "albums 0 err true",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "go_vet": "clean"
+  },
+  {
+    "id": "V14",
+    "name": "list_config_by_prefix",
+    "group": "db",
+    "file": "testdata/sealed_v3/V14_list_config_by_prefix/main.go",
+    "description": "Query key/value pairs by prefix, defer rows.Close, scan into a map, return rows.Err().",
+    "source": {
+      "repo": "openilink/openilink-hub",
+      "commit": "1df2ebebb69a5099e94b3f254f069aca5e272eed",
+      "file": "internal/store/sqlite/config.go",
+      "lines": "29-44",
+      "url": "https://github.com/openilink/openilink-hub/blob/1df2ebebb69a5099e94b3f254f069aca5e272eed/internal/store/sqlite/config.go#L29-L44",
+      "function": "DB.ListConfigByPrefix"
+    },
+    "adaptation_notes": "fakedb returns a single int64 column (values 1 and 2) per query, so the multi-column Scan is replaced by a one-column Scan whose value selects a row from an in-file fixture table holding the real column values; mode 'badscan' scans into two destinations to force the Scan-error path. GetConfig (QueryRow) is included for the get mode; main sorts keys before printing.",
+    "expected_category": "A",
+    "justification": "Single result set closed by defer on every path after a successful query.",
+    "input_path": "testdata/sealed_v3/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "[db] query: SELECT key, value FROM system_config WHERE key LIKE ? [smtp.%]",
+          "[db] rows closed",
+          "list err false entries 2",
+          "smtp.host = mail.example.org",
+          "smtp.port = 587",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "get",
+        "env": {},
+        "observed_stdout": [
+          "[db] query: SELECT key, value FROM system_config WHERE key LIKE ? [smtp.%]",
+          "[db] rows closed",
+          "list err false entries 2",
+          "smtp.host = mail.example.org",
+          "smtp.port = 587",
+          "[db] query: SELECT value FROM system_config WHERE key = ? [smtp.host]",
+          "[db] rows closed",
+          "get mail.example.org false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "badscan",
+        "env": {},
+        "observed_stdout": [
+          "[db] query: SELECT key, value FROM system_config WHERE key LIKE ? [smtp.%]",
+          "[db] rows closed",
+          "list err true entries 0",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "query:1"
+        },
+        "observed_stdout": [
+          "[db] query failed: SELECT key, value FROM system_config WHERE key LIKE ?",
+          "list err true entries 0",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "get",
+        "env": {
+          "RF_FAKEDB_FAIL": "query:2"
+        },
+        "observed_stdout": [
+          "[db] query: SELECT key, value FROM system_config WHERE key LIKE ? [smtp.%]",
+          "[db] rows closed",
+          "list err false entries 2",
+          "smtp.host = mail.example.org",
+          "smtp.port = 587",
+          "[db] query failed: SELECT value FROM system_config WHERE key = ?",
+          "get  true",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "go_vet": "clean"
+  },
+  {
+    "id": "V15",
+    "name": "sqlite_order",
+    "group": "db",
+    "file": "testdata/sealed_v3/V15_sqlite_order/main.go",
+    "description": "Return an ORDER BY column list: early return for a rowid; otherwise query primary-key columns, closing the rows explicitly on a Scan error and after the loop; when there are no keys, run a second query only for its Columns() and close it immediately.",
+    "source": {
+      "repo": "wakatime/wakatime-cli",
+      "commit": "7ab26b5db6fe233fd7ead543bf70ffae2dd7c188",
+      "file": "pkg/ai/sqlite_cursor.go",
+      "lines": "315-365",
+      "url": "https://github.com/wakatime/wakatime-cli/blob/7ab26b5db6fe233fd7ead543bf70ffae2dd7c188/pkg/ai/sqlite_cursor.go#L315-L365",
+      "function": "genericAISQLiteOrder"
+    },
+    "adaptation_notes": "Unchanged except mode 'badscan' scans into two destinations to force the Scan-error path. fakedb always returns two rows, so the no-primary-key branch (second query) is not exercised by any run. aiSQLiteQuote is a stand-in.",
+    "expected_category": "A",
+    "justification": "Each result set is closed explicitly exactly once on every path (scan error, normal end, second query after Columns()). The second query is only reached when there are no keys, and that path also closes.",
+    "input_path": "testdata/sealed_v3/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "[db] query: SELECT name FROM pragma_table_info(?) WHERE pk > 0 ORDER BY pk [chat \"messages\"]",
+          "[db] rows closed",
+          "order \"1\", \"2\"",
+          "keys 1,2 2",
+          "err false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "rowid",
+        "env": {},
+        "observed_stdout": [
+          "order rowid",
+          "keys  0",
+          "err false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "badscan",
+        "env": {},
+        "observed_stdout": [
+          "[db] query: SELECT name FROM pragma_table_info(?) WHERE pk > 0 ORDER BY pk [chat \"messages\"]",
+          "[db] rows closed",
+          "order ",
+          "keys  0",
+          "err true",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "query:1"
+        },
+        "observed_stdout": [
+          "[db] query failed: SELECT name FROM pragma_table_info(?) WHERE pk > 0 ORDER BY pk",
+          "order ",
+          "keys  0",
+          "err true",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "go_vet": "clean"
+  },
+  {
+    "id": "V16",
+    "name": "integration_save",
+    "group": "db",
+    "file": "testdata/sealed_v3/V16_integration_save/main.go",
+    "description": "Begin a transaction, defer Rollback, convert the value, check existence, update or insert, then return Commit().",
+    "source": {
+      "repo": "lucasdillmann/nginx-ignition",
+      "commit": "ef7bf848ac9f307099d43d6e9cdce229298f75f7",
+      "file": "internal/database/domain/integration/repository.go",
+      "lines": "111-147",
+      "url": "https://github.com/lucasdillmann/nginx-ignition/blob/ef7bf848ac9f307099d43d6e9cdce229298f75f7/internal/database/domain/integration/repository.go#L111-L147",
+      "function": "repository.Save"
+    },
+    "adaptation_notes": "The bun ORM transaction and its query builders are replaced by a stand-in wrapping *sql.Tx with exists/update/insert helpers (exists compares the first fakedb row, 1, to the ID, so ID 1 updates and ID 7 inserts). toModel is a small validator/JSON stand-in.",
+    "expected_category": "A",
+    "justification": "Single transaction: the deferred Rollback ends it on every error path and is a no-op after a successful Commit (database/sql returns ErrTxDone without reaching the driver, so no second [db] line).",
+    "input_path": "testdata/sealed_v3/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "[db] begin T1",
+          "[db] query: SELECT id FROM integrations WHERE id = ? [1]",
+          "[db] rows closed",
+          "[db] exec: UPDATE integrations SET driver = ?, enabled = ?, parameters = ? WHERE id = ? [TRUENAS, true, {\"url\":\"https://nas.local\"}, 1]",
+          "[db] commit T1",
+          "save err false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "new",
+        "env": {},
+        "observed_stdout": [
+          "[db] begin T1",
+          "[db] query: SELECT id FROM integrations WHERE id = ? [7]",
+          "[db] rows closed",
+          "[db] exec: INSERT INTO integrations (id, driver, enabled, parameters) VALUES (?, ?, ?, ?) [7, TRUENAS, true, {\"url\":\"https://nas.local\"}]",
+          "[db] commit T1",
+          "save err false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "invalid",
+        "env": {},
+        "observed_stdout": [
+          "[db] begin T1",
+          "[db] rollback T1",
+          "save err true",
+          "integration driver is required",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "begin:1"
+        },
+        "observed_stdout": [
+          "[db] begin failed",
+          "save err true",
+          "fakedb: begin failed",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "query:1"
+        },
+        "observed_stdout": [
+          "[db] begin T1",
+          "[db] query failed: SELECT id FROM integrations WHERE id = ?",
+          "[db] rollback T1",
+          "save err true",
+          "fakedb: query failed",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "exec:1"
+        },
+        "observed_stdout": [
+          "[db] begin T1",
+          "[db] query: SELECT id FROM integrations WHERE id = ? [1]",
+          "[db] rows closed",
+          "[db] exec failed: UPDATE integrations SET driver = ?, enabled = ?, parameters = ? WHERE id = ?",
+          "[db] rollback T1",
+          "save err true",
+          "fakedb: exec failed",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "commit:1"
+        },
+        "observed_stdout": [
+          "[db] begin T1",
+          "[db] query: SELECT id FROM integrations WHERE id = ? [1]",
+          "[db] rows closed",
+          "[db] exec: UPDATE integrations SET driver = ?, enabled = ?, parameters = ? WHERE id = ? [TRUENAS, true, {\"url\":\"https://nas.local\"}, 1]",
+          "[db] commit T1 failed",
+          "save err true",
+          "fakedb: commit failed",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "new",
+        "env": {
+          "RF_FAKEDB_FAIL": "exec:1"
+        },
+        "observed_stdout": [
+          "[db] begin T1",
+          "[db] query: SELECT id FROM integrations WHERE id = ? [7]",
+          "[db] rows closed",
+          "[db] exec failed: INSERT INTO integrations (id, driver, enabled, parameters) VALUES (?, ?, ?, ?)",
+          "[db] rollback T1",
+          "save err true",
+          "fakedb: exec failed",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "go_vet": "clean"
+  },
+  {
+    "id": "V17",
+    "name": "list_accounts",
+    "group": "db",
+    "file": "testdata/sealed_v3/V17_list_accounts/main.go",
+    "description": "Query accounts, defer rows.Close, scan ten columns per row (returning on a Scan error), derive flags, return rows.Err().",
+    "source": {
+      "repo": "vibe-coding-labs/JoyCode2Api",
+      "commit": "176ca9d4d7f98e46a5d979be4cd61b4bc0470b0f",
+      "file": "pkg/store/store.go",
+      "lines": "695-716",
+      "url": "https://github.com/vibe-coding-labs/JoyCode2Api/blob/176ca9d4d7f98e46a5d979be4cd61b4bc0470b0f/pkg/store/store.go#L695-L716",
+      "function": "Store.ListAccounts"
+    },
+    "adaptation_notes": "fakedb returns a single int64 column (values 1 and 2) per query, so the multi-column Scan is replaced by a one-column Scan whose value selects a row from an in-file fixture table holding the real column values; mode 'badscan' scans into two destinations to force the Scan-error path. slog replaced by fmt.Println.",
+    "expected_category": "A",
+    "justification": "Single result set closed by defer on every path after the query.",
+    "input_path": "testdata/sealed_v3/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "[db] query: SELECT user_id, nickname, remark, api_token, is_default, default_model, created_at, credential_valid, credential_refreshed_at, COALESCE(display_order, 0) FROM accounts ORDER BY display_order, created_at",
+          "[db] rows closed",
+          "accounts 2 err false",
+          "u-100 \"main\" default=true model=\"gpt-4o\" valid=true checked=\"2026-02-01 09:00:00\" order=1",
+          "u-200 \"backup\" default=false model=\"\" valid=false checked=\"\" order=2",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "badscan",
+        "env": {},
+        "observed_stdout": [
+          "[db] query: SELECT user_id, nickname, remark, api_token, is_default, default_model, created_at, credential_valid, credential_refreshed_at, COALESCE(display_order, 0) FROM accounts ORDER BY display_order, created_at",
+          "store: list accounts scan failed error true",
+          "[db] rows closed",
+          "accounts 0 err true",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "query:1"
+        },
+        "observed_stdout": [
+          "[db] query failed: SELECT user_id, nickname, remark, api_token, is_default, default_model, created_at, credential_valid, credential_refreshed_at, COALESCE(display_order, 0) FROM accounts ORDER BY display_order, created_at",
+          "store: list accounts query failed error fakedb: query failed",
+          "accounts 0 err true",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "go_vet": "clean"
+  },
+  {
+    "id": "V18",
+    "name": "telemetry_integrity",
+    "group": "db",
+    "file": "testdata/sealed_v3/V18_telemetry_integrity/main.go",
+    "description": "Run PRAGMA quick_check, defer rows.Close, return a corruption error on the first result that is not 'ok', and an error when no row was returned.",
+    "source": {
+      "repo": "AlchemillaHQ/Sylve",
+      "commit": "42f6c75e7518aaba2b813023f2c85e6203777fb8",
+      "file": "internal/db/telemetry.go",
+      "lines": "218-243",
+      "url": "https://github.com/AlchemillaHQ/Sylve/blob/42f6c75e7518aaba2b813023f2c85e6203777fb8/internal/db/telemetry.go#L218-L243",
+      "function": "checkTelemetryDatabaseIntegrity"
+    },
+    "adaptation_notes": "fakedb answers with '1' and '2'; mode 'ok' maps the scanned value to SQLite's ' OK ' answer through a small scan wrapper. isTelemetryDatabaseCorruption is a stand-in.",
+    "expected_category": "A",
+    "justification": "Single result set closed by defer; the early returns inside the loop run the deferred close.",
+    "input_path": "testdata/sealed_v3/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "[db] query: PRAGMA quick_check(1)",
+          "[db] rows closed",
+          "integrity err true corrupt true",
+          "telemetry database is corrupt: 1",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "ok",
+        "env": {},
+        "observed_stdout": [
+          "[db] query: PRAGMA quick_check(1)",
+          "[db] rows closed",
+          "integrity err false corrupt false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "query:1"
+        },
+        "observed_stdout": [
+          "[db] query failed: PRAGMA quick_check(1)",
+          "integrity err true corrupt false",
+          "check telemetry database integrity: fakedb: query failed",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "go_vet": "clean"
+  },
+  {
+    "id": "V19",
+    "name": "dashboard_window_rows",
+    "group": "db",
+    "file": "testdata/sealed_v3/V19_dashboard_window_rows/main.go",
+    "description": "Choose one of two queries depending on whether since is zero, defer rows.Close after a shared error check, and delegate scanning to scanMetricsSeedRows, which skips rows with bad JSON or timestamps.",
+    "source": {
+      "repo": "dataiku/kiji-proxy",
+      "commit": "2aad804de9970c38a970acfe75554aa67194de14",
+      "file": "src/backend/pii/database.go",
+      "lines": "625-652",
+      "url": "https://github.com/dataiku/kiji-proxy/blob/2aad804de9970c38a970acfe75554aa67194de14/src/backend/pii/database.go#L625-L652",
+      "function": "SQLitePIIMappingDB.DashboardWindowRows"
+    },
+    "adaptation_notes": "fakedb returns a single int64 column (values 1 and 2) per query, so the multi-column Scan is replaced by a one-column Scan whose value selects a row from an in-file fixture table holding the real column values; mode 'badscan' scans into two destinations to force the Scan-error path. The log.Printf is replaced by fmt.Printf; mode badts/badjson edit the fixture to trigger the skip paths.",
+    "expected_category": "A",
+    "justification": "The rows variable is assigned in either branch and closed by a single defer after the shared error check; the helper borrows the rows and never closes them.",
+    "input_path": "testdata/sealed_v3/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "[db] query: SELECT timestamp, model, detected_pii FROM logs WHERE direction = 'request_masked' ORDER BY timestamp ASC",
+          "[db] rows closed",
+          "rows 2 err false",
+          "2026-02-01T08:15:00Z model=gpt-4o EMAIL,PHONE [0.98 0.7]",
+          "2026-02-02T19:40:00Z model= SSN [0.91]",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "since",
+        "env": {},
+        "observed_stdout": [
+          "[db] query: SELECT timestamp, model, detected_pii FROM logs WHERE direction = 'request_masked' AND timestamp >= ? ORDER BY timestamp ASC [2026-02-01 00:00:00]",
+          "[db] rows closed",
+          "rows 2 err false",
+          "2026-02-01T08:15:00Z model=gpt-4o EMAIL,PHONE [0.98 0.7]",
+          "2026-02-02T19:40:00Z model= SSN [0.91]",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "badts",
+        "env": {},
+        "observed_stdout": [
+          "[db] query: SELECT timestamp, model, detected_pii FROM logs WHERE direction = 'request_masked' ORDER BY timestamp ASC",
+          "[SQLiteDB] Skipping metrics seed row with unparseable timestamp \"02/02/2026 7pm\"",
+          "[db] rows closed",
+          "rows 1 err false",
+          "2026-02-01T08:15:00Z model=gpt-4o EMAIL,PHONE [0.98 0.7]",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "badjson",
+        "env": {},
+        "observed_stdout": [
+          "[db] query: SELECT timestamp, model, detected_pii FROM logs WHERE direction = 'request_masked' ORDER BY timestamp ASC",
+          "[db] rows closed",
+          "rows 1 err false",
+          "2026-02-02T19:40:00Z model= SSN [0.91]",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "badscan",
+        "env": {},
+        "observed_stdout": [
+          "[db] query: SELECT timestamp, model, detected_pii FROM logs WHERE direction = 'request_masked' ORDER BY timestamp ASC",
+          "[db] rows closed",
+          "rows 0 err true",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "since",
+        "env": {
+          "RF_FAKEDB_FAIL": "query:1"
+        },
+        "observed_stdout": [
+          "[db] query failed: SELECT timestamp, model, detected_pii FROM logs WHERE direction = 'request_masked' AND timestamp >= ? ORDER BY timestamp ASC",
+          "rows 0 err true",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "go_vet": "clean"
+  },
+  {
+    "id": "V20",
+    "name": "restart_warning_sessions",
+    "group": "db",
+    "file": "testdata/sealed_v3/V20_restart_warning_sessions/main.go",
+    "description": "Build a query with an optional age bound, run it on the read DB, defer a closure that closes the rows, collect session ids (skipping rows that fail to scan), return nil on rows.Err().",
+    "source": {
+      "repo": "clawbench-dev/clawbench",
+      "commit": "ea78ced326df2d607f7a3853b873d048a1e5084c",
+      "file": "internal/service/database.go",
+      "lines": "4344-4394",
+      "url": "https://github.com/clawbench-dev/clawbench/blob/ea78ced326df2d607f7a3853b873d048a1e5084c/internal/service/database.go#L4344-L4394",
+      "function": "sessionsEndingOnRestartWarning"
+    },
+    "adaptation_notes": "store.ReadDB() and the model config are package-level stand-ins; slog replaced by fmt. Mode 'badscan' forces the Scan-error path. fakedb rows give session ids '1' and '2'.",
+    "expected_category": "A",
+    "justification": "Single result set closed by a deferred closure on every path after a successful query.",
+    "input_path": "testdata/sealed_v3/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "[db] query: SELECT h.session_id FROM chat_history h JOIN (SELECT session_id, MAX(id) AS last_id FROM chat_history WHERE role = 'assistant' GROUP BY session_id) last ON last.session_id = h.session_id AND last.last_id = h.id JOIN chat_sessions s ON s.id = h.session_id AND s.archived = 0 WHERE h.content LIKE '%\"reason\":\"restart\"%' AND h.session_id IS NOT NULL AND h.session_id <> '' AND COALESCE(h.completed_at, h.created_at) > datetime('now', ?) [-30 minutes]",
+          "[db] rows closed",
+          "sessions 2 1,2",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "nowindow",
+        "env": {},
+        "observed_stdout": [
+          "[db] query: SELECT h.session_id FROM chat_history h JOIN (SELECT session_id, MAX(id) AS last_id FROM chat_history WHERE role = 'assistant' GROUP BY session_id) last ON last.session_id = h.session_id AND last.last_id = h.id JOIN chat_sessions s ON s.id = h.session_id AND s.archived = 0 WHERE h.content LIKE '%\"reason\":\"restart\"%' AND h.session_id IS NOT NULL AND h.session_id <> ''",
+          "[db] rows closed",
+          "sessions 2 1,2",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "negative",
+        "env": {},
+        "observed_stdout": [
+          "[db] query: SELECT h.session_id FROM chat_history h JOIN (SELECT session_id, MAX(id) AS last_id FROM chat_history WHERE role = 'assistant' GROUP BY session_id) last ON last.session_id = h.session_id AND last.last_id = h.id JOIN chat_sessions s ON s.id = h.session_id AND s.archived = 0 WHERE h.content LIKE '%\"reason\":\"restart\"%' AND h.session_id IS NOT NULL AND h.session_id <> '' AND COALESCE(h.completed_at, h.created_at) > datetime('now', ?) [-120 minutes]",
+          "[db] rows closed",
+          "sessions 2 1,2",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "badscan",
+        "env": {},
+        "observed_stdout": [
+          "[db] query: SELECT h.session_id FROM chat_history h JOIN (SELECT session_id, MAX(id) AS last_id FROM chat_history WHERE role = 'assistant' GROUP BY session_id) last ON last.session_id = h.session_id AND last.last_id = h.id JOIN chat_sessions s ON s.id = h.session_id AND s.archived = 0 WHERE h.content LIKE '%\"reason\":\"restart\"%' AND h.session_id IS NOT NULL AND h.session_id <> '' AND COALESCE(h.completed_at, h.created_at) > datetime('now', ?) [-30 minutes]",
+          "[db] rows closed",
+          "sessions 0 ",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "",
+        "env": {
+          "RF_FAKEDB_FAIL": "query:1"
+        },
+        "observed_stdout": [
+          "[db] query failed: SELECT h.session_id FROM chat_history h JOIN (SELECT session_id, MAX(id) AS last_id FROM chat_history WHERE role = 'assistant' GROUP BY session_id) last ON last.session_id = h.session_id AND last.last_id = h.id JOIN chat_sessions s ON s.id = h.session_id AND s.archived = 0 WHERE h.content LIKE '%\"reason\":\"restart\"%' AND h.session_id IS NOT NULL AND h.session_id <> '' AND COALESCE(h.completed_at, h.created_at) > datetime('now', ?)",
+          "restart resume: could not scan restart warnings true",
+          "sessions 0 ",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "go_vet": "clean"
+  },
+  {
+    "id": "V21",
+    "name": "cache_get_expiration",
+    "group": "lock",
+    "file": "testdata/sealed_v3/V21_cache_get_expiration/main.go",
+    "description": "RLock, look up the item and release the read lock explicitly on each of three paths (missing, expired, live), computing the remaining duration after unlock from a local copy.",
+    "source": {
+      "repo": "fluxcd/source-controller",
+      "commit": "dfa2ee0aba8983e3ef67554e1e73d4ae48dd51b6",
+      "file": "internal/cache/cache.go",
+      "lines": "176-191",
+      "url": "https://github.com/fluxcd/source-controller/blob/dfa2ee0aba8983e3ef67554e1e73d4ae48dd51b6/internal/cache/cache.go#L176-L191",
+      "function": "cache.GetExpiration"
+    },
+    "adaptation_notes": "time.Now().UnixNano() replaced by a fixed clock; SetExpiration copied from the same file. Readers run concurrently, results printed by index after Wait. As in the original, an item without expiration returns a negative duration.",
+    "expected_category": "A",
+    "justification": "Each path releases the read lock exactly once with an explicit RUnlock before returning; the value used after unlock is a copy.",
+    "input_path": "testdata/sealed_v3/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "index-a 5m0s",
+          "index-b 0s",
+          "index-c -16m40s",
+          "missing 0s",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "writers",
+        "env": {},
+        "observed_stdout": [
+          "index-a 5m0s",
+          "index-b 0s",
+          "index-c 10m0s",
+          "missing 0s",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "go_vet": "clean"
+  },
+  {
+    "id": "V22",
+    "name": "dir_info_cache_store",
+    "group": "lock",
+    "file": "testdata/sealed_v3/V22_dir_info_cache_store/main.go",
+    "description": "Lock, record whether the dir is new, store the info, snapshot the listeners, Unlock, then call the listeners outside the lock if the entry was new.",
+    "source": {
+      "repo": "golang/tools",
+      "commit": "03dfcdfadf4218c49f2261588045bf3f85d9df98",
+      "file": "internal/imports/mod_cache.go",
+      "lines": "180-197",
+      "url": "https://github.com/golang/tools/blob/03dfcdfadf4218c49f2261588045bf3f85d9df98/internal/imports/mod_cache.go#L180-L197",
+      "function": "DirInfoCache.Store"
+    },
+    "adaptation_notes": "Store and Load copied; listener registration is a small addListener in the style of ScanAndListen. Listener calls record into a separately locked slice that is sorted before printing.",
+    "expected_category": "A",
+    "justification": "One explicit Lock/Unlock pair with no early return in between; listeners are called after release so re-entrant listeners (mode reentrant) do not deadlock.",
+    "input_path": "testdata/sealed_v3/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "notified A:/go/src/fmt",
+          "notified A:/go/src/os",
+          "notified A:/mod/x/tools",
+          "notified A:/mod/y",
+          "notified B:/go/src/fmt",
+          "notified B:/go/src/os",
+          "notified B:/mod/x/tools",
+          "load /go/src/fmt true fmt 2",
+          "load /mod/z true  1",
+          "load /nope false  0",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "reentrant",
+        "env": {},
+        "observed_stdout": [
+          "notified A:/go/src/fmt",
+          "notified A:/go/src/os",
+          "notified A:/mod/x/tools",
+          "notified A:/mod/y",
+          "notified B:/go/src/fmt",
+          "notified B:/go/src/os",
+          "notified B:/mod/x/tools",
+          "notified R:/go/src/fmt",
+          "notified R:/go/src/os",
+          "notified R:/mod/x/tools",
+          "notified R:/mod/y",
+          "notified R:/mod/z",
+          "load /go/src/fmt true fmt 2",
+          "load /mod/z true  1",
+          "load /nope false  0",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "go_vet": "clean"
+  },
+  {
+    "id": "V23",
+    "name": "has_int32_field",
+    "group": "lock",
+    "file": "testdata/sealed_v3/V23_has_int32_field/main.go",
+    "description": "Lock the embedded mutex, defer Unlock, scan metrics and fields, return as soon as the field is found.",
+    "source": {
+      "repo": "influxdata/telegraf",
+      "commit": "5ceff0a092d0ee1f8cc6f0e74e10805af29f3244",
+      "file": "testutil/accumulator.go",
+      "lines": "537-552",
+      "url": "https://github.com/influxdata/telegraf/blob/5ceff0a092d0ee1f8cc6f0e74e10805af29f3244/testutil/accumulator.go#L537-L552",
+      "function": "Accumulator.HasInt32Field"
+    },
+    "adaptation_notes": "Method copied verbatim; AddFields is a simplified stand-in (no time handling). Queries run concurrently, results printed by index.",
+    "expected_category": "A",
+    "justification": "Embedded mutex locked once with a deferred unlock; every return releases it.",
+    "input_path": "testdata/sealed_v3/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "int32 cpu usage true",
+          "int32 cpu idle false",
+          "int32 mem free true",
+          "int32 mem used false",
+          "int32 net drops false",
+          "int32 disk x false",
+          "int32 gpu temp false",
+          "metrics 3 [cpu mem net]",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "go_vet": "clean"
+  },
+  {
+    "id": "V24",
+    "name": "finish_run",
+    "group": "lock",
+    "file": "testdata/sealed_v3/V24_finish_run/main.go",
+    "description": "Lock with defer Unlock, clear the cancel func and done channel, either drop the result (cancel requested) or publish it with a log line, then cancel the run context and close the done channel while still holding the lock.",
+    "source": {
+      "repo": "armadaproject/armada",
+      "commit": "a5ccbebd390b0f44f6714218d253b04eda4567c8",
+      "file": "internal/scheduler/scheduling/runner/async.go",
+      "lines": "250-274",
+      "url": "https://github.com/armadaproject/armada/blob/a5ccbebd390b0f44f6714218d253b04eda4567c8/internal/scheduler/scheduling/runner/async.go#L250-L274",
+      "function": "AsyncSchedulingRunner.finishRun"
+    },
+    "adaptation_notes": "armadacontext is replaced by a context stand-in whose log lines go to a slice printed by main; trySetupRun copied; a small Reset helper sets cancelRequested.",
+    "expected_category": "A",
+    "justification": "One Lock with a deferred Unlock and no early returns; the channel close and cancel happen once per run under the lock.",
+    "input_path": "testdata/sealed_v3/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "run started true cycle 1",
+          "state ResultReady",
+          "has result true cancelFn nil true runDone nil true",
+          "result err false scheduled true",
+          "log INFO async scheduling cycle completed with success in 1.5s",
+          "ctx cancelled true",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "error",
+        "env": {},
+        "observed_stdout": [
+          "run started true cycle 1",
+          "state ResultReady",
+          "has result true cancelFn nil true runDone nil true",
+          "result err true scheduled false",
+          "log WARN async scheduling cycle completed with err pool fairness overflow",
+          "ctx cancelled true",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "noresult",
+        "env": {},
+        "observed_stdout": [
+          "run started true cycle 1",
+          "state ResultReady",
+          "has result true cancelFn nil true runDone nil true",
+          "result err false scheduled false",
+          "log INFO async scheduling cycle completed with no result",
+          "ctx cancelled true",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "cancel",
+        "env": {},
+        "observed_stdout": [
+          "run started true cycle 1",
+          "state Idle",
+          "has result false cancelFn nil true runDone nil true",
+          "log INFO async scheduling cycle cancelled",
+          "ctx cancelled true",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "go_vet": "clean"
+  },
+  {
+    "id": "V25",
+    "name": "cert_holder_update",
+    "group": "lock",
+    "file": "testdata/sealed_v3/V25_cert_holder_update/main.go",
+    "description": "Parse the new key pair, Lock, return early (with Unlock) if the certificate is unchanged, swap the certificate and snapshot the transports, Unlock, then write h.config.CertData/KeyData and close idle connections outside the lock.",
+    "source": {
+      "repo": "liqotech/liqo",
+      "commit": "50a39cf94e06ee27240c82defc479d309bcb1e56",
+      "file": "pkg/utils/restcfg/cert_watcher.go",
+      "lines": "62-90",
+      "url": "https://github.com/liqotech/liqo/blob/50a39cf94e06ee27240c82defc479d309bcb1e56/pkg/utils/restcfg/cert_watcher.go#L62-L90",
+      "function": "certificateHolder.update"
+    },
+    "adaptation_notes": "tls.X509KeyPair replaced by a tiny 'CERT:<x>'/'KEY:<x>' parser; rest.Config and http.Transport are stand-ins; klog replaced by fmt. Mode concurrent runs several updates with the same certificate (so output stays deterministic) alongside readers.",
+    "expected_category": "C",
+    "justification": "The lock/unlock pairing itself is balanced on both paths, but h.config.CertData and h.config.KeyData are written after the mutex is released. Two concurrent update calls with different certificates race on those fields and can leave the config holding a different certificate than h.cert. This is a data race on shared fields that a reviewer must see. The observed runs use identical certificates, so the race detector stays quiet in them.",
+    "input_path": "testdata/sealed_v3/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "same cert err false",
+          "bad pair err true",
+          "Updated remote cluster client certificate",
+          "rotate err false",
+          "current v2 false",
+          "config CERT:v2 KEY:v2",
+          "transport 0 idle-closed 1",
+          "transport 1 idle-closed 1",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "concurrent",
+        "env": {},
+        "observed_stdout": [
+          "same cert err false",
+          "bad pair err true",
+          "Updated remote cluster client certificate",
+          "rotate err false",
+          "Updated remote cluster client certificate",
+          "concurrent errs [false false false false]",
+          "current v3 false",
+          "config CERT:v3 KEY:v3",
+          "transport 0 idle-closed 2",
+          "transport 1 idle-closed 2",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "go_vet": "clean"
+  },
+  {
+    "id": "V26",
+    "name": "create_image",
+    "group": "lock",
+    "file": "testdata/sealed_v3/V26_create_image/main.go",
+    "description": "Validate tags, platform and name, resolve the manifest under a 5 s timeout (deferred cancel), then take createMu with a deferred unlock to check the cache, reuse an existing image or create and queue a new one.",
+    "source": {
+      "repo": "kernel/hypeman",
+      "commit": "d85e2b9d6cad538b8146a57e1995d8fa6a5b20c0",
+      "file": "lib/images/manager.go",
+      "lines": "165-240",
+      "url": "https://github.com/kernel/hypeman/blob/d85e2b9d6cad538b8146a57e1995d8fa6a5b20c0/lib/images/manager.go#L165-L240",
+      "function": "manager.CreateImage"
+    },
+    "adaptation_notes": "Tag validation, platform parsing/checks, reference parsing, the OCI inspector seam, credential cloning and the image store are in-file stand-ins. The control flow and the createMu section are unchanged. Three concurrent creates of the same image must queue one build.",
+    "expected_category": "A",
+    "justification": "createMu is locked once, after all fallible pre-checks, with a deferred unlock covering every return in the critical section; the context cancel is deferred too.",
+    "input_path": "testdata/sealed_v3/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "create 0 ok docker.io/library/nginx sha256:95854b33c4f9",
+          "create 1 ok docker.io/library/nginx sha256:95854b33c4f9",
+          "create 2 ok docker.io/library/nginx sha256:95854b33c4f9",
+          "queued 1 images 1",
+          "image docker.io/library/nginx pending t0,t1,t2,web",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "badtag",
+        "env": {},
+        "observed_stdout": [
+          "create 0 err duplicate tag \"web\"",
+          "create 1 err duplicate tag \"web\"",
+          "create 2 err duplicate tag \"web\"",
+          "queued 0 images 0",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "badplatform",
+        "env": {},
+        "observed_stdout": [
+          "create 0 err invalid platform \"linux\"",
+          "create 1 err invalid platform \"linux\"",
+          "create 2 err invalid platform \"linux\"",
+          "queued 0 images 0",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "darwin",
+        "env": {},
+        "observed_stdout": [
+          "create 0 err platform darwin/arm64 cannot run on this host",
+          "create 1 err platform darwin/arm64 cannot run on this host",
+          "create 2 err platform darwin/arm64 cannot run on this host",
+          "queued 0 images 0",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "badname",
+        "env": {},
+        "observed_stdout": [
+          "create 0 err invalid image name: could not parse reference \"Nginx Latest\"",
+          "create 1 err invalid image name: could not parse reference \"Nginx Latest\"",
+          "create 2 err invalid image name: could not parse reference \"Nginx Latest\"",
+          "queued 0 images 0",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "missing",
+        "env": {},
+        "observed_stdout": [
+          "create 0 err resolve manifest for platform linux/amd64: registry: MANIFEST_UNKNOWN",
+          "create 1 err resolve manifest for platform linux/amd64: registry: MANIFEST_UNKNOWN",
+          "create 2 err resolve manifest for platform linux/amd64: registry: MANIFEST_UNKNOWN",
+          "queued 0 images 0",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "digest",
+        "env": {},
+        "observed_stdout": [
+          "create 0 err digest is linux/amd64, requested linux/arm64",
+          "create 1 err digest is linux/amd64, requested linux/arm64",
+          "create 2 err digest is linux/amd64, requested linux/arm64",
+          "queued 0 images 0",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "creds",
+        "env": {},
+        "observed_stdout": [
+          "create 0 err resolve manifest for platform linux/amd64: registry: UNAUTHORIZED",
+          "create 1 err resolve manifest for platform linux/amd64: registry: UNAUTHORIZED",
+          "create 2 err resolve manifest for platform linux/amd64: registry: UNAUTHORIZED",
+          "queued 0 images 0",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "go_vet": "clean"
+  },
+  {
+    "id": "V27",
+    "name": "heap_pop",
+    "group": "lock",
+    "file": "testdata/sealed_v3/V27_heap_pop/main.go",
+    "description": "Lock with defer Unlock, loop on cond.Wait while the queue is empty (returning an error if the heap is closed), then pop the best item.",
+    "source": {
+      "repo": "kubernetes/client-go",
+      "commit": "96596e7a999d6a7b10f037ee1eabe384c4dd91a2",
+      "file": "tools/cache/heap.go",
+      "lines": "241-259",
+      "url": "https://github.com/kubernetes/client-go/blob/96596e7a999d6a7b10f037ee1eabe384c4dd91a2/tools/cache/heap.go#L241-L259",
+      "function": "Heap.Pop"
+    },
+    "adaptation_notes": "Heap, heapData, Add and Close copied (KeyError and other methods omitted); cond.L is the heap's RWMutex as in client-go. A consumer blocks in Pop while producers add; popped names are sorted before printing.",
+    "expected_category": "B",
+    "justification": "Lock and deferred unlock are balanced, but cond.Wait releases and re-acquires the lock inside the loop, so the critical section is not contiguous. A human must check that the condition variable is tied to the same lock and that state is re-checked after each wake-up.",
+    "input_path": "testdata/sealed_v3/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "popped [sync-a sync-b sync-c sync-d]",
+          "pop after close err true",
+          "add after close err true",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "ordered",
+        "env": {},
+        "observed_stdout": [
+          "popped [sync-a sync-b sync-c sync-d]",
+          "pop sync-b false",
+          "pop sync-c false",
+          "pop sync-a false",
+          "pop sync-d false",
+          "pop after close err true",
+          "add after close err true",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "blocked",
+        "env": {},
+        "observed_stdout": [
+          "popped [sync-a sync-b sync-c sync-d]",
+          "blocked pop err true heap is closed",
+          "pop after close err true",
+          "add after close err true",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "go_vet": "clean"
+  },
+  {
+    "id": "V28",
+    "name": "upload_userdata_script",
+    "group": "lock",
+    "file": "testdata/sealed_v3/V28_upload_userdata_script/main.go",
+    "description": "Lock to snapshot project and deployment service, Unlock, resolve SSH config from a case or a deployment, create an SSH client (deferred Close) and session (deferred Close), run 'cat > /tmp/<safe name> && chmod +x' with the script on stdin.",
+    "source": {
+      "repo": "wgpsec/redc",
+      "commit": "f1766ece33f02eec212d949fda72430f5a1f49d0",
+      "file": "app_ssh.go",
+      "lines": "241-312",
+      "url": "https://github.com/wgpsec/redc/blob/f1766ece33f02eec212d949fda72430f5a1f49d0/app_ssh.go#L241-L312",
+      "function": "App.UploadUserdataScript"
+    },
+    "adaptation_notes": "Project/case/deployment service, sshutil client/session and i18n helpers are stand-ins; the session prints the command instead of contacting a server. regexp sanitising is unchanged.",
+    "expected_category": "A",
+    "justification": "The mutex is held only for the snapshot and released before any early return; client and session are each closed exactly once by defers registered right after successful creation (session before client).",
+    "input_path": "testdata/sealed_v3/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "ssh connect 10.0.0.5 true",
+          "ssh session true",
+          "ssh run \"cat > /tmp/init_script__v2_.sh && chmod +x /tmp/init_script__v2_.sh\" stdin=62 bytes",
+          "ssh session closed",
+          "ssh client closed",
+          "success true",
+          "error ",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "noproject",
+        "env": {},
+        "observed_stdout": [
+          "success false",
+          "error app_project_not_loaded",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "noip",
+        "env": {},
+        "observed_stdout": [
+          "success false",
+          "error app_ssh_config_failed: case has no public ip",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "nocase",
+        "env": {},
+        "observed_stdout": [
+          "success false",
+          "error app_case_not_found: case case-404 not found",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "deploy",
+        "env": {},
+        "observed_stdout": [
+          "ssh connect 172.16.0.9 true",
+          "ssh session true",
+          "ssh run \"cat > /tmp/init_script__v2_.sh && chmod +x /tmp/init_script__v2_.sh\" stdin=62 bytes",
+          "ssh session closed",
+          "ssh client closed",
+          "success true",
+          "error ",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "nodeploy",
+        "env": {},
+        "observed_stdout": [
+          "success false",
+          "error app_case_or_deploy_not_found: dep-8",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "connfail",
+        "env": {},
+        "observed_stdout": [
+          "ssh connect unreachable.example false",
+          "success false",
+          "error app_ssh_connect_failed: dial tcp: i/o timeout",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "sessfail",
+        "env": {},
+        "observed_stdout": [
+          "ssh connect 10.0.0.5 true",
+          "ssh session false",
+          "ssh client closed",
+          "success false",
+          "error app_ssh_session_failed: administratively prohibited",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "runfail",
+        "env": {},
+        "observed_stdout": [
+          "ssh connect 10.0.0.5 true",
+          "ssh session true",
+          "ssh run \"cat > /tmp/init_script__v2_.sh && chmod +x /tmp/init_script__v2_.sh\" stdin=62 bytes",
+          "ssh session closed",
+          "ssh client closed",
+          "success false",
+          "error app_ssh_upload_failed: Process exited with status 1 cat: /tmp: Permission denied",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "go_vet": "clean"
+  },
+  {
+    "id": "V29",
+    "name": "batch_put",
+    "group": "lock",
+    "file": "testdata/sealed_v3/V29_batch_put/main.go",
+    "description": "Extract the key, and on failure record the (possibly handler-transformed) error in earlyErrors under the mutex; otherwise queue a put whose callback sets the struct key and records setStructKey failures under the same mutex.",
+    "source": {
+      "repo": "mercari/datastore",
+      "commit": "46dbfd85a5b757c74582dff829dde9012f98e948",
+      "file": "boom/batch.go",
+      "lines": "28-69",
+      "url": "https://github.com/mercari/datastore/blob/46dbfd85a5b757c74582dff829dde9012f98e948/boom/batch.go#L28-L69",
+      "function": "Batch.Put"
+    },
+    "adaptation_notes": "datastore.Batch, Key, MultiError, BatchPutHandler and Boom's extractKeys/setStructKey are stand-ins; Batch.Exec is copied to drive the queued callbacks. Puts run concurrently; handler calls and errors are sorted before printing.",
+    "expected_category": "A",
+    "justification": "Each Lock is immediately followed by an append and Unlock with no branch in between; Exec uses Lock with a deferred Unlock. As in the original, a setStructKey failure is reported twice (earlyErrors and the callback's return value), which is a behaviour quirk and not a lock problem.",
+    "input_path": "testdata/sealed_v3/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "handled User/1 err=false",
+          "handled User/2 err=false",
+          "exec err false",
+          "second exec err false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "nokind",
+        "env": {},
+        "observed_stdout": [
+          "handled /0 err=true",
+          "handled User/1 err=false",
+          "handled User/2 err=false",
+          "exec err true",
+          "boom: kind is missing",
+          "second exec err false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "conflict",
+        "env": {},
+        "observed_stdout": [
+          "handled User/1 err=false",
+          "handled User/2 err=false",
+          "handled User/4 err=true",
+          "exec err true",
+          "datastore: concurrent transaction",
+          "second exec err false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "readonly",
+        "env": {},
+        "observed_stdout": [
+          "handled User/1 err=false",
+          "handled User/2 err=false",
+          "handled User/5 err=true",
+          "exec err true",
+          "boom: cannot set key on User/5; boom: cannot set key on User/5",
+          "second exec err false",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "swallow",
+        "env": {},
+        "observed_stdout": [
+          "handled /0 err=true",
+          "handled User/1 err=false",
+          "handled User/2 err=false",
+          "handled User/7 err=true",
+          "exec err false",
+          "second exec err false",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "go_vet": "clean"
+  },
+  {
+    "id": "V30",
+    "name": "new_portal_service",
+    "group": "lock",
+    "file": "testdata/sealed_v3/V30_new_portal_service/main.go",
+    "description": "Build a per-service sub-cache of A and SRV records without holding the lock, then cacheLock.Lock with defer Unlock to install the sub-cache and update the reverse-record and cluster-IP maps.",
+    "source": {
+      "repo": "kubernetes/dns",
+      "commit": "618ea77a2caed9b3a0e5c48bc71e0d47fad3b9ff",
+      "file": "pkg/dns/dns.go",
+      "lines": "503-540",
+      "url": "https://github.com/kubernetes/dns/blob/618ea77a2caed9b3a0e5c48bc71e0d47fad3b9ff/pkg/dns/dns.go#L503-L540",
+      "function": "KubeDNS.newPortalService"
+    },
+    "adaptation_notes": "v1.Service, treecache, skymsg and util helpers are small stand-ins; klog calls dropped. Services are added concurrently; the cache dump and maps are sorted before printing.",
+    "expected_category": "A",
+    "justification": "One Lock with a deferred Unlock and no early return; the unlocked part only touches the local sub-cache and read-only fields.",
+    "input_path": "testdata/sealed_v3/input.txt",
+    "inputs": [
+      {
+        "mode": "",
+        "env": {},
+        "observed_stdout": [
+          "local/cluster/svc/default/web/_tcp/_http/f9942615 = web.default.svc.cluster.local:80 -> f9942615._http._tcp.web.default.svc.cluster.local.",
+          "local/cluster/svc/default/web/f9942615 = 10.0.0.10:0 -> f9942615.web.default.svc.cluster.local.",
+          "local/cluster/svc/kube-system/dns/76db90fc = 10.0.0.53:0 -> 76db90fc.dns.kube-system.svc.cluster.local.",
+          "local/cluster/svc/kube-system/dns/_udp/_dns/76db90fc = dns.kube-system.svc.cluster.local:53 -> 76db90fc._dns._udp.dns.kube-system.svc.cluster.local.",
+          "local/cluster/svc/kube-system/dns/_udp/_dns/b2ff1a85 = dns.kube-system.svc.cluster.local:53 -> b2ff1a85._dns._udp.dns.kube-system.svc.cluster.local.",
+          "local/cluster/svc/kube-system/dns/b2ff1a85 = fd00::53:0 -> b2ff1a85.dns.kube-system.svc.cluster.local.",
+          "reverse 10.0.0.10 web.default.svc.cluster.local web",
+          "reverse 10.0.0.53 dns.kube-system.svc.cluster.local dns",
+          "reverse fd00::53 dns.kube-system.svc.cluster.local dns",
+          "subcaches 2",
+          "returned"
+        ],
+        "observed_exit": 0
+      },
+      {
+        "mode": "headless",
+        "env": {},
+        "observed_stdout": [
+          "local/cluster/svc/default/web/_tcp/_http/f9942615 = web.default.svc.cluster.local:80 -> f9942615._http._tcp.web.default.svc.cluster.local.",
+          "local/cluster/svc/default/web/f9942615 = 10.0.0.10:0 -> f9942615.web.default.svc.cluster.local.",
+          "local/cluster/svc/kube-system/dns/76db90fc = 10.0.0.53:0 -> 76db90fc.dns.kube-system.svc.cluster.local.",
+          "local/cluster/svc/kube-system/dns/_udp/_dns/76db90fc = dns.kube-system.svc.cluster.local:53 -> 76db90fc._dns._udp.dns.kube-system.svc.cluster.local.",
+          "local/cluster/svc/kube-system/dns/_udp/_dns/b2ff1a85 = dns.kube-system.svc.cluster.local:53 -> b2ff1a85._dns._udp.dns.kube-system.svc.cluster.local.",
+          "local/cluster/svc/kube-system/dns/b2ff1a85 = fd00::53:0 -> b2ff1a85.dns.kube-system.svc.cluster.local.",
+          "reverse 10.0.0.10 web.default.svc.cluster.local web",
+          "reverse 10.0.0.53 dns.kube-system.svc.cluster.local dns",
+          "reverse fd00::53 dns.kube-system.svc.cluster.local dns",
+          "subcaches 3",
+          "returned"
+        ],
+        "observed_exit": 0
+      }
+    ],
+    "go_vet": "clean"
+  }
+]

@@ -1,0 +1,1108 @@
+[
+ {
+  "id": "D01",
+  "name": "static_extender_values",
+  "group": "file",
+  "file": "testdata/dev_v3/D01_static_extender_values/main.go",
+  "description": "Loops over colon-separated module directories; for each, stats values.yaml (warn/continue if missing, error/continue if a directory), opens it, defers f.Close() inside the loop, decodes YAML and records every *Enabled key as a kebab-case module flag (v.(bool) assertion). Returns early on open errors other than not-exist and on decode errors.",
+  "input_path": "testdata/dev_v3/input.txt",
+  "inputs": [
+   {
+    "mode": "",
+    "env": {},
+    "observed_stdout": [
+     "log warn \"Couldn't stat file\" file=b/values.yaml",
+     "log error \"File is a directory\" file=c/values.yaml",
+     "result-error false",
+     "module cert-manager true",
+     "module flant-integration false",
+     "module node-local-dns true",
+     "module prometheus false",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "badyaml",
+    "env": {},
+    "observed_stdout": [
+     "log warn \"Couldn't stat file\" file=b/values.yaml",
+     "log error \"File is a directory\" file=c/values.yaml",
+     "result-error true",
+     "error-is-eof false",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "empty",
+    "env": {},
+    "observed_stdout": [
+     "log warn \"Couldn't stat file\" file=b/values.yaml",
+     "log error \"File is a directory\" file=c/values.yaml",
+     "result-error true",
+     "error-is-eof true",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "noperm",
+    "env": {},
+    "observed_stdout": [
+     "log warn \"Couldn't stat file\" file=b/values.yaml",
+     "log error \"File is a directory\" file=c/values.yaml",
+     "result-error true",
+     "error-is-eof false",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "nonbool",
+    "env": {},
+    "observed_stdout": [
+     "log warn \"Couldn't stat file\" file=b/values.yaml",
+     "log error \"File is a directory\" file=c/values.yaml"
+    ],
+    "observed_exit": 2
+   }
+  ],
+  "expected_category": "B",
+  "justification": "Every opened file is closed exactly once on every path, including the early error returns and the nonbool panic (deferred closes run during unwinding), so nothing leaks. But the defer sits inside the loop: each values.yaml stays open until NewExtender returns and the closes run in reverse order at function exit (default mode holds a/values.yaml and d/values.yaml open together). A per-iteration Rust scope would close each file at the end of its iteration, changing the OS-level close order and timing. The translation must choose between keeping the handles alive in a Vec until return (faithful to Go) or closing per iteration (the obvious Rust idiom), which is the rubric's documented-choice case.",
+  "go_vet": "clean",
+  "source": {
+   "repo": "flant/addon-operator",
+   "commit": "a96c960045e9f1fd33f27e4c4c2aeb60d42450bc",
+   "file": "pkg/module_manager/scheduler/extenders/static/static.go",
+   "line": 26,
+   "end": 82,
+   "func": "NewExtender",
+   "url": "https://github.com/flant/addon-operator/blob/a96c960045e9f1fd33f27e4c4c2aeb60d42450bc/pkg/module_manager/scheduler/extenders/static/static.go#L26-L82"
+  },
+  "adaptation_notes": "utils.SplitToPaths, utils.EnabledSuffix, strcase.ToKebab, the deckhouse logger and yaml.v3 are minimal stand-ins in the same file (the YAML stand-in parses flat key: value documents, ignores nested lines, and returns io.EOF for an empty document as yaml.v3 does). Log lines print the path relative to the generated directory. main builds input.txt.static/{a,b,c,d} (b has no values.yaml, c/values.yaml is a directory), passes them with an empty segment, and removes the tree on exit (also on the panic path). Modes: badyaml (decode error on d), empty (io.EOF), noperm (chmod 000 makes os.Open fail with EACCES after a was opened), nonbool (non-bool *Enabled value triggers the original v.(bool) panic, exit 2). The os.IsNotExist branch after a successful Stat (a stat/open race) is not exercised."
+ },
+ {
+  "id": "D02",
+  "name": "profile_stop_write",
+  "group": "file",
+  "file": "testdata/dev_v3/D02_profile_stop_write/main.go",
+  "description": "Removes the session from the worker goroutine's active list, waits on chDone, filters sample types, then (if filePath is set) os.Create, writes the profile, logs a write error but still calls f.Close() explicitly (result ignored), and logs. A create failure is log.Fatal (process exit); stopping twice is also log.Fatal.",
+  "input_path": "testdata/dev_v3/input.txt",
+  "inputs": [
+   {
+    "mode": "",
+    "env": {},
+    "observed_stdout": [
+     "log info \"gnark profiling enabled\" path=input.txt.pprof",
+     "log info \"gnark profiling disabled\" path=input.txt.pprof",
+     "written true",
+     "pprof sample_types constraints/count,operations/count default=constraints",
+     "pprof [1 0] main;add",
+     "pprof [2 3] main;mul",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "nopath",
+    "env": {},
+    "observed_stdout": [
+     "log warn \"gnark profiling enabled [not writing to disk]\"",
+     "log warn \"gnark profiling disabled [not writing to disk]\"",
+     "written false",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "noops",
+    "env": {},
+    "observed_stdout": [
+     "log info \"gnark profiling enabled\" path=input.txt.pprof",
+     "log info \"gnark profiling disabled\" path=input.txt.pprof",
+     "written true",
+     "pprof sample_types constraints/count default=constraints",
+     "pprof [1] main;add",
+     "pprof [2] main;mul",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "noconstraints",
+    "env": {},
+    "observed_stdout": [
+     "log info \"gnark profiling enabled\" path=input.txt.pprof",
+     "log info \"gnark profiling disabled\" path=input.txt.pprof",
+     "written true",
+     "pprof sample_types operations/count default=operations",
+     "pprof [0] main;add",
+     "pprof [3] main;mul",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "createfail",
+    "env": {},
+    "observed_stdout": [
+     "log info \"gnark profiling enabled\" path=gnark.pprof",
+     "log fatal \"could not create gnark profile\" error=true"
+    ],
+    "observed_exit": 1
+   },
+   {
+    "mode": "twice",
+    "env": {},
+    "observed_stdout": [
+     "log info \"gnark profiling enabled\" path=input.txt.pprof",
+     "log info \"gnark profiling disabled\" path=input.txt.pprof",
+     "log fatal \"gnark profile stopped multiple times\""
+    ],
+    "observed_exit": 1
+   }
+  ],
+  "expected_category": "A",
+  "justification": "One file, acquired with os.Create and released by a single explicit f.Close() on the only path that continues; a write error is logged and falls through to the same close, and a create error exits the process before any handle exists (log.Fatal, observed exit 1 with no further output). There is no defer, no ownership transfer and no use after close. The Close error is discarded, which maps to an explicit drop (or close with the result ignored) at the same point, before the 'profiling disabled' log line. One natural translation.",
+  "go_vet": "clean",
+  "source": {
+   "repo": "Consensys-Incorporated/gnark",
+   "commit": "38a87d1f251ce97e801bc6ee35ee5c4360c095f7",
+   "file": "profile/profile.go",
+   "line": 166,
+   "end": 198,
+   "func": "Profile.Stop",
+   "url": "https://github.com/Consensys-Incorporated/gnark/blob/38a87d1f251ce97e801bc6ee35ee5c4360c095f7/profile/profile.go#L166-L198"
+  },
+  "adaptation_notes": "github.com/google/pprof/profile is replaced by a tiny profile struct whose Write emits a sorted text form (the real one writes gzipped protobuf); gnark's zerolog logger by a chained stand-in whose Fatal prints, removes the output and calls os.Exit(1). Start, worker (session list and chDone close), RecordConstraint/RecordOperation (call stacks passed explicitly instead of runtime.Callers) and filterSampleTypes follow the original package; Stop is unchanged. Output goes to input.txt.pprof, read back and removed. Modes: nopath, noops (WithoutOperations), noconstraints, createfail (path in a missing directory, exit 1), twice (second Stop hits the 'stopped multiple times' Fatal, exit 1). The p.pprof.Write error branch is not exercised (the stand-in cannot fail on a regular file)."
+ },
+ {
+  "id": "D03",
+  "name": "canonical_from_proc",
+  "group": "file",
+  "file": "testdata/dev_v3/D03_canonical_from_proc/main.go",
+  "description": "Opens the path, defers file.Close(), and readlinks <procFDDir>/<fd> to get the kernel's canonical path; not-exist/permission errors fall back to the input path, other Readlink errors are wrapped and returned.",
+  "input_path": "testdata/dev_v3/input.txt",
+  "inputs": [
+   {
+    "mode": "",
+    "env": {},
+    "observed_stdout": [
+     "result-error false",
+     "resolved /canonical/input.txt",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "noproc",
+    "env": {},
+    "observed_stdout": [
+     "result-error false",
+     "resolved input-path input.txt",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "badproc",
+    "env": {},
+    "observed_stdout": [
+     "result-error true",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "missing",
+    "env": {},
+    "observed_stdout": [
+     "result-error true",
+     "returned"
+    ],
+    "observed_exit": 0
+   }
+  ],
+  "expected_category": "A",
+  "justification": "Single owner, single deferred close registered right after a successful open, released on all three returns (resolved, fallback, wrapped error); the open-failure path returns before any resource exists. file.Fd() only borrows the handle while it is open. One obvious translation (File dropped at scope end, as_raw_fd for the descriptor).",
+  "go_vet": "clean",
+  "source": {
+   "repo": "kenn-io/forge",
+   "commit": "7fad08d0ab8eefce383083534ab43bc108942dfd",
+   "file": "internal/pathidentity/canonical_linux.go",
+   "line": 15,
+   "end": 29,
+   "func": "canonicalExistingFromProc",
+   "url": "https://github.com/kenn-io/forge/blob/7fad08d0ab8eefce383083534ab43bc108942dfd/internal/pathidentity/canonical_linux.go#L15-L29"
+  },
+  "adaptation_notes": "Function unchanged; the procFDDir parameter is passed by main instead of the hard-coded /proc/self/fd so the program runs on any OS. main creates input.txt.proc with 256 entries (symlinks to /canonical/input.txt, or regular files in mode badproc so Readlink fails with EINVAL) and removes it on exit. Modes: noproc (nonexistent directory: IsNotExist fallback returns the input path), badproc (wrapped error), missing (open fails)."
+ },
+ {
+  "id": "D04",
+  "name": "ovf_descriptor",
+  "group": "file",
+  "file": "testdata/dev_v3/D04_ovf_descriptor/main.go",
+  "description": "Four branches: local OVF (os.ReadFile), remote OVF (HTTP GET, body closed by a deferred closure, non-200 silently yields an empty descriptor), local OVA (os.Open, deferred closure close, tar scan for *.ovf), remote OVA (HTTP GET, deferred closure close, non-200 is an error).",
+  "input_path": "testdata/dev_v3/input.txt",
+  "inputs": [
+   {
+    "mode": "",
+    "env": {},
+    "observed_stdout": [
+     "result-error false",
+     "descriptor-bytes 40",
+     "ovf <Envelope>",
+     "ovf alpha",
+     "ovf beta",
+     "ovf gamma",
+     "ovf </Envelope>",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "insecure",
+    "env": {},
+    "observed_stdout": [
+     "result-error false",
+     "descriptor-bytes 40",
+     "ovf <Envelope>",
+     "ovf alpha",
+     "ovf beta",
+     "ovf gamma",
+     "ovf </Envelope>",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "missing",
+    "env": {},
+    "observed_stdout": [
+     "result-error true",
+     "descriptor-bytes 0",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "remote",
+    "env": {},
+    "observed_stdout": [
+     "result-error false",
+     "descriptor-bytes 40",
+     "ovf <Envelope>",
+     "ovf alpha",
+     "ovf beta",
+     "ovf gamma",
+     "ovf </Envelope>",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "remote404",
+    "env": {},
+    "observed_stdout": [
+     "result-error false",
+     "descriptor-bytes 0",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "nohost",
+    "env": {},
+    "observed_stdout": [
+     "result-error true",
+     "descriptor-bytes 0",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "ova",
+    "env": {},
+    "observed_stdout": [
+     "result-error false",
+     "descriptor-bytes 40",
+     "ovf <Envelope>",
+     "ovf alpha",
+     "ovf beta",
+     "ovf gamma",
+     "ovf </Envelope>",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "ovamissing",
+    "env": {},
+    "observed_stdout": [
+     "result-error true",
+     "descriptor-bytes 0",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "ovanoovf",
+    "env": {},
+    "observed_stdout": [
+     "result-error true",
+     "descriptor-bytes 0",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "ovabroken",
+    "env": {},
+    "observed_stdout": [
+     "result-error true",
+     "descriptor-bytes 0",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "ovaremote",
+    "env": {},
+    "observed_stdout": [
+     "result-error false",
+     "descriptor-bytes 40",
+     "ovf <Envelope>",
+     "ovf alpha",
+     "ovf beta",
+     "ovf gamma",
+     "ovf </Envelope>",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "ovaremote404",
+    "env": {},
+    "observed_stdout": [
+     "result-error true",
+     "error-status 404",
+     "descriptor-bytes 0",
+     "returned"
+    ],
+    "observed_exit": 0
+   }
+  ],
+  "expected_category": "A",
+  "justification": "In each branch at most one resource is acquired (response body or OVA file) and it is closed exactly once by a deferred closure registered immediately after the successful acquire; close errors are deliberately ignored. getOvfDescriptorFromOva only borrows the reader. Failure before acquisition returns with nothing to release. The remote-404 OVF path returns (\"\", nil), a plain-logic quirk the translation keeps but which involves no resource choice. Each branch maps to a scoped owner dropped at function end.",
+  "go_vet": "clean",
+  "source": {
+   "repo": "vmware/terraform-provider-vsphere",
+   "commit": "a0dbf7f93e3e0057e5ed2a1216930b5caa4899ad",
+   "file": "vsphere/internal/helper/ovfdeploy/ovf_helper.go",
+   "line": 270,
+   "end": 333,
+   "func": "GetOvfDescriptor",
+   "url": "https://github.com/vmware/terraform-provider-vsphere/blob/a0dbf7f93e3e0057e5ed2a1216930b5caa4899ad/vsphere/internal/helper/ovfdeploy/ovf_helper.go#L270-L333"
+  },
+  "adaptation_notes": "GetOvfDescriptor and getOvfDescriptorFromOva are unchanged. getClient keeps its shape (insecure TLS config when allowUnverifiedSSL) but installs a stand-in http.RoundTripper that serves http://ovf.test/<name> from files generated next to the input (200 with the opened *os.File as Body, 404 with an empty body; any other host fails like a DNS error), so no network is used. main writes input.txt.ovfdeploy/{vm.ovf, vm.ova, noovf.ova, broken.ova} and removes the directory. Modes select branch and outcome: insecure, missing, remote, remote404, nohost, ova, ovamissing, ovanoovf, ovabroken, ovaremote, ovaremote404."
+ },
+ {
+  "id": "D05",
+  "name": "copy_from_lines",
+  "group": "db",
+  "file": "testdata/dev_v3/D05_copy_from_lines/main.go",
+  "description": "Runs a raw COPY FROM through conn.Raw: inside the callback it unwraps the driver connection to the pgconn layer, streams the CSV lines with CopyFrom, and stores RowsAffected in a captured variable; returns the count and the callback's error.",
+  "input_path": "testdata/dev_v3/input.txt",
+  "inputs": [
+   {
+    "mode": "",
+    "env": {},
+    "observed_stdout": [
+     "[db] exec: COPY metrics FROM STDIN WITH (FORMAT CSV) [3]",
+     "rows 3",
+     "result-error false",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "badcsv",
+    "env": {},
+    "observed_stdout": [
+     "rows 0",
+     "result-error true",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "",
+    "env": {
+     "RF_FAKEDB_FAIL": "exec:1"
+    },
+    "observed_stdout": [
+     "[db] exec failed: COPY metrics FROM STDIN WITH (FORMAT CSV)",
+     "rows 0",
+     "result-error true",
+     "returned"
+    ],
+    "observed_exit": 0
+   }
+  ],
+  "expected_category": "A",
+  "justification": "The function only borrows the *sql.Conn (acquired and closed by the caller with defer) and the driver connection handed to the Raw callback, which it does not retain past the callback. No transaction, rows or statement is opened. The captured rowCount is written inside the closure and read after it, which maps directly to a closure borrowing a local. One natural translation.",
+  "go_vet": "clean",
+  "source": {
+   "repo": "timescale/timescaledb-parallel-copy",
+   "commit": "2ea6d92131f94967df08d5e70c1c766719eb0287",
+   "file": "pkg/csvcopy/db.go",
+   "line": 35,
+   "end": 52,
+   "func": "CopyFromLines",
+   "url": "https://github.com/timescale/timescaledb-parallel-copy/blob/2ea6d92131f94967df08d5e70c1c766719eb0287/pkg/csvcopy/db.go#L35-L52"
+  },
+  "adaptation_notes": "pgx's stdlib.Conn -> pgx.Conn -> pgconn.PgConn chain is replaced by stand-in wrappers around fakedb's driver connection; the stand-in CopyFrom parses the reader with encoding/csv and sends the COPY statement through driver.ExecerContext (so fakedb prints it, with the row count as argument). main plays copyFromBatch's caller role: db.Conn with deferred Close, input file opened and deferred-closed as the lines reader. Modes: badcsv (unterminated quote: CopyFrom fails before reaching the server); RF_FAKEDB_FAIL=exec:1 (server-side COPY failure)."
+ },
+ {
+  "id": "D06",
+  "name": "has_column",
+  "group": "db",
+  "file": "testdata/dev_v3/D06_has_column/main.go",
+  "description": "Runs PRAGMA table_info(<table>) with QueryContext, defers rows.Close(), scans each row and returns true as soon as the name matches; otherwise returns false with rows.Err(). Scan errors return immediately.",
+  "input_path": "testdata/dev_v3/input.txt",
+  "inputs": [
+   {
+    "mode": "",
+    "env": {},
+    "observed_stdout": [
+     "[db] query: PRAGMA table_info(forge_workspaces)",
+     "[db] rows closed",
+     "has-column true",
+     "result-error false",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "first",
+    "env": {},
+    "observed_stdout": [
+     "[db] query: PRAGMA table_info(forge_workspaces)",
+     "[db] rows closed",
+     "has-column true",
+     "result-error false",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "absent",
+    "env": {},
+    "observed_stdout": [
+     "[db] query: PRAGMA table_info(forge_sessions)",
+     "[db] rows closed",
+     "has-column false",
+     "result-error false",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "wide",
+    "env": {},
+    "observed_stdout": [
+     "[db] query: PRAGMA table_info(forge_workspaces)",
+     "[db] rows closed",
+     "has-column false",
+     "result-error true",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "",
+    "env": {
+     "RF_FAKEDB_FAIL": "query:1"
+    },
+    "observed_stdout": [
+     "[db] query failed: PRAGMA table_info(forge_workspaces)",
+     "has-column false",
+     "result-error true",
+     "returned"
+    ],
+    "observed_exit": 0
+   }
+  ],
+  "expected_category": "A",
+  "justification": "One result set, closed by a defer registered right after the successful query, on every return: the early true return mid-iteration (observed '[db] rows closed' before has-column true), the scan-error return (mode wide) and the exhausted-loop return. Query failure returns before anything is acquired. No transaction, no transfer, no use after close. One natural translation (rows owned locally, dropped/closed at scope end).",
+  "go_vet": "clean",
+  "source": {
+   "repo": "kenn-io/forge",
+   "commit": "7fad08d0ab8eefce383083534ab43bc108942dfd",
+   "file": "internal/db/migrations.go",
+   "line": 266,
+   "end": 297,
+   "func": "hasColumn",
+   "url": "https://github.com/kenn-io/forge/blob/7fad08d0ab8eefce383083534ab43bc108942dfd/internal/db/migrations.go#L266-L297"
+  },
+  "adaptation_notes": "fakedb returns one int column while SQLite returns six. The adaptation routes the Scan through scanTableInfo: by default it scans cid from the driver and fills name/type/notnull/default/pk from a stand-in catalogue (pragmaTableInfo); in mode wide it performs the original six-destination Scan, which fails against fakedb and exercises the scan-error return. Modes: first (matches cid 1, earliest return), absent (forge_sessions has no terminal_backend: loop runs out); RF_FAKEDB_FAIL=query:1 (query error)."
+ },
+ {
+  "id": "D07",
+  "name": "proxy_query_context",
+  "group": "db",
+  "file": "testdata/dev_v3/D07_proxy_query_context/main.go",
+  "description": "Driver-level proxy: rejects connections that are neither Queryer nor QueryerContext (ErrSkip); otherwise runs preQuery, registers a deferred postQuery closure that captures rows and err, calls the wrapped driver's QueryContext (or the legacy Query path after a ctx.Done check and argument conversion), and if the query hook fails closes the driver rows explicitly and returns an error; on success returns ownership of the rows to the caller.",
+  "input_path": "testdata/dev_v3/input.txt",
+  "inputs": [
+   {
+    "mode": "",
+    "env": {},
+    "observed_stdout": [
+     "hook preQuery SELECT v FROM t WHERE id = ?",
+     "[db] query: SELECT v FROM t WHERE id = ? [7]",
+     "hook query trace-1 true",
+     "hook postQuery trace-1 rows true err false",
+     "query-returned rows true err false skip false",
+     "row 1",
+     "row 2",
+     "[db] rows closed",
+     "result-error false",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "nohooks",
+    "env": {},
+    "observed_stdout": [
+     "[db] query: SELECT v FROM t WHERE id = ? [7]",
+     "query-returned rows true err false skip false",
+     "row 1",
+     "row 2",
+     "[db] rows closed",
+     "result-error false",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "ctxnil",
+    "env": {},
+    "observed_stdout": [
+     "[db] query: SELECT v FROM t WHERE id = ? [7]",
+     "query-returned rows true err false skip false",
+     "row 1",
+     "row 2",
+     "[db] rows closed",
+     "result-error false",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "prefail",
+    "env": {},
+    "observed_stdout": [
+     "hook preQuery SELECT v FROM t WHERE id = ?",
+     "hook postQuery <nil> rows false err true",
+     "query-returned rows false err true skip false",
+     "result-error true",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "hookfail",
+    "env": {},
+    "observed_stdout": [
+     "hook preQuery SELECT v FROM t WHERE id = ?",
+     "[db] query: SELECT v FROM t WHERE id = ? [7]",
+     "hook query trace-1 true",
+     "[db] rows closed",
+     "hook postQuery trace-1 rows true err true",
+     "query-returned rows false err true skip false",
+     "result-error true",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "legacy",
+    "env": {},
+    "observed_stdout": [
+     "hook preQuery SELECT v FROM t WHERE id = ?",
+     "[db] query: SELECT v FROM t WHERE id = ? [7]",
+     "hook query trace-1 true",
+     "hook postQuery trace-1 rows true err false",
+     "query-returned rows true err false skip false",
+     "row 1",
+     "row 2",
+     "[db] rows closed",
+     "result-error false",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "named",
+    "env": {},
+    "observed_stdout": [
+     "hook preQuery SELECT v FROM t WHERE id = ?",
+     "hook postQuery trace-1 rows false err false",
+     "query-returned rows false err true skip false",
+     "result-error true",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "canceled",
+    "env": {},
+    "observed_stdout": [
+     "hook preQuery SELECT v FROM t WHERE id = ?",
+     "hook postQuery trace-1 rows false err false",
+     "query-returned rows false err true skip false",
+     "result-error true",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "noqueryer",
+    "env": {},
+    "observed_stdout": [
+     "query-returned rows false err true skip true",
+     "result-error true",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "",
+    "env": {
+     "RF_FAKEDB_FAIL": "query:1"
+    },
+    "observed_stdout": [
+     "hook preQuery SELECT v FROM t WHERE id = ?",
+     "[db] query failed: SELECT v FROM t WHERE id = ?",
+     "hook postQuery trace-1 rows false err true",
+     "query-returned rows false err true skip false",
+     "result-error true",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "legacy",
+    "env": {
+     "RF_FAKEDB_FAIL": "query:1"
+    },
+    "observed_stdout": [
+     "hook preQuery SELECT v FROM t WHERE id = ?",
+     "[db] query failed: SELECT v FROM t WHERE id = ?",
+     "hook postQuery trace-1 rows false err true",
+     "query-returned rows false err true skip false",
+     "result-error true",
+     "returned"
+    ],
+    "observed_exit": 0
+   }
+  ],
+  "expected_category": "B",
+  "justification": "No path leaks: rows are either returned to the caller (who closes them), closed explicitly on the hook-failure path, or never created. But ownership is split across paths: the success path transfers the driver rows out, the hook-failure path closes them locally, and the deferred postQuery closure still receives the rows variable after that explicit close (observed in hookfail: '[db] rows closed' then 'hook postQuery ... rows true err true'). In Rust the explicit close consumes the rows, so the deferred hook cannot also receive them; the translation must choose how postQuery observes the result (Option<&Rows>, a flag, or passing before close). In addition the deferred closure reads the outer err, which the legacy-path early returns (named args, canceled context) never assign, so postQuery is told err=false while the call fails (observed in named and canceled); the translation must reproduce that capture semantics deliberately. Well-defined behaviour with a necessary documented choice, i.e. B.",
+  "go_vet": "clean",
+  "source": {
+   "repo": "shogo82148/go-sql-proxy",
+   "commit": "9c1c7fb17a2e94846dd13c41842c03e9671591dd",
+   "file": "conn.go",
+   "line": 261,
+   "end": 311,
+   "func": "Conn.QueryContext",
+   "url": "https://github.com/shogo82148/go-sql-proxy/blob/9c1c7fb17a2e94846dd13c41842c03e9671591dd/conn.go#L261-L311"
+  },
+  "adaptation_notes": "Conn.QueryContext is unchanged. go-sql-proxy's hooks machinery is reduced to a hooks interface with preQuery/query/postQuery, HooksContext with function fields, and the original getHooks (context override with a typed-nil check); namedValuesToValues is copied. The wrapped driver.Conn is fakedb's connection obtained via sql.Conn.Raw; legacyConn exposes only driver.Queryer to reach the legacy branch and bareConn exposes neither to reach ErrSkip. main iterates and closes the returned driver rows. Modes: nohooks, ctxnil (typed-nil override disables hooks), prefail, hookfail, legacy, named (legacy path, named-parameter error), canceled (legacy path, canceled context), noqueryer; RF_FAKEDB_FAIL=query:1 with and without legacy."
+ },
+ {
+  "id": "D08",
+  "name": "query_show_config",
+  "group": "db",
+  "file": "testdata/dev_v3/D08_query_show_config/main.go",
+  "description": "Runs SHOW CONFIG, defers rows.Close(), reads the column count, builds the exposed-key set, then per row scans 3 or 4 columns (any other count returns an error), skips unexposed keys, parses the value as float and emits a gauge metric.",
+  "input_path": "testdata/dev_v3/input.txt",
+  "inputs": [
+   {
+    "mode": "",
+    "env": {},
+    "observed_stdout": [
+     "[db] query: SHOW CONFIG;",
+     "[db] rows closed",
+     "result-error true",
+     "error invalid number of SHOW CONFIG  columns: 1",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "",
+    "env": {
+     "RF_FAKEDB_FAIL": "query:1"
+    },
+    "observed_stdout": [
+     "[db] query failed: SHOW CONFIG;",
+     "result-error true",
+     "error error running SHOW CONFIG on database: fakedb: query failed",
+     "returned"
+    ],
+    "observed_exit": 0
+   }
+  ],
+  "expected_category": "A",
+  "justification": "One result set, closed by a defer registered right after the successful query, on every return; the column-count error return happens inside the rows loop and still closes the rows (observed '[db] rows closed' before the error). The query-failure path returns before acquisition. Metrics are sent on a channel the caller owns; no resource escapes. One natural translation.",
+  "go_vet": "clean",
+  "source": {
+   "repo": "prometheus-community/pgbouncer_exporter",
+   "commit": "42b4061de8d5c7c243c414e6188814f2de10dff7",
+   "file": "collector.go",
+   "line": 196,
+   "end": 247,
+   "func": "queryShowConfig",
+   "url": "https://github.com/prometheus-community/pgbouncer_exporter/blob/42b4061de8d5c7c243c414e6188814f2de10dff7/collector.go#L196-L247"
+  },
+  "adaptation_notes": "Function body unchanged; prometheus.Desc/NewDesc/BuildFQName/MustNewConstMetric and the slog logger are stand-ins. fakedb always returns a single int column, so the default run takes the 'invalid number of SHOW CONFIG columns: 1' return on the first row; the 3- and 4-column scan branches, the parse-error return and metric emission are kept in the code but cannot be reached with fakedb. Runs: default, RF_FAKEDB_FAIL=query:1."
+ },
+ {
+  "id": "D09",
+  "name": "sink_counts",
+  "group": "lock",
+  "file": "testdata/dev_v3/D09_sink_counts/main.go",
+  "description": "A sink records published ids in a map under a mutex (WriteTable, deferred unlock); counts takes the same mutex with deferred unlock, sums duplicates over the map and returns the total.",
+  "input_path": "testdata/dev_v3/input.txt",
+  "inputs": [
+   {
+    "mode": "",
+    "env": {},
+    "observed_stdout": [
+     "total 40",
+     "duplicated 0",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "dup",
+    "env": {},
+    "observed_stdout": [
+     "total 40",
+     "duplicated 15",
+     "returned"
+    ],
+    "observed_exit": 0
+   }
+  ],
+  "expected_category": "A",
+  "justification": "Both shared fields (seen, total) are accessed only inside critical sections that begin and end in one method via defer; counts returns copies of the values, not references into the protected map. Writers run concurrently and main calls counts after wg.Wait, so results are deterministic (total 40; duplicated 0 or 15 in dup mode). Maps directly to Mutex<{seen, total}> with a guard per method.",
+  "go_vet": "clean",
+  "source": {
+   "repo": "turbolytics/sql-flow",
+   "commit": "b17ca8ad1077c60ae1a6e6f91b4aa39c89ce9118",
+   "file": "internal/simulate/simulate.go",
+   "line": 321,
+   "end": 330,
+   "func": "sink.counts",
+   "url": "https://github.com/turbolytics/sql-flow/blob/b17ca8ad1077c60ae1a6e6f91b4aa39c89ce9118/internal/simulate/simulate.go#L321-L330"
+  },
+  "adaptation_notes": "Arrow's Table/Column/Chunked/array.Int64 are replaced by a minimal chunked Int64 column stand-in; sink, WriteTable, Flush and counts keep the original bodies. main runs four concurrent writers, each publishing one two-chunk table (ids overlap in mode dup), then prints counts."
+ },
+ {
+  "id": "D10",
+  "name": "query_file_reader",
+  "group": "lock",
+  "file": "testdata/dev_v3/D10_query_file_reader/main.go",
+  "description": "Takes the reader's RWMutex read lock (deferred RUnlock), opens the query log (missing file returns empty/not-found), defers file.Close(), and stream-decodes JSON entries: decode errors are logged and skipped, the first entry whose query matches is unmarshalled as a vector (logging unsupported types) and returned.",
+  "input_path": "testdata/dev_v3/input.txt",
+  "inputs": [
+   {
+    "mode": "",
+    "env": {},
+    "observed_stdout": [
+     "log error Unsupported type json.RawMessage: json: cannot unmarshal object into Go value of type main.Vector",
+     "query rate(a) vector[a=0.5,b=2] warnings 0",
+     "query rate(m) nil warnings 1",
+     "query rate(zzz) vector[] warnings 0",
+     "query rate(a) vector[a=0.5,b=2] warnings 0",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "missing",
+    "env": {},
+    "observed_stdout": [
+     "query rate(a) vector[] warnings 0",
+     "query rate(m) vector[] warnings 0",
+     "query rate(zzz) vector[] warnings 0",
+     "query rate(a) vector[] warnings 0",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "badline",
+    "env": {},
+    "observed_stdout": [
+     "log error Unsupported type json.RawMessage: json: cannot unmarshal object into Go value of type main.Vector",
+     "log error unable to decode entry: json: cannot unmarshal number into Go struct field QueryLogEntry.query of type string",
+     "log error unable to decode entry: json: cannot unmarshal number into Go struct field QueryLogEntry.query of type string",
+     "log error unable to decode entry: json: cannot unmarshal number into Go struct field QueryLogEntry.query of type string",
+     "log error unable to decode entry: json: cannot unmarshal number into Go struct field QueryLogEntry.query of type string",
+     "query rate(a) vector[a=0.5,b=2] warnings 0",
+     "query rate(m) nil warnings 1",
+     "query rate(zzz) vector[] warnings 0",
+     "query rate(a) vector[a=0.5,b=2] warnings 0",
+     "returned"
+    ],
+    "observed_exit": 0
+   }
+  ],
+  "expected_category": "A",
+  "justification": "Lock and file are both function-local: RLock with deferred RUnlock, then open with deferred close, released in reverse order on every return (not-found, match, end of stream). Readers only read; no shared field is written under the read lock. The mutex guards file access rather than in-memory data (filePath is immutable), which maps to an RwLock<()> (or a lock around the path) with a read guard spanning the function; that is the only lock role, so there is one natural translation. Concurrent readers are deterministic.",
+  "go_vet": "clean",
+  "source": {
+   "repo": "kiali/kiali",
+   "commit": "8e0fcd0bb45ed878da4794268ff7203c12864de1",
+   "file": "prometheus/client.go",
+   "line": 149,
+   "end": 186,
+   "func": "QueryFileReader.readFromFile",
+   "url": "https://github.com/kiali/kiali/blob/8e0fcd0bb45ed878da4794268ff7203c12864de1/prometheus/client.go#L149-L186"
+  },
+  "adaptation_notes": "prom_v1.API, model.Value/Vector/Sample and kiali's log are stand-ins (the logger buffers lines, printed sorted after wg.Wait); readFromFile and Query keep the original bodies (Query's variadic options dropped). main writes input.txt.prom-graph-gather.log and removes it, then runs four concurrent Query calls. Modes: missing (no log file), badline (an entry with a numeric query field: non-sticky decode error, skipped by every reader). A syntactically broken line is deliberately not exercised: json.Decoder's syntax error is sticky and More() keeps returning true, so the original loop never terminates (spins logging the same error while holding the read lock and the open file); noted as a real liveness bug outside the program's modes."
+ },
+ {
+  "id": "D11",
+  "name": "register_hooks",
+  "group": "lock",
+  "file": "testdata/dev_v3/D11_register_hooks/main.go",
+  "description": "Serialises whole-module hook registration with HooksStorage.registrationMu (deferred unlock): fast path if already registered (isRegistered takes the index RWMutex read lock), otherwise searches hooks, initialises each hook config and adds it to the indexes (AddHook takes the index write lock and replaces stale entries), then setRegistered (write lock) and records hasReadiness.",
+  "input_path": "testdata/dev_v3/input.txt",
+  "inputs": [
+   {
+    "mode": "",
+    "env": {},
+    "observed_stdout": [
+     "calls-registered 1 calls-fast-path 1",
+     "registered true has-readiness true",
+     "by-name batch/readiness,go/cleanup,hooks/010-init.py,hooks/030-sync.sh",
+     "by-binding kubernetes=2,onStartup=1,readiness=1,schedule=1",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "debug",
+    "env": {},
+    "observed_stdout": [
+     "log debug \"Found hooks\" count=4",
+     "log debug \"ModuleHook\" name=batch/readiness path=batch/readiness",
+     "log debug \"ModuleHook\" name=go/cleanup path=go/cleanup",
+     "log debug \"ModuleHook\" name=hooks/010-init.py path=hooks/010-init.py",
+     "log debug \"ModuleHook\" name=hooks/030-sync.sh path=hooks/030-sync.sh",
+     "log debug \"Register hooks\"",
+     "log debug \"module hook config print\" module_name=cert-manager hook_name=batch/readiness",
+     "log debug \"Module hook\" hook=batch/readiness hook.type=module path=batch/readiness bindings=readiness",
+     "log debug \"module hook config print\" module_name=cert-manager hook_name=go/cleanup",
+     "log debug \"Module hook\" hook=go/cleanup hook.type=module path=go/cleanup bindings=schedule,kubernetes",
+     "log debug \"module hook config print\" module_name=cert-manager hook_name=hooks/010-init.py",
+     "log debug \"Module hook\" hook=hooks/010-init.py hook.type=module path=hooks/010-init.py bindings=onStartup",
+     "log debug \"module hook config print\" module_name=cert-manager hook_name=hooks/030-sync.sh",
+     "log debug \"Module hook\" hook=hooks/030-sync.sh hook.type=module path=hooks/030-sync.sh bindings=kubernetes",
+     "call1 hooks 4 nil false err false batch/readiness,go/cleanup,hooks/010-init.py,hooks/030-sync.sh",
+     "registered true has-readiness true",
+     "by-name batch/readiness,go/cleanup,hooks/010-init.py,hooks/030-sync.sh",
+     "by-binding kubernetes=2,onStartup=1,readiness=1,schedule=1",
+     "log debug \"Module hooks already registered\"",
+     "call2 hooks 0 nil true err false ",
+     "registered true has-readiness true",
+     "by-name batch/readiness,go/cleanup,hooks/010-init.py,hooks/030-sync.sh",
+     "by-binding kubernetes=2,onStartup=1,readiness=1,schedule=1",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "searchfail",
+    "env": {},
+    "observed_stdout": [
+     "call1 hooks 0 nil true err true ",
+     "call1 error search module hooks failed: search module shell hooks: permission denied",
+     "registered false has-readiness false",
+     "by-name ",
+     "by-binding ",
+     "call2 hooks 0 nil true err true ",
+     "call2 error search module hooks failed: search module shell hooks: permission denied",
+     "registered false has-readiness false",
+     "by-name ",
+     "by-binding ",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "badconfig",
+    "env": {},
+    "observed_stdout": [
+     "call1 hooks 0 nil true err true ",
+     "call1 error register hooks: `cert-manager` module hook `hooks/010-init.py` --config invalid: exit status 1",
+     "registered false has-readiness false",
+     "by-name batch/readiness,go/cleanup",
+     "by-binding kubernetes=1,readiness=1,schedule=1",
+     "call2 hooks 4 nil false err false batch/readiness,go/cleanup,hooks/010-init.py,hooks/030-sync.sh",
+     "registered true has-readiness true",
+     "by-name batch/readiness,go/cleanup,hooks/010-init.py,hooks/030-sync.sh",
+     "by-binding kubernetes=2,onStartup=1,readiness=1,schedule=1",
+     "returned"
+    ],
+    "observed_exit": 0
+   }
+  ],
+  "expected_category": "B",
+  "justification": "All critical sections are function-local with deferred unlocks and the two locks are always taken in the same order (registrationMu, then the index lock inside isRegistered/AddHook/setRegistered), so behaviour is well defined: the concurrent default run always yields one registering call and one fast-path call. But registrationMu protects no field of its own; it serialises a check-then-act protocol across calls that take a second, finer lock, and bm.hasReadiness is written while holding only registrationMu. Rust ties a Mutex to data, so the translation must choose what registrationMu wraps (Mutex<()> as a pure serialiser vs moving hasReadiness/registered under it) and how the nested index lock relates to it. That is the documented-choice case.",
+  "go_vet": "clean",
+  "source": {
+   "repo": "flant/addon-operator",
+   "commit": "a96c960045e9f1fd33f27e4c4c2aeb60d42450bc",
+   "file": "pkg/module_manager/models/modules/basic.go",
+   "line": 338,
+   "end": 375,
+   "func": "BasicModule.RegisterHooks",
+   "url": "https://github.com/flant/addon-operator/blob/a96c960045e9f1fd33f27e4c4c2aeb60d42450bc/pkg/module_manager/models/modules/basic.go#L338-L375"
+  },
+  "adaptation_notes": "RegisterHooks, registerHooks, searchModuleHooks and the HooksStorage methods (from hook_storage.go in the same package; unused fields dropped) keep the original bodies. Shell/Go/batch hook discovery, hook --config execution (InitializeHookConfig), environment assembly and the deckhouse logger are stand-ins; hook config printing omits the V1 config object. Default mode: two goroutines call RegisterHooks concurrently with the logger at Info (goroutines never print). Sequential modes: debug (debug logging, second call takes the fast path), searchfail (search error, nothing registered), badconfig (the second hook's config fails once: the first call adds two hooks then errors, the retry re-adds them, replacing stale entries)."
+ },
+ {
+  "id": "D12",
+  "name": "stop_workspace",
+  "group": "lock",
+  "file": "testdata/dev_v3/D12_stop_workspace/main.go",
+  "description": "Takes a per-workspace stopping marker (BeginStopping increments a counter under m.mu; EndStopping deferred), waits for in-flight launches (waitInflight releases m.mu before blocking on a channel or ctx), snapshots and removes the workspace's sessions under an explicit m.mu Lock/Unlock (calling s.snapshot(), which takes s.mu), stops each session (tmux/ACP/process stand-ins), stops leftover ptyowner sessions, then waits for each session's done channel or ctx cancellation.",
+  "input_path": "testdata/dev_v3/input.txt",
+  "inputs": [
+   {
+    "mode": "",
+    "env": {},
+    "observed_stdout": [
+     "process stop ws1/agent",
+     "process stop ws1/shell",
+     "tmux kill forge-ws1-shell",
+     "remaining ws2/shell",
+     "stopping-markers 0 inflight 0",
+     "session ws1/shell stop-requested true closed true done true",
+     "session ws1/agent stop-requested true closed true done true",
+     "session ws2/shell stop-requested false closed false done false",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "inflight",
+    "env": {},
+    "observed_stdout": [
+     "claim true",
+     "process stop ws1/agent",
+     "process stop ws1/late",
+     "process stop ws1/shell",
+     "tmux kill forge-ws1-shell",
+     "remaining ws2/shell",
+     "stopping-markers 0 inflight 0",
+     "session ws1/shell stop-requested true closed true done true",
+     "session ws1/agent stop-requested true closed true done true",
+     "session ws2/shell stop-requested false closed false done false",
+     "session ws1/late stop-requested true closed true done true",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "cancel",
+    "env": {},
+    "observed_stdout": [
+     "claim true",
+     "remaining ws1/agent,ws1/shell,ws2/shell",
+     "stopping-markers 0 inflight 1",
+     "session ws1/shell stop-requested false closed false done false",
+     "session ws1/agent stop-requested false closed false done false",
+     "session ws2/shell stop-requested false closed false done false",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "tmuxfail",
+    "env": {},
+    "observed_stdout": [
+     "process stop ws1/agent",
+     "process stop ws1/shell",
+     "tmux kill forge-ws1-shell",
+     "warn \"stop workspace runtime session\" workspace_id=ws1 session_key=ws1/shell err=kill tmux session \"forge-ws1-shell\": no server running",
+     "remaining ws2/shell",
+     "stopping-markers 0 inflight 0",
+     "session ws1/shell stop-requested true closed true done true",
+     "session ws1/agent stop-requested true closed true done true",
+     "session ws2/shell stop-requested false closed false done false",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "ptyowner",
+    "env": {},
+    "observed_stdout": [
+     "process stop ws1/agent",
+     "process stop ws1/shell",
+     "ptyowner stop ws1/gone",
+     "ptyowner stop ws1/stored",
+     "tmux kill forge-ws1-shell",
+     "warn \"stop stored ptyowner runtime session\" workspace_id=ws1 session_key=ws1/gone err=not found",
+     "remaining ws2/shell",
+     "stopping-markers 0 inflight 0",
+     "session ws1/shell stop-requested true closed true done true",
+     "session ws1/agent stop-requested true closed true done true",
+     "session ws2/shell stop-requested false closed false done false",
+     "returned"
+    ],
+    "observed_exit": 0
+   },
+   {
+    "mode": "hang",
+    "env": {},
+    "observed_stdout": [
+     "process stop ws1/agent",
+     "process stop ws1/shell",
+     "tmux kill forge-ws1-shell",
+     "remaining ws2/shell",
+     "stopping-markers 0 inflight 0",
+     "session ws1/shell stop-requested true closed true done true",
+     "session ws1/agent stop-requested true closed true done false",
+     "session ws2/shell stop-requested false closed false done false",
+     "returned"
+    ],
+    "observed_exit": 0
+   }
+  ],
+  "expected_category": "B",
+  "justification": "Each mutex critical section begins and ends in one function (explicit Lock/Unlock pairs, nested m.mu -> s.mu in a fixed order), and the stopping marker is always released by the deferred EndStopping on all three returns (inflight wait cancelled, ctx expired while waiting for done, normal end; observed stopping-markers 0 in every mode). The behaviour is well defined, but the marker is a lock-like Begin/End protocol implemented as a counter under m.mu rather than a guard, documented as something callers also hold across larger flows, and waitInflight deliberately drops m.mu before blocking. Rust has no defer, so the translation must choose how to express the marker (an RAII StoppingGuard returned by BeginStopping vs explicit EndStopping on every return) and must keep the snapshot critical section as an explicit scope. Documented choice, B.",
+  "go_vet": "clean",
+  "source": {
+   "repo": "kenn-io/forge",
+   "commit": "7fad08d0ab8eefce383083534ab43bc108942dfd",
+   "file": "internal/workspace/localruntime/manager.go",
+   "line": 1227,
+   "end": 1276,
+   "func": "Manager.StopWorkspace",
+   "url": "https://github.com/kenn-io/forge/blob/7fad08d0ab8eefce383083534ab43bc108942dfd/internal/workspace/localruntime/manager.go#L1227-L1276"
+  },
+  "adaptation_notes": "StopWorkspace, BeginStopping, EndStopping, claimInflight, releaseInflight, waitInflight, stopSession, stopKnownPtyOwnerSessions, knownPtyOwnerSessionKeys and session.snapshot/markStopRequested/stop keep the original bodies (Manager/session fields they do not touch are dropped; snapshot drops the ExitedAt/ExitCode copies). tmux, ACP, the process lifecycle, the ptyowner runtime and slog are stand-ins that record events; because StopWorkspace walks m.sessions in map order, events/warnings are printed sorted after it returns. Modes: inflight (a launch claimed before the stop inserts a session and releases; it is picked up by the snapshot), cancel (unreleased claim plus cancelled ctx: early return, sessions untouched), tmuxfail (stopSession error logged), ptyowner (stored keys stopped, one fails), hang (a process ignores stop and cancels ctx: the done wait returns via ctx)."
+ }
+]

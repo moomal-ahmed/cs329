@@ -1,0 +1,2 @@
+Differential test ./testdata/devfeat/...: {'programs': 1, 'generated': 1, 'matches_go': 1, 'review': 0, 'unsupported': 0, 'compile_failed': 0, 'runs': 32, 'runs_identical': 32}
+  F01_range_switch_map               A  matches_go      runs 32/32  line 26: OWNED_GUARD

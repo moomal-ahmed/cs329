@@ -1,0 +1,59 @@
+Sealed set v2 (independently written, 30 programs): {'unsealed': '2026-11-29 00:50:25 PST', 'seal_checked': 32, 'seal_mismatches': [], 'programs': 30, 'categories_agree': 20, 'by_group': {'file': [8, 10], 'db': [6, 10], 'lock': [6, 10]}, 'confusion': {'A->A': 18, 'A->B': 2, 'A->C': 4, 'B->A': 2, 'B->C': 1, 'C->A': 1, 'C->C': 2}, 'conservative_errors': 7, 'unsafe_errors': 3, 'differential': {'programs': 30, 'generated': 0, 'matches_go': 0, 'review': 7, 'unsupported': 23, 'compile_failed': 0, 'runs': 0, 'runs_identical': 0}}
+  V01_du                               file  expected C decided C ok  ['fd@38=C']
+  V02_sync_result_save                 file  expected A decided A ok  ['syncFile@63=A']
+  V03_is_likely_binary                 file  expected A decided A ok  ['f@32=A']
+  V04_spool_archive                    file  expected C decided A MISMATCH  ['f@34=A', 'in@66=A']
+      f: A EXPLICIT_CLOSE review=[]
+      in: A OWNED_GUARD review=[]
+      label: The descriptor is closed exactly once, but the cleanup of the temp file is broken: the error returns are `return "", 0, err`, which assign name = "" before the deferred closure runs, so os.Remove(name) removes "" and the payload file is left on disk (observed in mode cancel: 'remove payload false', 'left in spool dir 1'). The intended remove-on-error never happens; the original bug is preserved.
+  V05_parse_proc_net                   file  expected A decided A ok  ['file@49=A']
+  V06_plan9_tty                        file  expected B decided A MISMATCH  ['cons@34=A', 'consctl@39=A', 'wctl@47=A']
+      cons: A OWNERSHIP_RETURN review=[]
+      consctl: A OWNERSHIP_RETURN review=[]
+      wctl: A OWNERSHIP_RETURN review=[]
+      label: Correct, but ownership of up to three files leaves the constructor inside a struct, one of them optional (nil when /dev/wctl is missing), and release happens in a separate idempotent Close method. A human must check that the struct owns the files and that the wctl nil case is handled.
+  V07_save_archive_manifest            file  expected A decided A ok  ['file@21=A']
+  V08_includefile_main                 file  expected A decided A ok  ['f@72=A']
+  V09_load_evidence_lines              file  expected A decided A ok  ['f@18=A']
+  V10_write_chunk                      file  expected A decided A ok  ['file@32=A']
+  V11_server_transaction               db    expected B decided A MISMATCH  ['tx@33=A', 'db@101=A']
+      tx: A OWNERSHIP_RETURN review=[]
+      db: A OWNED_GUARD review=[]
+      label: Correct when used as intended, but the transaction is owned by a returned closure stored across the server's mutable db field (not concurrency-safe by its own comment); release depends on the caller invoking the closure exactly once, and on Begin failure the closure panics instead of rolling back. A human must check the hand-off.
+  V12_list_tasks_from_db               db    expected A decided A ok  ['rows@109=A', 'db@156=A', 'lock TaskScheduler=A']
+  V13_albums_without_images            db    expected A decided A ok  ['rows@79=A', 'rows@96=A', 'db@143=A']
+  V14_list_config_by_prefix            db    expected A decided A ok  ['rows@52=A', 'sqlDB@75=A']
+  V15_sqlite_order                     db    expected A decided A ok  ['rows@28=A', 'rows@62=A', 'db@89=A']
+  V16_integration_save                 db    expected A decided C MISMATCH  ['tx@60=C', 'db@129=A']
+      tx: C REVIEW review=['a path leaves the transaction unfinished (neither committed nor rolled back) (may still be open when V16_integration_save.(*repository).Save returns at line 101 (state Open)); is that intended?', 'a path leaves the transaction unfinished (neither committed nor rolled back) (may still be open when V16_integration_save.(*repository).Save returns at line 106 (state Open)); is that intended?', 'a path leaves the transaction unfinished (neither committed nor rolled back) (may still be open when V16_integration_save.(*repository).Save returns at line 116 (state Open)); is that intended?', 'a path leaves the transaction unfinished (neither committed nor rolled back) (may still be open when V16_integration_save.(*repository).Save returns at line 119 (state Open)); is that intended?']
+      db: A OWNED_GUARD review=[]
+      label: Single transaction: the deferred Rollback ends it on every error path and is a no-op after a successful Commit (database/sql returns ErrTxDone without reaching the driver, so no second [db] line).
+  V17_list_accounts                    db    expected A decided A ok  ['rows@68=A', 'db@97=A']
+  V18_telemetry_integrity              db    expected A decided A ok  ['rows@31=A', 'db@68=A']
+  V19_dashboard_window_rows            db    expected A decided C MISMATCH  ['rows@75=C', 'rows@80=C', 'db@144=A']
+      rows: C REVIEW review=['a path leaves the rows open (may still be open when V19_dashboard_window_rows.(*SQLitePIIMappingDB).DashboardWindowRows returns at line 83 (state MaybeOpen)); is that intended?', 'a path leaves the rows open (may still be open when V19_dashboard_window_rows.(*SQLitePIIMappingDB).DashboardWindowRows returns at line 87 (state Open|Closed|Failed)); is that intended?']
+      rows: C REVIEW review=['a path leaves the rows open (may still be open when V19_dashboard_window_rows.(*SQLitePIIMappingDB).DashboardWindowRows returns at line 83 (state MaybeOpen)); is that intended?', 'a path leaves the rows open (may still be open when V19_dashboard_window_rows.(*SQLitePIIMappingDB).DashboardWindowRows returns at line 87 (state Open|Closed|Failed)); is that intended?']
+      db: A OWNED_GUARD review=[]
+      label: The rows variable is assigned in either branch and closed by a single defer after the shared error check; the helper borrows the rows and never closes them.
+  V20_restart_warning_sessions         db    expected A decided B MISMATCH  ['rows@46=A', 'db@84=B']
+      rows: A ROWS_GUARD review=[]
+      db: B GLOBAL_OWNER | OWNED_GUARD review=[]
+      label: Single result set closed by a deferred closure on every path after a successful query.
+  V21_cache_get_expiration             lock  expected A decided A ok  ['lock cache=A']
+  V22_dir_info_cache_store             lock  expected A decided A ok  ['lock DirInfoCache=A']
+  V23_has_int32_field                  lock  expected A decided A ok  ['lock Accumulator=A']
+  V24_finish_run                       lock  expected A decided C MISMATCH  ['lock AsyncSchedulingRunner=C']
+      lock AsyncSchedulingRunner: C REVIEW review=['field cycleNumber is accessed under mu on 2 of 3 accesses but not at testdata/sealed_v3/V24_finish_run/main.go:142 read in V24_finish_run.main: data race, or a deliberate unsynchronized access?'] facts=['field cancelFn: guarded (5/5 accesses hold mu, 2 writes)', 'field cancelRequested: guarded (3/3 accesses hold mu, 2 writes)', 'field cycleNumber: inconsistent (2/3 accesses hold mu, 1 writes)', 'field logs: guarded (2/2 accesses hold mu, 0 writes)', 'field result: guarded (6/6 accesses hold mu, 1 writes)', 'field runDone: guarded (3/3 accesses hold mu, 2 writes)', 'field state: guarded (7/7 accesses hold mu, 4 writes)']
+      label: One Lock with a deferred Unlock and no early returns; the channel close and cancel happen once per run under the lock.
+  V25_cert_holder_update               lock  expected C decided C ok  ['lock certificateHolder=C', 'lock transport=C']
+  V26_create_image                     lock  expected A decided B MISMATCH  ['lock manager=B']
+      lock manager: B MUTEX_INNER + LOCKED_HELPER review=[] facts=['field images: guarded (7/7 accesses hold createMu, 0 writes)', 'field ociClient: unguarded-read (0/2 accesses hold , 0 writes)', 'field queue: guarded (4/4 accesses hold createMu, 1 writes)', 'helpers run with the lock held by every caller: V26_create_image.(*manager).checkCachedMachinePlatform, V26_create_image.(*manager).createAndQueueImage, V26_create_image.(*manager).reuseExistingImage']
+      label: createMu is locked once, after all fallible pre-checks, with a deferred unlock covering every return in the critical section; the context cancel is deferred too.
+  V27_heap_pop                         lock  expected B decided C MISMATCH  ['lock Heap=C']
+      lock Heap: C REVIEW review=['field data is accessed under lock on 7 of 8 accesses but not at testdata/sealed_v3/V27_heap_pop/main.go:94 read in V27_heap_pop.(*Heap).Add: data race, or a deliberate unsynchronized access?'] facts=['field closed: guarded (3/3 accesses hold lock, 1 writes)', 'field data: inconsistent (7/8 accesses hold lock, 0 writes)']
+      label: Lock and deferred unlock are balanced, but cond.Wait releases and re-acquires the lock inside the loop, so the critical section is not contiguous. A human must check that the condition variable is tied to the same lock and that state is re-checked after each wake-up.
+  V28_upload_userdata_script           lock  expected A decided C MISMATCH  ['lock App=C']
+      lock App: C REVIEW review=['field customDeploymentService is accessed under mu on 2 of 4 accesses but not at testdata/sealed_v3/V28_upload_userdata_script/main.go:229 write in V28_upload_userdata_script.main; testdata/sealed_v3/V28_upload_userdata_script/main.go:232 write in V28_upload_userdata_script.main: data race, or a deliberate unsynchronized access?', 'field project is accessed under mu on 2 of 3 accesses but not at testdata/sealed_v3/V28_upload_userdata_script/main.go:222 write in V28_upload_userdata_script.main: data race, or a deliberate unsynchronized access?'] facts=['field customDeploymentService: inconsistent (2/4 accesses hold mu, 2 writes)', 'field project: inconsistent (2/3 accesses hold mu, 1 writes)']
+      label: The mutex is held only for the snapshot and released before any early return; client and session are each closed exactly once by defers registered right after successful creation (session before client).
+  V29_batch_put                        lock  expected A decided A ok  ['lock Batch=A', 'lock dsBatch=A']
+  V30_new_portal_service               lock  expected A decided A ok  ['lock KubeDNS=A']

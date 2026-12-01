@@ -1,0 +1,154 @@
+{
+ "pattern": "./testdata/devfeat/...",
+ "summary": {
+  "programs": 1,
+  "generated": 1,
+  "matches_go": 1,
+  "review": 0,
+  "unsupported": 0,
+  "compile_failed": 0,
+  "runs": 32,
+  "runs_identical": 32
+ },
+ "rows": [
+  {
+   "program": "F01_range_switch_map",
+   "category": "A",
+   "status": "matches_go",
+   "forms": [
+    "line 26: OWNED_GUARD"
+   ],
+   "unsupported": [],
+   "runs": [
+    {
+     "run": "mode=- inject=-",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=begin:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=exec:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=commit:3",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:1",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:2",
+     "match": true
+    },
+    {
+     "run": "mode=- inject=rollback:3",
+     "match": true
+    },
+    {
+     "run": "mode=skip inject=-",
+     "match": true
+    },
+    {
+     "run": "mode=skip inject=begin:1",
+     "match": true
+    },
+    {
+     "run": "mode=skip inject=begin:2",
+     "match": true
+    },
+    {
+     "run": "mode=skip inject=begin:3",
+     "match": true
+    },
+    {
+     "run": "mode=skip inject=exec:1",
+     "match": true
+    },
+    {
+     "run": "mode=skip inject=exec:2",
+     "match": true
+    },
+    {
+     "run": "mode=skip inject=exec:3",
+     "match": true
+    },
+    {
+     "run": "mode=skip inject=commit:1",
+     "match": true
+    },
+    {
+     "run": "mode=skip inject=commit:2",
+     "match": true
+    },
+    {
+     "run": "mode=skip inject=commit:3",
+     "match": true
+    },
+    {
+     "run": "mode=skip inject=rollback:1",
+     "match": true
+    },
+    {
+     "run": "mode=skip inject=rollback:2",
+     "match": true
+    },
+    {
+     "run": "mode=skip inject=rollback:3",
+     "match": true
+    },
+    {
+     "run": "mode=- os-inject=open#1 fails",
+     "match": true
+    },
+    {
+     "run": "mode=- os-inject=first close fails",
+     "match": true
+    },
+    {
+     "run": "mode=skip os-inject=open#1 fails",
+     "match": true
+    },
+    {
+     "run": "mode=skip os-inject=first close fails",
+     "match": true
+    },
+    {
+     "run": "missing file",
+     "match": true
+    },
+    {
+     "run": "no arguments",
+     "match": true
+    }
+   ]
+  }
+ ]
+}

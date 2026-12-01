@@ -1,0 +1,26 @@
+RescFlow on the real sample (baseline) - agreed labels only
+set        group    n  analyzed       agree  missed C  false C  no-res  confusion label->rescflow
+fresh/test all     88    87 (98%)   44/87 (50%)    0/2     27/84      7   A->A:41 A->B:9 A->C:25 A->X:7 B->C:2 C->C:2 X->X:1
+fresh/test db      28    28 (100%)   16/28 (57%)    0/0      8/27      4   A->A:15 A->C:8 A->X:4 X->X:1
+fresh/test file    30    29 (96%)   24/29 (82%)    0/1      4/28      0   A->A:23 A->B:1 A->C:2 B->C:2 C->C:1
+fresh/test lock    30    30 (100%)    4/30 (13%)    0/1     15/29      3   A->A:3 A->B:8 A->C:15 A->X:3 C->C:1
+main/dev   all     74    69 (93%)   33/69 (47%)    3/8     22/59      8   A->A:27 A->B:2 A->C:21 A->X:5 B->A:1 B->C:1 B->X:2 C->A:2 C->C:5 C->X:1 X->C:1 X->X:1
+main/dev   db      25    24 (96%)   14/24 (58%)    1/3      4/19      5   A->A:11 A->C:4 A->X:2 B->X:2 C->C:2 C->X:1 X->C:1 X->X:1
+main/dev   file    24    22 (91%)   12/22 (54%)    2/4      5/18      2   A->A:10 A->C:5 A->X:2 B->A:1 C->A:2 C->C:2
+main/dev   lock    25    23 (92%)    7/23 (30%)    0/1     13/22      1   A->A:6 A->B:2 A->C:12 A->X:1 B->C:1 C->C:1
+main/test  all    290   249 (85%)  137/249(55%)    4/24    73/217    22   A->A:109 A->B:9 A->C:69 A->X:21 B->A:4 B->C:4 B->X:1 C->A:4 C->C:20 X->X:8
+main/test  db      96    80 (83%)   52/80 (65%)    0/4     15/68     13   A->A:40 A->C:13 A->X:13 B->C:2 C->C:4 X->X:8
+main/test  file    96    85 (88%)   54/85 (63%)    3/18    21/67      3   A->A:39 A->C:19 A->X:2 B->A:4 B->C:2 B->X:1 C->A:3 C->C:15
+main/test  lock    98    84 (85%)   31/84 (36%)    1/2     37/82      6   A->A:30 A->B:9 A->C:37 A->X:6 C->A:1 C->C:1
+
+Why functions were not analyzed (top reasons):
+    28  GOOS=windows: package not analyzed (no load issue reported; dependency errors)
+    17  GOOS=windows: /Users/moomalahmed/Documents/Stanford /Fall 2026/CS 329/cs329/cs329m_rescflo
+     3  GOOS=windows: main.go:20:12: pattern all:frontend/dist: no matching files found
+     1  timeout (900s) GOOS=linux
+
+Bug-fix pairs: RescFlow flags (category C on a changed function) at the buggy / fixed commit
+  dev  real bugs         n=20  analyzed=13  flagged buggy=6   flagged fixed=6   flagged buggy & clear after fix=1
+  dev  not cleanup bugs  n=4   analyzed=3   flagged buggy=0   flagged fixed=0   flagged buggy & clear after fix=0
+  test real bugs         n=10  analyzed=9   flagged buggy=2   flagged fixed=2   flagged buggy & clear after fix=0
+  test not cleanup bugs  n=10  analyzed=9   flagged buggy=0   flagged fixed=1   flagged buggy & clear after fix=0

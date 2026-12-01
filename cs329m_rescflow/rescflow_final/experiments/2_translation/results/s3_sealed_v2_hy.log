@@ -1,0 +1,55 @@
+Differential test ./testdata/sealed_v2/...: {'programs': 24, 'generated': 11, 'matches_go': 10, 'review': 11, 'unsupported': 2, 'compile_failed': 0, 'runs': 254, 'runs_identical': 227}
+  S01_copy_to_temp_sync              A  unsupported     runs 0/0  
+      unsupported: line 18: call to os.CreateTemp (no model for it)
+      unsupported: line 22: call to dst.Name (no model for it)
+  S02_open_validate_helper           A  matches_go      runs 45/45  line 19: RUSTYGO_BRIDGE (errors.New); line 22: RUSTYGO_BRIDGE (errors.New); line 36: OWNED_GUARD
+  S03_retry_open_loop                C  review          runs 0/0  
+  S04_header_fast_path               C  review          runs 0/0  
+  S05_strict_close                   C  review          runs 0/0  
+  S06_verify_after_close             C  review          runs 0/0  
+  S07_optional_second_file           A  matches_go      runs 46/46  line 16: OWNED_GUARD; line 22: OPTION_GUARD
+  S08_count_lines_borrow             A  matches_go      runs 30/30  line 28: OWNED_GUARD
+  S09_transfer_guarded_rollback      A  matches_go      runs 15/15  line 19: CELL_CLOSURE_GUARD; line 49: OWNED_GUARD
+  S10_sum_rows_helper                A  matches_go      runs 15/15  line 20: OWNED_GUARD; line 37: TX_GUARD; line 64: OWNED_GUARD
+  S11_begin_with_lock_helper         A  matches_go      runs 15/15  line 32: TX_GUARD; line 54: OWNED_GUARD
+  S12_return_without_rollback        C  review          runs 0/0  
+  S13_commit_partial_on_error        A  matches_go      runs 15/15  line 19: TX_GUARD; line 46: OWNED_GUARD
+  S14_audit_after_commit             C  review          runs 0/0  
+  S15_batch_loop_per_tx              A  matches_go      runs 15/15  line 19: TX_GUARD; line 53: OWNED_GUARD
+  S16_explicit_rollback_branches     A  matches_go      runs 15/15  line 46: OWNED_GUARD
+  S17_counter_and_log                A  differs         runs 1/28  struct Tracker: MUTEX_INNER (Mutex<TrackerInner>); line 25: SCOPE_GUARD (deferred unlock); line 32: SCOPE_GUARD (deferred unlock); line 43: THREAD_SCOPE (WaitGroup fork/join); line 49: RUSTYGO_BRIDGE (fmt.Sprintf)
+      DIFF mode=- inject=-: go={'rc': 0, 'out': 'hits 12\nseen 12 w0-0 w3-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=- inject=begin:1: go={'rc': 0, 'out': 'hits 12\nseen 12 w0-0 w3-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=- inject=begin:2: go={'rc': 0, 'out': 'hits 12\nseen 12 w0-0 w3-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=- inject=begin:3: go={'rc': 0, 'out': 'hits 12\nseen 12 w0-0 w3-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=- inject=exec:1: go={'rc': 0, 'out': 'hits 12\nseen 12 w0-0 w3-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=- inject=exec:2: go={'rc': 0, 'out': 'hits 12\nseen 12 w0-0 w3-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=- inject=exec:3: go={'rc': 0, 'out': 'hits 12\nseen 12 w0-0 w3-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=- inject=commit:1: go={'rc': 0, 'out': 'hits 12\nseen 12 w0-0 w3-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=- inject=commit:2: go={'rc': 0, 'out': 'hits 12\nseen 12 w0-0 w3-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=- inject=commit:3: go={'rc': 0, 'out': 'hits 12\nseen 12 w0-0 w3-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=- inject=rollback:1: go={'rc': 0, 'out': 'hits 12\nseen 12 w0-0 w3-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=- inject=rollback:2: go={'rc': 0, 'out': 'hits 12\nseen 12 w0-0 w3-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=- inject=rollback:3: go={'rc': 0, 'out': 'hits 12\nseen 12 w0-0 w3-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=wide inject=-: go={'rc': 0, 'out': 'hits 24\nseen 24 w0-0 w7-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=wide inject=begin:1: go={'rc': 0, 'out': 'hits 24\nseen 24 w0-0 w7-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=wide inject=begin:2: go={'rc': 0, 'out': 'hits 24\nseen 24 w0-0 w7-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=wide inject=begin:3: go={'rc': 0, 'out': 'hits 24\nseen 24 w0-0 w7-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=wide inject=exec:1: go={'rc': 0, 'out': 'hits 24\nseen 24 w0-0 w7-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=wide inject=exec:2: go={'rc': 0, 'out': 'hits 24\nseen 24 w0-0 w7-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=wide inject=exec:3: go={'rc': 0, 'out': 'hits 24\nseen 24 w0-0 w7-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=wide inject=commit:1: go={'rc': 0, 'out': 'hits 24\nseen 24 w0-0 w7-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=wide inject=commit:2: go={'rc': 0, 'out': 'hits 24\nseen 24 w0-0 w7-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=wide inject=commit:3: go={'rc': 0, 'out': 'hits 24\nseen 24 w0-0 w7-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=wide inject=rollback:1: go={'rc': 0, 'out': 'hits 24\nseen 24 w0-0 w7-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=wide inject=rollback:2: go={'rc': 0, 'out': 'hits 24\nseen 24 w0-0 w7-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF mode=wide inject=rollback:3: go={'rc': 0, 'out': 'hits 24\nseen 24 w0-0 w7-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+      DIFF missing file: go={'rc': 0, 'out': 'hits 12\nseen 12 w0-0 w3-2\nreturned\n', 'err1': '', 'os': ''} rust={'rc': 2, 'out': '', 'err1': 'panic: a scoped thread panicked', 'os': ''}
+  S18_rwmutex_config_readers         A  unsupported     runs 0/0  
+      unsupported: line 58: write to a slice element inside a goroutine (shared across threads)
+  S19_locked_helper                  B  matches_go      runs 15/15  struct Queue: MUTEX_INNER (Mutex<QueueInner>); pushLocked: LOCKED_HELPER (takes the guard); line 30: SCOPE_GUARD (deferred unlock); line 36: SCOPE_GUARD (deferred unlock); line 44: THREAD_SCOPE (WaitGroup fork/join)
+  S20_unlock_before_slow_work        C  review          runs 0/0  
+  S21_string_reads_unlocked          C  review          runs 0/0  
+  S22_ordered_account_locks          C  review          runs 0/0  
+  S23_begin_end_split_lock           C  review          runs 0/0  
+  S24_counter_under_rlock            C  review          runs 0/0  

@@ -1,0 +1,212 @@
+{
+ "seed": 3292,
+ "rule": "per group: 4 functions of 10-80 lines from sample main/dev, one per repo",
+ "functions": [
+  {
+   "group": "file",
+   "frame": "main",
+   "split": "dev",
+   "repo": "flant/addon-operator",
+   "commit": "a96c960045e9f1fd33f27e4c4c2aeb60d42450bc",
+   "file": "pkg/module_manager/scheduler/extenders/static/static.go",
+   "line": 26,
+   "end": 82,
+   "func": "NewExtender",
+   "lines": 57,
+   "has_defer": true,
+   "calls": [
+    "os.Open"
+   ],
+   "url": "https://github.com/flant/addon-operator/blob/a96c960045e9f1fd33f27e4c4c2aeb60d42450bc/pkg/module_manager/scheduler/extenders/static/static.go#L26-L82"
+  },
+  {
+   "group": "file",
+   "frame": "main",
+   "split": "dev",
+   "repo": "Consensys-Incorporated/gnark",
+   "commit": "38a87d1f251ce97e801bc6ee35ee5c4360c095f7",
+   "file": "profile/profile.go",
+   "line": 166,
+   "end": 198,
+   "func": "Profile.Stop",
+   "lines": 33,
+   "has_defer": false,
+   "calls": [
+    "os.Create"
+   ],
+   "url": "https://github.com/Consensys-Incorporated/gnark/blob/38a87d1f251ce97e801bc6ee35ee5c4360c095f7/profile/profile.go#L166-L198"
+  },
+  {
+   "group": "file",
+   "frame": "main",
+   "split": "dev",
+   "repo": "kenn-io/forge",
+   "commit": "7fad08d0ab8eefce383083534ab43bc108942dfd",
+   "file": "internal/pathidentity/canonical_linux.go",
+   "line": 15,
+   "end": 29,
+   "func": "canonicalExistingFromProc",
+   "lines": 15,
+   "has_defer": true,
+   "calls": [
+    "os.Open"
+   ],
+   "url": "https://github.com/kenn-io/forge/blob/7fad08d0ab8eefce383083534ab43bc108942dfd/internal/pathidentity/canonical_linux.go#L15-L29"
+  },
+  {
+   "group": "file",
+   "frame": "main",
+   "split": "dev",
+   "repo": "vmware/terraform-provider-vsphere",
+   "commit": "a0dbf7f93e3e0057e5ed2a1216930b5caa4899ad",
+   "file": "vsphere/internal/helper/ovfdeploy/ovf_helper.go",
+   "line": 270,
+   "end": 333,
+   "func": "GetOvfDescriptor",
+   "lines": 64,
+   "has_defer": true,
+   "calls": [
+    "os.Open"
+   ],
+   "url": "https://github.com/vmware/terraform-provider-vsphere/blob/a0dbf7f93e3e0057e5ed2a1216930b5caa4899ad/vsphere/internal/helper/ovfdeploy/ovf_helper.go#L270-L333"
+  },
+  {
+   "group": "db",
+   "frame": "main",
+   "split": "dev",
+   "repo": "timescale/timescaledb-parallel-copy",
+   "commit": "2ea6d92131f94967df08d5e70c1c766719eb0287",
+   "file": "pkg/csvcopy/db.go",
+   "line": 35,
+   "end": 52,
+   "func": "CopyFromLines",
+   "lines": 18,
+   "has_defer": false,
+   "calls": [
+    ".Conn"
+   ],
+   "url": "https://github.com/timescale/timescaledb-parallel-copy/blob/2ea6d92131f94967df08d5e70c1c766719eb0287/pkg/csvcopy/db.go#L35-L52"
+  },
+  {
+   "group": "db",
+   "frame": "main",
+   "split": "dev",
+   "repo": "kenn-io/forge",
+   "commit": "7fad08d0ab8eefce383083534ab43bc108942dfd",
+   "file": "internal/db/migrations.go",
+   "line": 266,
+   "end": 297,
+   "func": "hasColumn",
+   "lines": 32,
+   "has_defer": true,
+   "calls": [
+    ".QueryContext"
+   ],
+   "url": "https://github.com/kenn-io/forge/blob/7fad08d0ab8eefce383083534ab43bc108942dfd/internal/db/migrations.go#L266-L297"
+  },
+  {
+   "group": "db",
+   "frame": "main",
+   "split": "dev",
+   "repo": "shogo82148/go-sql-proxy",
+   "commit": "9c1c7fb17a2e94846dd13c41842c03e9671591dd",
+   "file": "conn.go",
+   "line": 261,
+   "end": 311,
+   "func": "Conn.QueryContext",
+   "lines": 51,
+   "has_defer": true,
+   "calls": [
+    ".Query",
+    ".QueryContext"
+   ],
+   "url": "https://github.com/shogo82148/go-sql-proxy/blob/9c1c7fb17a2e94846dd13c41842c03e9671591dd/conn.go#L261-L311"
+  },
+  {
+   "group": "db",
+   "frame": "main",
+   "split": "dev",
+   "repo": "prometheus-community/pgbouncer_exporter",
+   "commit": "42b4061de8d5c7c243c414e6188814f2de10dff7",
+   "file": "collector.go",
+   "line": 196,
+   "end": 247,
+   "func": "queryShowConfig",
+   "lines": 52,
+   "has_defer": true,
+   "calls": [
+    ".Query"
+   ],
+   "url": "https://github.com/prometheus-community/pgbouncer_exporter/blob/42b4061de8d5c7c243c414e6188814f2de10dff7/collector.go#L196-L247"
+  },
+  {
+   "group": "lock",
+   "frame": "main",
+   "split": "dev",
+   "repo": "turbolytics/sql-flow",
+   "commit": "b17ca8ad1077c60ae1a6e6f91b4aa39c89ce9118",
+   "file": "internal/simulate/simulate.go",
+   "line": 321,
+   "end": 330,
+   "func": "sink.counts",
+   "lines": 10,
+   "has_defer": true,
+   "calls": [
+    ".Lock"
+   ],
+   "url": "https://github.com/turbolytics/sql-flow/blob/b17ca8ad1077c60ae1a6e6f91b4aa39c89ce9118/internal/simulate/simulate.go#L321-L330"
+  },
+  {
+   "group": "lock",
+   "frame": "main",
+   "split": "dev",
+   "repo": "kiali/kiali",
+   "commit": "8e0fcd0bb45ed878da4794268ff7203c12864de1",
+   "file": "prometheus/client.go",
+   "line": 149,
+   "end": 186,
+   "func": "QueryFileReader.readFromFile",
+   "lines": 38,
+   "has_defer": true,
+   "calls": [
+    ".RLock",
+    "os.Open"
+   ],
+   "url": "https://github.com/kiali/kiali/blob/8e0fcd0bb45ed878da4794268ff7203c12864de1/prometheus/client.go#L149-L186"
+  },
+  {
+   "group": "lock",
+   "frame": "main",
+   "split": "dev",
+   "repo": "flant/addon-operator",
+   "commit": "a96c960045e9f1fd33f27e4c4c2aeb60d42450bc",
+   "file": "pkg/module_manager/models/modules/basic.go",
+   "line": 338,
+   "end": 375,
+   "func": "BasicModule.RegisterHooks",
+   "lines": 38,
+   "has_defer": true,
+   "calls": [
+    ".Lock"
+   ],
+   "url": "https://github.com/flant/addon-operator/blob/a96c960045e9f1fd33f27e4c4c2aeb60d42450bc/pkg/module_manager/models/modules/basic.go#L338-L375"
+  },
+  {
+   "group": "lock",
+   "frame": "main",
+   "split": "dev",
+   "repo": "kenn-io/forge",
+   "commit": "7fad08d0ab8eefce383083534ab43bc108942dfd",
+   "file": "internal/workspace/localruntime/manager.go",
+   "line": 1227,
+   "end": 1276,
+   "func": "Manager.StopWorkspace",
+   "lines": 50,
+   "has_defer": true,
+   "calls": [
+    ".Lock"
+   ],
+   "url": "https://github.com/kenn-io/forge/blob/7fad08d0ab8eefce383083534ab43bc108942dfd/internal/workspace/localruntime/manager.go#L1227-L1276"
+  }
+ ]
+}

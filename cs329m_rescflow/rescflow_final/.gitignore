@@ -2,6 +2,8 @@
 __pycache__/
 *.pyc
 target/
-# build outputs (rebuild with the commands in README.pdf)
-/rescflow/rescflow
+# build outputs and script output (committed results live in experiments/)
+/tool/rescflow
+/tool/results/
+/sample/funcscan/funcscan
 *.dylib

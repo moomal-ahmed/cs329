@@ -1,0 +1,58 @@
+Differential test ./testdata/sealed_v2/...: {'programs': 24, 'generated': 6, 'matches_go': 6, 'review': 11, 'unsupported': 6, 'compile_failed': 1, 'runs': 90, 'runs_identical': 90}
+  S01_copy_to_temp_sync              A  unsupported     runs 0/0  
+      unsupported: line 18: call to os.CreateTemp (no model for it)
+      unsupported: line 22: call to dst.Name (no model for it)
+      unsupported: line 28: call to io.Copy (no model for it)
+      unsupported: line 34: call to dst.Sync (no model for it)
+  S02_open_validate_helper           A  unsupported     runs 0/0  
+      unsupported: line 18: call to st.Size (no model for it)
+  S03_retry_open_loop                C  review          runs 0/0  
+  S04_header_fast_path               C  review          runs 0/0  
+  S05_strict_close                   C  review          runs 0/0  
+  S06_verify_after_close             C  review          runs 0/0  
+  S07_optional_second_file           A  compile_failed  runs 0/0  line 16: OWNED_GUARD; line 22: OPTION_GUARD
+      error[E0597]: `b` does not live long enough
+        --> src/main.rs:36:13
+         |
+      28 | let b = RefCell::new(__t6);
+         |     - binding `b` declared here
+      ...
+      36 | let __c11 = &b;
+         |             ^^ borrowed value does not live long enough
+      ...
+      39 | }
+         | - `b` dropped here while still borrowed
+      ...
+      44 | }
+         | - borrow might be used here, when `_d2` is dropped and runs the destructor for type `Option<Defer<{closure@src/main.rs:37:23: 37:30}>>`
+         |
+         = note: values in a scope are dropped in the opposite order they are defined
+      
+      For more information about this error, try `rustc --explain E0597`.
+      error: could not compile `gen_s07_optional_second_file` (bin "prog") due to 1 previous error
+  S08_count_lines_borrow             A  unsupported     runs 0/0  
+      unsupported: line 13: call to bufio.NewScanner (no model for it)
+      unsupported: line 15: call to sc.Scan (no model for it)
+      unsupported: line 18: call to sc.Err (no model for it)
+  S09_transfer_guarded_rollback      A  matches_go      runs 15/15  line 19: CELL_CLOSURE_GUARD; line 49: OWNED_GUARD
+  S10_sum_rows_helper                A  unsupported     runs 0/0  
+      unsupported: line 15: Tx.Query (no model for this database/sql method yet)
+      unsupported: line 22: Rows.Next (no model for this database/sql method yet)
+      unsupported: line 24: Rows.Scan (no model for this database/sql method yet)
+      unsupported: line 29: Rows.Err (no model for this database/sql method yet)
+  S11_begin_with_lock_helper         A  matches_go      runs 15/15  line 32: TX_GUARD; line 54: OWNED_GUARD
+  S12_return_without_rollback        C  review          runs 0/0  
+  S13_commit_partial_on_error        A  matches_go      runs 15/15  line 19: TX_GUARD; line 46: OWNED_GUARD
+  S14_audit_after_commit             C  review          runs 0/0  
+  S15_batch_loop_per_tx              A  matches_go      runs 15/15  line 19: TX_GUARD; line 53: OWNED_GUARD
+  S16_explicit_rollback_branches     A  matches_go      runs 15/15  line 46: OWNED_GUARD
+  S17_counter_and_log                A  unsupported     runs 0/0  
+      unsupported: line 33: call to []string (no model for it)
+  S18_rwmutex_config_readers         A  unsupported     runs 0/0  
+      unsupported: line 58: assignment target *ast.IndexExpr
+  S19_locked_helper                  B  matches_go      runs 15/15  struct Queue: MUTEX_INNER (Mutex<QueueInner>); pushLocked: LOCKED_HELPER (takes the guard); line 30: SCOPE_GUARD (deferred unlock); line 36: SCOPE_GUARD (deferred unlock); line 44: THREAD_SCOPE (WaitGroup fork/join)
+  S20_unlock_before_slow_work        C  review          runs 0/0  
+  S21_string_reads_unlocked          C  review          runs 0/0  
+  S22_ordered_account_locks          C  review          runs 0/0  
+  S23_begin_end_split_lock           C  review          runs 0/0  
+  S24_counter_under_rlock            C  review          runs 0/0  

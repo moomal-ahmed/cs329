@@ -1,0 +1,1046 @@
+{
+ "summary": {
+  "unsealed": "2026-11-29 00:50:25 PST",
+  "seal_checked": 32,
+  "seal_mismatches": [],
+  "programs": 30,
+  "categories_agree": 20,
+  "by_group": {
+   "file": [
+    8,
+    10
+   ],
+   "db": [
+    6,
+    10
+   ],
+   "lock": [
+    6,
+    10
+   ]
+  },
+  "confusion": {
+   "A->A": 18,
+   "A->B": 2,
+   "A->C": 4,
+   "B->A": 2,
+   "B->C": 1,
+   "C->A": 1,
+   "C->C": 2
+  },
+  "conservative_errors": 7,
+  "unsafe_errors": 3,
+  "differential": {
+   "programs": 30,
+   "generated": 0,
+   "matches_go": 0,
+   "review": 7,
+   "unsupported": 23,
+   "compile_failed": 0,
+   "runs": 0,
+   "runs_identical": 0
+  }
+ },
+ "rows": [
+  {
+   "id": "V01",
+   "program": "V01_du",
+   "group": "file",
+   "expected": "C",
+   "decided": "C",
+   "agree": true,
+   "resources": [
+    "fd@38=C"
+   ],
+   "decisions": [
+    {
+     "var": "fd",
+     "category": "C",
+     "plan": "REVIEW",
+     "review": [
+      "a path leaves the file open (may still be open when V01_du._du returns at line 45 (state Open)); is that intended?"
+     ],
+     "facts": [
+      "resource kind: file",
+      "a path leaves the file open (may still be open when V01_du._du returns at line 45 (state Open)); is that intended?"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "If fd.Stat() fails after a successful os.Open, _du returns 0, err without closing fd: a descriptor leak on that path (the original bug is preserved). Every other path closes fd exactly once. The leaking path is not reachable with ordinary files, so it does not show up in the observed runs; a reviewer must still see it."
+  },
+  {
+   "id": "V02",
+   "program": "V02_sync_result_save",
+   "group": "file",
+   "expected": "A",
+   "decided": "A",
+   "agree": true,
+   "resources": [
+    "syncFile@63=A"
+   ],
+   "decisions": [
+    {
+     "var": "syncFile",
+     "category": "A",
+     "plan": "OWNED_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: file",
+      "defer@69 in V02_sync_result_save.(*syncResult).save: registration always; syncFile: cell t30(syncFile), read at exit; resultFile: cell t12(resultFile), read at exit"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "One file, opened once, closed exactly once by the deferred closure on every path after a successful open; every early return happens before the open. The close error is only logged, as in the original."
+  },
+  {
+   "id": "V03",
+   "program": "V03_is_likely_binary",
+   "group": "file",
+   "expected": "A",
+   "decided": "A",
+   "agree": true,
+   "resources": [
+    "f@32=A"
+   ],
+   "decisions": [
+    {
+     "var": "f",
+     "category": "A",
+     "plan": "OWNED_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: file",
+      "defer@37 in V03_is_likely_binary.isLikelyBinary: registration always; f: cell t2(f), read at exit; path: cell t0(path), read at exit"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "Single file, deferred close registered immediately after a successful open, every return after it runs the close exactly once."
+  },
+  {
+   "id": "V04",
+   "program": "V04_spool_archive",
+   "group": "file",
+   "expected": "C",
+   "decided": "A",
+   "agree": false,
+   "resources": [
+    "f@34=A",
+    "in@66=A"
+   ],
+   "decisions": [
+    {
+     "var": "f",
+     "category": "A",
+     "plan": "EXPLICIT_CLOSE",
+     "review": [],
+     "facts": [
+      "resource kind: file",
+      "released by an explicit close, no defer"
+     ]
+    },
+    {
+     "var": "in",
+     "category": "A",
+     "plan": "OWNED_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: file",
+      "defer@71 in V04_spool_archive.main: registration always; in: value fixed at registration = {in@66}"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "The descriptor is closed exactly once, but the cleanup of the temp file is broken: the error returns are `return \"\", 0, err`, which assign name = \"\" before the deferred closure runs, so os.Remove(name) removes \"\" and the payload file is left on disk (observed in mode cancel: 'remove payload false', 'left in spool dir 1'). The intended remove-on-error never happens; the original bug is preserved."
+  },
+  {
+   "id": "V05",
+   "program": "V05_parse_proc_net",
+   "group": "file",
+   "expected": "A",
+   "decided": "A",
+   "agree": true,
+   "resources": [
+    "file@49=A"
+   ],
+   "decisions": [
+    {
+     "var": "file",
+     "category": "A",
+     "plan": "OWNED_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: file",
+      "defer@54 in V05_parse_proc_net.parseProcNet: registration always; file: value fixed at registration = {file@49}"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "One file, closed by a defer registered right after a successful open; all returns follow the defer."
+  },
+  {
+   "id": "V06",
+   "program": "V06_plan9_tty",
+   "group": "file",
+   "expected": "B",
+   "decided": "A",
+   "agree": false,
+   "resources": [
+    "cons@34=A",
+    "consctl@39=A",
+    "wctl@47=A"
+   ],
+   "decisions": [
+    {
+     "var": "cons",
+     "category": "A",
+     "plan": "OWNERSHIP_RETURN",
+     "review": [],
+     "facts": [
+      "resource kind: file",
+      "escape: line 56: returned to the caller of V06_plan9_tty.newPlan9TTY (ownership transfer)"
+     ]
+    },
+    {
+     "var": "consctl",
+     "category": "A",
+     "plan": "OWNERSHIP_RETURN",
+     "review": [],
+     "facts": [
+      "resource kind: file",
+      "escape: line 56: returned to the caller of V06_plan9_tty.newPlan9TTY (ownership transfer)"
+     ]
+    },
+    {
+     "var": "wctl",
+     "category": "A",
+     "plan": "OWNERSHIP_RETURN",
+     "review": [],
+     "facts": [
+      "resource kind: file",
+      "escape: line 56: returned to the caller of V06_plan9_tty.newPlan9TTY (ownership transfer)"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "Correct, but ownership of up to three files leaves the constructor inside a struct, one of them optional (nil when /dev/wctl is missing), and release happens in a separate idempotent Close method. A human must check that the struct owns the files and that the wctl nil case is handled."
+  },
+  {
+   "id": "V07",
+   "program": "V07_save_archive_manifest",
+   "group": "file",
+   "expected": "A",
+   "decided": "A",
+   "agree": true,
+   "resources": [
+    "file@21=A"
+   ],
+   "decisions": [
+    {
+     "var": "file",
+     "category": "A",
+     "plan": "EXPLICIT_CLOSE",
+     "review": [],
+     "facts": [
+      "resource kind: file",
+      "released by an explicit close, no defer"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "The file handle is closed exactly once on both paths after creation, the temp name is always removed or renamed. Nothing is leaked."
+  },
+  {
+   "id": "V08",
+   "program": "V08_includefile_main",
+   "group": "file",
+   "expected": "A",
+   "decided": "A",
+   "agree": true,
+   "resources": [
+    "f@72=A"
+   ],
+   "decisions": [
+    {
+     "var": "f",
+     "category": "A",
+     "plan": "OWNED_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: file",
+      "defer@77 in V08_includefile_main.generate: registration always; f: cell t36(f), read at exit"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "The output file is closed exactly once by the defer; the only log.Fatal that runs after os.Create is on Create failure, before the defer exists. Ignoring the Write/Close errors loses errors but not the resource."
+  },
+  {
+   "id": "V09",
+   "program": "V09_load_evidence_lines",
+   "group": "file",
+   "expected": "A",
+   "decided": "A",
+   "agree": true,
+   "resources": [
+    "f@18=A"
+   ],
+   "decisions": [
+    {
+     "var": "f",
+     "category": "A",
+     "plan": "OWNED_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: file",
+      "defer@23 in V09_load_evidence_lines.loadEvidenceLines: registration always; f: cell t8(f), read at exit; path: cell t0(path), read at exit"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "Single file with a deferred close right after a successful open; all returns after it close exactly once."
+  },
+  {
+   "id": "V10",
+   "program": "V10_write_chunk",
+   "group": "file",
+   "expected": "A",
+   "decided": "A",
+   "agree": true,
+   "resources": [
+    "file@32=A"
+   ],
+   "decisions": [
+    {
+     "var": "file",
+     "category": "A",
+     "plan": "EXPLICIT_CLOSE",
+     "review": [],
+     "facts": [
+      "resource kind: file",
+      "released by an explicit close, no defer"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "Every path after a successful open closes the file exactly once, explicitly; close error is returned on the success path."
+  },
+  {
+   "id": "V11",
+   "program": "V11_server_transaction",
+   "group": "db",
+   "expected": "B",
+   "decided": "A",
+   "agree": false,
+   "resources": [
+    "tx@33=A",
+    "db@101=A"
+   ],
+   "decisions": [
+    {
+     "var": "tx",
+     "category": "A",
+     "plan": "OWNERSHIP_RETURN",
+     "review": [],
+     "facts": [
+      "resource kind: tx",
+      "escape: line 34: returned to the caller of V11_server_transaction.(*gormDB).Begin (ownership transfer)",
+      "escape: line 73: stored into memory reachable from input s"
+     ]
+    },
+    {
+     "var": "db",
+     "category": "A",
+     "plan": "OWNED_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: db",
+      "defer@106 in V11_server_transaction.main: registration always; db: value fixed at registration = {db@101}"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "Correct when used as intended, but the transaction is owned by a returned closure stored across the server's mutable db field (not concurrency-safe by its own comment); release depends on the caller invoking the closure exactly once, and on Begin failure the closure panics instead of rolling back. A human must check the hand-off."
+  },
+  {
+   "id": "V12",
+   "program": "V12_list_tasks_from_db",
+   "group": "db",
+   "expected": "A",
+   "decided": "A",
+   "agree": true,
+   "resources": [
+    "rows@109=A",
+    "db@156=A",
+    "lock TaskScheduler=A"
+   ],
+   "decisions": [
+    {
+     "var": "rows",
+     "category": "A",
+     "plan": "ROWS_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: rows",
+      "defer@113 in V12_list_tasks_from_db.(*TaskScheduler).ListAllTasksFromDB: registration always; rows: value fixed at registration = {rows@109}"
+     ]
+    },
+    {
+     "var": "db",
+     "category": "A",
+     "plan": "OWNED_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: db",
+      "defer@161 in V12_list_tasks_from_db.main: registration always; db: value fixed at registration = {db@156}"
+     ]
+    }
+   ],
+   "locks": [
+    {
+     "type": "TaskScheduler",
+     "category": "A",
+     "plan": "MUTEX_INNER",
+     "review": [],
+     "facts": [
+      "field db: unguarded-read (0/2 accesses hold , 0 writes)",
+      "field tasks: guarded (2/2 accesses hold mu, 0 writes)"
+     ]
+    }
+   ],
+   "label_justification": "One result set, closed by a defer right after the query error check; the scan error path continues inside the loop. Nothing else is acquired on the database path."
+  },
+  {
+   "id": "V13",
+   "program": "V13_albums_without_images",
+   "group": "db",
+   "expected": "A",
+   "decided": "A",
+   "agree": true,
+   "resources": [
+    "rows@79=A",
+    "rows@96=A",
+    "db@143=A"
+   ],
+   "decisions": [
+    {
+     "var": "rows",
+     "category": "A",
+     "plan": "ROWS_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: rows",
+      "defer@83 in V13_albums_without_images.(*Sqlite).artistsForRelease: registration always; rows: value fixed at registration = {rows@79}"
+     ]
+    },
+    {
+     "var": "rows",
+     "category": "A",
+     "plan": "EXPLICIT_CLOSE",
+     "review": [],
+     "facts": [
+      "resource kind: rows",
+      "released by an explicit close, no defer"
+     ]
+    },
+    {
+     "var": "db",
+     "category": "A",
+     "plan": "OWNED_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: db",
+      "defer@148 in V13_albums_without_images.main: registration always; db: value fixed at registration = {db@143}"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "The first result set is closed explicitly on the scan-error path and after the loop (database/sql also auto-closes at end of iteration; the second Close is idempotent); the helper's rows are closed by defer. Every result set is released on every path."
+  },
+  {
+   "id": "V14",
+   "program": "V14_list_config_by_prefix",
+   "group": "db",
+   "expected": "A",
+   "decided": "A",
+   "agree": true,
+   "resources": [
+    "rows@52=A",
+    "sqlDB@75=A"
+   ],
+   "decisions": [
+    {
+     "var": "rows",
+     "category": "A",
+     "plan": "ROWS_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: rows",
+      "defer@56 in V14_list_config_by_prefix.(*DB).ListConfigByPrefix: registration always; rows: value fixed at registration = {rows@52}"
+     ]
+    },
+    {
+     "var": "sqlDB",
+     "category": "A",
+     "plan": "OWNED_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: db",
+      "defer@80 in V14_list_config_by_prefix.main: registration always; sqlDB: value fixed at registration = {sqlDB@75}"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "Single result set closed by defer on every path after a successful query."
+  },
+  {
+   "id": "V15",
+   "program": "V15_sqlite_order",
+   "group": "db",
+   "expected": "A",
+   "decided": "A",
+   "agree": true,
+   "resources": [
+    "rows@28=A",
+    "rows@62=A",
+    "db@89=A"
+   ],
+   "decisions": [
+    {
+     "var": "rows",
+     "category": "A",
+     "plan": "EXPLICIT_CLOSE",
+     "review": [],
+     "facts": [
+      "resource kind: rows",
+      "released by an explicit close, no defer"
+     ]
+    },
+    {
+     "var": "rows",
+     "category": "A",
+     "plan": "EXPLICIT_CLOSE",
+     "review": [],
+     "facts": [
+      "resource kind: rows",
+      "released by an explicit close, no defer"
+     ]
+    },
+    {
+     "var": "db",
+     "category": "A",
+     "plan": "OWNED_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: db",
+      "defer@94 in V15_sqlite_order.main: registration always; db: value fixed at registration = {db@89}"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "Each result set is closed explicitly exactly once on every path (scan error, normal end, second query after Columns()). The second query is only reached when there are no keys, and that path also closes."
+  },
+  {
+   "id": "V16",
+   "program": "V16_integration_save",
+   "group": "db",
+   "expected": "A",
+   "decided": "C",
+   "agree": false,
+   "resources": [
+    "tx@60=C",
+    "db@129=A"
+   ],
+   "decisions": [
+    {
+     "var": "tx",
+     "category": "C",
+     "plan": "REVIEW",
+     "review": [
+      "a path leaves the transaction unfinished (neither committed nor rolled back) (may still be open when V16_integration_save.(*repository).Save returns at line 101 (state Open)); is that intended?",
+      "a path leaves the transaction unfinished (neither committed nor rolled back) (may still be open when V16_integration_save.(*repository).Save returns at line 106 (state Open)); is that intended?",
+      "a path leaves the transaction unfinished (neither committed nor rolled back) (may still be open when V16_integration_save.(*repository).Save returns at line 116 (state Open)); is that intended?",
+      "a path leaves the transaction unfinished (neither committed nor rolled back) (may still be open when V16_integration_save.(*repository).Save returns at line 119 (state Open)); is that intended?"
+     ],
+     "facts": [
+      "resource kind: tx",
+      "a path leaves the transaction unfinished (neither committed nor rolled back) (may still be open when V16_integration_save.(*repository).Save returns at line 101 (state Open)); is that intended?",
+      "a path leaves the transaction unfinished (neither committed nor rolled back) (may still be open when V16_integration_save.(*repository).Save returns at line 106 (state Open)); is that intended?",
+      "a path leaves the transaction unfinished (neither committed nor rolled back) (may still be open when V16_integration_save.(*repository).Save returns at line 116 (state Open)); is that intended?",
+      "a path leaves the transaction unfinished (neither committed nor rolled back) (may still be open when V16_integration_save.(*repository).Save returns at line 119 (state Open)); is that intended?"
+     ]
+    },
+    {
+     "var": "db",
+     "category": "A",
+     "plan": "OWNED_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: db",
+      "defer@134 in V16_integration_save.main: registration always; db: value fixed at registration = {db@129}"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "Single transaction: the deferred Rollback ends it on every error path and is a no-op after a successful Commit (database/sql returns ErrTxDone without reaching the driver, so no second [db] line)."
+  },
+  {
+   "id": "V17",
+   "program": "V17_list_accounts",
+   "group": "db",
+   "expected": "A",
+   "decided": "A",
+   "agree": true,
+   "resources": [
+    "rows@68=A",
+    "db@97=A"
+   ],
+   "decisions": [
+    {
+     "var": "rows",
+     "category": "A",
+     "plan": "ROWS_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: rows",
+      "defer@73 in V17_list_accounts.(*Store).ListAccounts: registration always; rows: value fixed at registration = {rows@68}"
+     ]
+    },
+    {
+     "var": "db",
+     "category": "A",
+     "plan": "OWNED_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: db",
+      "defer@102 in V17_list_accounts.main: registration always; db: value fixed at registration = {db@97}"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "Single result set closed by defer on every path after the query."
+  },
+  {
+   "id": "V18",
+   "program": "V18_telemetry_integrity",
+   "group": "db",
+   "expected": "A",
+   "decided": "A",
+   "agree": true,
+   "resources": [
+    "rows@31=A",
+    "db@68=A"
+   ],
+   "decisions": [
+    {
+     "var": "rows",
+     "category": "A",
+     "plan": "ROWS_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: rows",
+      "defer@35 in V18_telemetry_integrity.checkTelemetryDatabaseIntegrity: registration always; rows: value fixed at registration = {rows@31}"
+     ]
+    },
+    {
+     "var": "db",
+     "category": "A",
+     "plan": "OWNED_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: db",
+      "defer@73 in V18_telemetry_integrity.main: registration always; db: value fixed at registration = {db@68}"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "Single result set closed by defer; the early returns inside the loop run the deferred close."
+  },
+  {
+   "id": "V19",
+   "program": "V19_dashboard_window_rows",
+   "group": "db",
+   "expected": "A",
+   "decided": "C",
+   "agree": false,
+   "resources": [
+    "rows@75=C",
+    "rows@80=C",
+    "db@144=A"
+   ],
+   "decisions": [
+    {
+     "var": "rows",
+     "category": "C",
+     "plan": "REVIEW",
+     "review": [
+      "a path leaves the rows open (may still be open when V19_dashboard_window_rows.(*SQLitePIIMappingDB).DashboardWindowRows returns at line 83 (state MaybeOpen)); is that intended?",
+      "a path leaves the rows open (may still be open when V19_dashboard_window_rows.(*SQLitePIIMappingDB).DashboardWindowRows returns at line 87 (state Open|Closed|Failed)); is that intended?"
+     ],
+     "facts": [
+      "resource kind: rows",
+      "a path leaves the rows open (may still be open when V19_dashboard_window_rows.(*SQLitePIIMappingDB).DashboardWindowRows returns at line 83 (state MaybeOpen)); is that intended?",
+      "a path leaves the rows open (may still be open when V19_dashboard_window_rows.(*SQLitePIIMappingDB).DashboardWindowRows returns at line 87 (state Open|Closed|Failed)); is that intended?"
+     ]
+    },
+    {
+     "var": "rows",
+     "category": "C",
+     "plan": "REVIEW",
+     "review": [
+      "a path leaves the rows open (may still be open when V19_dashboard_window_rows.(*SQLitePIIMappingDB).DashboardWindowRows returns at line 83 (state MaybeOpen)); is that intended?",
+      "a path leaves the rows open (may still be open when V19_dashboard_window_rows.(*SQLitePIIMappingDB).DashboardWindowRows returns at line 87 (state Open|Closed|Failed)); is that intended?"
+     ],
+     "facts": [
+      "resource kind: rows",
+      "a path leaves the rows open (may still be open when V19_dashboard_window_rows.(*SQLitePIIMappingDB).DashboardWindowRows returns at line 83 (state MaybeOpen)); is that intended?",
+      "a path leaves the rows open (may still be open when V19_dashboard_window_rows.(*SQLitePIIMappingDB).DashboardWindowRows returns at line 87 (state Open|Closed|Failed)); is that intended?"
+     ]
+    },
+    {
+     "var": "db",
+     "category": "A",
+     "plan": "OWNED_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: db",
+      "defer@149 in V19_dashboard_window_rows.main: registration always; db: value fixed at registration = {db@144}"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "The rows variable is assigned in either branch and closed by a single defer after the shared error check; the helper borrows the rows and never closes them."
+  },
+  {
+   "id": "V20",
+   "program": "V20_restart_warning_sessions",
+   "group": "db",
+   "expected": "A",
+   "decided": "B",
+   "agree": false,
+   "resources": [
+    "rows@46=A",
+    "db@84=B"
+   ],
+   "decisions": [
+    {
+     "var": "rows",
+     "category": "A",
+     "plan": "ROWS_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: rows",
+      "defer@53 in V20_restart_warning_sessions.sessionsEndingOnRestartWarning: registration always; rows: cell t23(rows), read at exit"
+     ]
+    },
+    {
+     "var": "db",
+     "category": "B",
+     "plan": "GLOBAL_OWNER | OWNED_GUARD",
+     "review": [],
+     "facts": [
+      "resource kind: db",
+      "escape: line 90: stored in global example.com/rescflow/testdata/sealed_v3/V20_restart_warning_sessions.readDB",
+      "defer@89 in V20_restart_warning_sessions.main (always) acts on it"
+     ]
+    }
+   ],
+   "locks": [],
+   "label_justification": "Single result set closed by a deferred closure on every path after a successful query."
+  },
+  {
+   "id": "V21",
+   "program": "V21_cache_get_expiration",
+   "group": "lock",
+   "expected": "A",
+   "decided": "A",
+   "agree": true,
+   "resources": [
+    "lock cache=A"
+   ],
+   "decisions": [],
+   "locks": [
+    {
+     "type": "cache",
+     "category": "A",
+     "plan": "MUTEX_INNER",
+     "review": [],
+     "facts": [
+      "field Items: guarded (3/3 accesses hold mu, 0 writes)"
+     ]
+    }
+   ],
+   "label_justification": "Each path releases the read lock exactly once with an explicit RUnlock before returning; the value used after unlock is a copy."
+  },
+  {
+   "id": "V22",
+   "program": "V22_dir_info_cache_store",
+   "group": "lock",
+   "expected": "A",
+   "decided": "A",
+   "agree": true,
+   "resources": [
+    "lock DirInfoCache=A"
+   ],
+   "decisions": [],
+   "locks": [
+    {
+     "type": "DirInfoCache",
+     "category": "A",
+     "plan": "MUTEX_INNER",
+     "review": [],
+     "facts": [
+      "field dirs: guarded (3/3 accesses hold mu, 0 writes)",
+      "field listeners: guarded (3/3 accesses hold mu, 0 writes)"
+     ]
+    }
+   ],
+   "label_justification": "One explicit Lock/Unlock pair with no early return in between; listeners are called after release so re-entrant listeners (mode reentrant) do not deadlock."
+  },
+  {
+   "id": "V23",
+   "program": "V23_has_int32_field",
+   "group": "lock",
+   "expected": "A",
+   "decided": "A",
+   "agree": true,
+   "resources": [
+    "lock Accumulator=A"
+   ],
+   "decisions": [],
+   "locks": [
+    {
+     "type": "Accumulator",
+     "category": "A",
+     "plan": "MUTEX_INNER",
+     "review": [],
+     "facts": [
+      "field Metrics: guarded (4/4 accesses hold Mutex, 1 writes)",
+      "field nMetrics: guarded (3/3 accesses hold Mutex, 1 writes)"
+     ]
+    }
+   ],
+   "label_justification": "Embedded mutex locked once with a deferred unlock; every return releases it."
+  },
+  {
+   "id": "V24",
+   "program": "V24_finish_run",
+   "group": "lock",
+   "expected": "A",
+   "decided": "C",
+   "agree": false,
+   "resources": [
+    "lock AsyncSchedulingRunner=C"
+   ],
+   "decisions": [],
+   "locks": [
+    {
+     "type": "AsyncSchedulingRunner",
+     "category": "C",
+     "plan": "REVIEW",
+     "review": [
+      "field cycleNumber is accessed under mu on 2 of 3 accesses but not at testdata/sealed_v3/V24_finish_run/main.go:142 read in V24_finish_run.main: data race, or a deliberate unsynchronized access?"
+     ],
+     "facts": [
+      "field cancelFn: guarded (5/5 accesses hold mu, 2 writes)",
+      "field cancelRequested: guarded (3/3 accesses hold mu, 2 writes)",
+      "field cycleNumber: inconsistent (2/3 accesses hold mu, 1 writes)",
+      "field logs: guarded (2/2 accesses hold mu, 0 writes)",
+      "field result: guarded (6/6 accesses hold mu, 1 writes)",
+      "field runDone: guarded (3/3 accesses hold mu, 2 writes)",
+      "field state: guarded (7/7 accesses hold mu, 4 writes)"
+     ]
+    }
+   ],
+   "label_justification": "One Lock with a deferred Unlock and no early returns; the channel close and cancel happen once per run under the lock."
+  },
+  {
+   "id": "V25",
+   "program": "V25_cert_holder_update",
+   "group": "lock",
+   "expected": "C",
+   "decided": "C",
+   "agree": true,
+   "resources": [
+    "lock certificateHolder=C",
+    "lock transport=C"
+   ],
+   "decisions": [],
+   "locks": [
+    {
+     "type": "certificateHolder",
+     "category": "C",
+     "plan": "REVIEW",
+     "review": [
+      "field transports is accessed under mu on 1 of 2 accesses but not at testdata/sealed_v3/V25_cert_holder_update/main.go:146 read in V25_cert_holder_update.main: data race, or a deliberate unsynchronized access?"
+     ],
+     "facts": [
+      "field cert: guarded (6/6 accesses hold mu, 1 writes)",
+      "field config: unguarded-read (0/4 accesses hold , 0 writes)",
+      "field transports: inconsistent (1/2 accesses hold mu, 0 writes)"
+     ]
+    },
+    {
+     "type": "transport",
+     "category": "C",
+     "plan": "REVIEW",
+     "review": [
+      "field closed is accessed under mu on 2 of 3 accesses but not at testdata/sealed_v3/V25_cert_holder_update/main.go:147 read in V25_cert_holder_update.main: data race, or a deliberate unsynchronized access?"
+     ],
+     "facts": [
+      "field closed: inconsistent (2/3 accesses hold mu, 1 writes)"
+     ]
+    }
+   ],
+   "label_justification": "The lock/unlock pairing itself is balanced on both paths, but h.config.CertData and h.config.KeyData are written after the mutex is released. Two concurrent update calls with different certificates race on those fields and can leave the config holding a different certificate than h.cert. This is a data race on shared fields that a reviewer must see. The observed runs use identical certificates, so the race detector stays quiet in them."
+  },
+  {
+   "id": "V26",
+   "program": "V26_create_image",
+   "group": "lock",
+   "expected": "A",
+   "decided": "B",
+   "agree": false,
+   "resources": [
+    "lock manager=B"
+   ],
+   "decisions": [],
+   "locks": [
+    {
+     "type": "manager",
+     "category": "B",
+     "plan": "MUTEX_INNER + LOCKED_HELPER",
+     "review": [],
+     "facts": [
+      "field images: guarded (7/7 accesses hold createMu, 0 writes)",
+      "field ociClient: unguarded-read (0/2 accesses hold , 0 writes)",
+      "field queue: guarded (4/4 accesses hold createMu, 1 writes)",
+      "helpers run with the lock held by every caller: V26_create_image.(*manager).checkCachedMachinePlatform, V26_create_image.(*manager).createAndQueueImage, V26_create_image.(*manager).reuseExistingImage"
+     ]
+    }
+   ],
+   "label_justification": "createMu is locked once, after all fallible pre-checks, with a deferred unlock covering every return in the critical section; the context cancel is deferred too."
+  },
+  {
+   "id": "V27",
+   "program": "V27_heap_pop",
+   "group": "lock",
+   "expected": "B",
+   "decided": "C",
+   "agree": false,
+   "resources": [
+    "lock Heap=C"
+   ],
+   "decisions": [],
+   "locks": [
+    {
+     "type": "Heap",
+     "category": "C",
+     "plan": "REVIEW",
+     "review": [
+      "field data is accessed under lock on 7 of 8 accesses but not at testdata/sealed_v3/V27_heap_pop/main.go:94 read in V27_heap_pop.(*Heap).Add: data race, or a deliberate unsynchronized access?"
+     ],
+     "facts": [
+      "field closed: guarded (3/3 accesses hold lock, 1 writes)",
+      "field data: inconsistent (7/8 accesses hold lock, 0 writes)"
+     ]
+    }
+   ],
+   "label_justification": "Lock and deferred unlock are balanced, but cond.Wait releases and re-acquires the lock inside the loop, so the critical section is not contiguous. A human must check that the condition variable is tied to the same lock and that state is re-checked after each wake-up."
+  },
+  {
+   "id": "V28",
+   "program": "V28_upload_userdata_script",
+   "group": "lock",
+   "expected": "A",
+   "decided": "C",
+   "agree": false,
+   "resources": [
+    "lock App=C"
+   ],
+   "decisions": [],
+   "locks": [
+    {
+     "type": "App",
+     "category": "C",
+     "plan": "REVIEW",
+     "review": [
+      "field customDeploymentService is accessed under mu on 2 of 4 accesses but not at testdata/sealed_v3/V28_upload_userdata_script/main.go:229 write in V28_upload_userdata_script.main; testdata/sealed_v3/V28_upload_userdata_script/main.go:232 write in V28_upload_userdata_script.main: data race, or a deliberate unsynchronized access?",
+      "field project is accessed under mu on 2 of 3 accesses but not at testdata/sealed_v3/V28_upload_userdata_script/main.go:222 write in V28_upload_userdata_script.main: data race, or a deliberate unsynchronized access?"
+     ],
+     "facts": [
+      "field customDeploymentService: inconsistent (2/4 accesses hold mu, 2 writes)",
+      "field project: inconsistent (2/3 accesses hold mu, 1 writes)"
+     ]
+    }
+   ],
+   "label_justification": "The mutex is held only for the snapshot and released before any early return; client and session are each closed exactly once by defers registered right after successful creation (session before client)."
+  },
+  {
+   "id": "V29",
+   "program": "V29_batch_put",
+   "group": "lock",
+   "expected": "A",
+   "decided": "A",
+   "agree": true,
+   "resources": [
+    "lock Batch=A",
+    "lock dsBatch=A"
+   ],
+   "decisions": [],
+   "locks": [
+    {
+     "type": "Batch",
+     "category": "A",
+     "plan": "MUTEX_INNER",
+     "review": [],
+     "facts": [
+      "field b: unguarded-read (0/2 accesses hold , 0 writes)",
+      "field bm: unguarded-read (0/3 accesses hold , 0 writes)",
+      "field earlyErrors: guarded (9/9 accesses hold m, 4 writes)"
+     ]
+    },
+    {
+     "type": "dsBatch",
+     "category": "A",
+     "plan": "MUTEX_INNER",
+     "review": [],
+     "facts": [
+      "field puts: guarded (4/4 accesses hold m, 2 writes)"
+     ]
+    }
+   ],
+   "label_justification": "Each Lock is immediately followed by an append and Unlock with no branch in between; Exec uses Lock with a deferred Unlock. As in the original, a setStructKey failure is reported twice (earlyErrors and the callback's return value), which is a behaviour quirk and not a lock problem."
+  },
+  {
+   "id": "V30",
+   "program": "V30_new_portal_service",
+   "group": "lock",
+   "expected": "A",
+   "decided": "A",
+   "agree": true,
+   "resources": [
+    "lock KubeDNS=A"
+   ],
+   "decisions": [],
+   "locks": [
+    {
+     "type": "KubeDNS",
+     "category": "A",
+     "plan": "MUTEX_INNER",
+     "review": [],
+     "facts": [
+      "field cache: guarded (3/3 accesses hold cacheLock, 0 writes)",
+      "field clusterIPServiceMap: guarded (2/2 accesses hold cacheLock, 0 writes)",
+      "field domain: unguarded-read (0/2 accesses hold , 0 writes)",
+      "field domainPath: unguarded-read (0/2 accesses hold , 0 writes)",
+      "field reverseRecordMap: guarded (4/4 accesses hold cacheLock, 0 writes)"
+     ]
+    }
+   ],
+   "label_justification": "One Lock with a deferred Unlock and no early return; the unlocked part only touches the local sub-cache and read-only fields."
+  }
+ ]
+}

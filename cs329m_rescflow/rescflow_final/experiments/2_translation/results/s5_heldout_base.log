@@ -1,0 +1,15 @@
+Differential test ./heldout/...: {'programs': 14, 'generated': 12, 'matches_go': 12, 'review': 2, 'unsupported': 0, 'compile_failed': 0, 'runs': 290, 'runs_identical': 290}
+  H01_loop_count                     A  matches_go      runs 47/47  line 15: DEFER_STACK
+  H02_two_per_iteration              A  matches_go      runs 20/20  line 12: DEFER_STACK; line 15: DEFER_STACK
+  H03_conditional_in_loop            A  matches_go      runs 19/19  line 13: DEFER_STACK
+  H04_closure_two_vars               A  matches_go      runs 34/34  line 13: CELL_CLOSURE_GUARD
+  H05_field_alias                    A  matches_go      runs 17/17  line 11: OWNED_GUARD
+  H06_method_defer                   A  matches_go      runs 17/17  line 8: OWNED_GUARD
+  H07_early_return_in_loop           A  matches_go      runs 35/35  line 12: DEFER_STACK
+  H08_factory_helper                 A  matches_go      runs 17/17  line 15: OWNED_GUARD
+  H09_nested_calls                   A  matches_go      runs 18/18  line 10: OWNED_GUARD; line 16: OWNED_GUARD
+  H10_close_error_join               A  matches_go      runs 17/17  line 10: RESULT_SLOT_GUARD
+  H11_panic_from_callee              A  matches_go      runs 17/17  line 9: CATCH_UNWIND (recover); line 12: OWNED_GUARD
+  H12_path_dependent_ownership       B  matches_go      runs 32/32  line 11: OWNED_GUARD
+  H13_goroutine_defer                C  review          runs 0/0  
+  H14_dynamic_closer                 C  review          runs 0/0  

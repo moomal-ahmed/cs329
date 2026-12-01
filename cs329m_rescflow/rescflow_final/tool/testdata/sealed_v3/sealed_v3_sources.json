@@ -1,0 +1,516 @@
+{
+ "seed": 3291,
+ "rule": "per group: 10 functions of 10-80 lines from sample main/test, one per repo, seeded shuffle",
+ "functions": [
+  {
+   "group": "file",
+   "frame": "main",
+   "split": "test",
+   "repo": "nyaosorg/nyagos",
+   "commit": "1444dca2ecdbe28c6461333579bc4e0978212751",
+   "file": "internal/commands/du.go",
+   "line": 17,
+   "end": 64,
+   "func": "_du",
+   "lines": 48,
+   "has_defer": false,
+   "calls": [
+    "os.Open"
+   ],
+   "url": "https://github.com/nyaosorg/nyagos/blob/1444dca2ecdbe28c6461333579bc4e0978212751/internal/commands/du.go#L17-L64"
+  },
+  {
+   "group": "file",
+   "frame": "main",
+   "split": "test",
+   "repo": "liweiyi88/onedump",
+   "commit": "8665040f68ffb141a1f5030235eb2c025b87e090",
+   "file": "binlog/syncer.go",
+   "line": 49,
+   "end": 82,
+   "func": "syncResult.save",
+   "lines": 34,
+   "has_defer": true,
+   "calls": [
+    "os.OpenFile"
+   ],
+   "url": "https://github.com/liweiyi88/onedump/blob/8665040f68ffb141a1f5030235eb2c025b87e090/binlog/syncer.go#L49-L82"
+  },
+  {
+   "group": "file",
+   "frame": "main",
+   "split": "test",
+   "repo": "clawbench-dev/clawbench",
+   "commit": "ea78ced326df2d607f7a3853b873d048a1e5084c",
+   "file": "internal/agentcore/tools/read.go",
+   "line": 219,
+   "end": 232,
+   "func": "isLikelyBinary",
+   "lines": 14,
+   "has_defer": true,
+   "calls": [
+    "os.Open"
+   ],
+   "url": "https://github.com/clawbench-dev/clawbench/blob/ea78ced326df2d607f7a3853b873d048a1e5084c/internal/agentcore/tools/read.go#L219-L232"
+  },
+  {
+   "group": "file",
+   "frame": "main",
+   "split": "test",
+   "repo": "skyelan1999/aide",
+   "commit": "540cabd6d0a0e689e2fd1bd71ed39edffc7a0681",
+   "file": "internal/server/archive_io.go",
+   "line": 31,
+   "end": 50,
+   "func": "spoolArchiveReaderContext",
+   "lines": 20,
+   "has_defer": true,
+   "calls": [
+    "os.CreateTemp"
+   ],
+   "url": "https://github.com/skyelan1999/aide/blob/540cabd6d0a0e689e2fd1bd71ed39edffc7a0681/internal/server/archive_io.go#L31-L50"
+  },
+  {
+   "group": "file",
+   "frame": "main",
+   "split": "test",
+   "repo": "karol-broda/snitch",
+   "commit": "9b1d21d134f02eda61edd0fc1512cac05fd71a69",
+   "file": "internal/collector/collector_linux.go",
+   "line": 317,
+   "end": 389,
+   "func": "parseProcNet",
+   "lines": 73,
+   "has_defer": true,
+   "calls": [
+    "os.Open"
+   ],
+   "url": "https://github.com/karol-broda/snitch/blob/9b1d21d134f02eda61edd0fc1512cac05fd71a69/internal/collector/collector_linux.go#L317-L389"
+  },
+  {
+   "group": "file",
+   "frame": "main",
+   "split": "test",
+   "repo": "gdamore/tcell",
+   "commit": "0964224ffab48c791b257e53c122399fd373df45",
+   "file": "tty/tty_plan9.go",
+   "line": 77,
+   "end": 97,
+   "func": "newPlan9TTY",
+   "lines": 21,
+   "has_defer": false,
+   "calls": [
+    "os.OpenFile"
+   ],
+   "url": "https://github.com/gdamore/tcell/blob/0964224ffab48c791b257e53c122399fd373df45/tty/tty_plan9.go#L77-L97"
+  },
+  {
+   "group": "file",
+   "frame": "main",
+   "split": "test",
+   "repo": "sorry510/go_binance_futures",
+   "commit": "b368cdd6a0bed45c3c50b5352beaad27353ee72f",
+   "file": "service/historicalmarket/archive_cache.go",
+   "line": 106,
+   "end": 121,
+   "func": "PublicDataClient.saveArchiveManifest",
+   "lines": 16,
+   "has_defer": true,
+   "calls": [
+    "os.CreateTemp"
+   ],
+   "url": "https://github.com/sorry510/go_binance_futures/blob/b368cdd6a0bed45c3c50b5352beaad27353ee72f/service/historicalmarket/archive_cache.go#L106-L121"
+  },
+  {
+   "group": "file",
+   "frame": "main",
+   "split": "test",
+   "repo": "google/kf",
+   "commit": "187751e1c897756d59c3ace96b928874cda15534",
+   "file": "pkg/kf/internal/tools/includefile/includefile.go",
+   "line": 32,
+   "end": 69,
+   "func": "main",
+   "lines": 38,
+   "has_defer": true,
+   "calls": [
+    "os.Create"
+   ],
+   "url": "https://github.com/google/kf/blob/187751e1c897756d59c3ace96b928874cda15534/pkg/kf/internal/tools/includefile/includefile.go#L32-L69"
+  },
+  {
+   "group": "file",
+   "frame": "main",
+   "split": "test",
+   "repo": "youki992/VscanPlus",
+   "commit": "714a0e276a538a22c1a6215c71458a8b59a920ef",
+   "file": "pkg/aiassist/kimi.go",
+   "line": 134,
+   "end": 156,
+   "func": "loadEvidenceLines",
+   "lines": 23,
+   "has_defer": true,
+   "calls": [
+    "os.Open"
+   ],
+   "url": "https://github.com/youki992/VscanPlus/blob/714a0e276a538a22c1a6215c71458a8b59a920ef/pkg/aiassist/kimi.go#L134-L156"
+  },
+  {
+   "group": "file",
+   "frame": "main",
+   "split": "test",
+   "repo": "tus/tusd",
+   "commit": "209b90d186d36d0935ee14ca1fc02b296d07a44c",
+   "file": "pkg/filestore/filestore.go",
+   "line": 301,
+   "end": 317,
+   "func": "fileUpload.WriteChunk",
+   "lines": 17,
+   "has_defer": false,
+   "calls": [
+    "os.OpenFile"
+   ],
+   "url": "https://github.com/tus/tusd/blob/209b90d186d36d0935ee14ca1fc02b296d07a44c/pkg/filestore/filestore.go#L301-L317"
+  },
+  {
+   "group": "db",
+   "frame": "main",
+   "split": "test",
+   "repo": "go-goyave/goyave",
+   "commit": "68d71ce150c24a3a0610d5c2b113538e375c3121",
+   "file": "server.go",
+   "line": 366,
+   "end": 379,
+   "func": "Server.Transaction",
+   "lines": 14,
+   "has_defer": false,
+   "calls": [
+    ".Begin"
+   ],
+   "url": "https://github.com/go-goyave/goyave/blob/68d71ce150c24a3a0610d5c2b113538e375c3121/server.go#L366-L379"
+  },
+  {
+   "group": "db",
+   "frame": "main",
+   "split": "test",
+   "repo": "wgpsec/redc",
+   "commit": "f1766ece33f02eec212d949fda72430f5a1f49d0",
+   "file": "mod/scheduler.go",
+   "line": 561,
+   "end": 612,
+   "func": "TaskScheduler.ListAllTasksFromDB",
+   "lines": 52,
+   "has_defer": true,
+   "calls": [
+    ".Query"
+   ],
+   "url": "https://github.com/wgpsec/redc/blob/f1766ece33f02eec212d949fda72430f5a1f49d0/mod/scheduler.go#L561-L612"
+  },
+  {
+   "group": "db",
+   "frame": "main",
+   "split": "test",
+   "repo": "gabehf/Koito",
+   "commit": "a23513a667536d6cbe994cdca75ea40ef1383fe6",
+   "file": "internal/db/sqlite/album.go",
+   "line": 509,
+   "end": 552,
+   "func": "Sqlite.AlbumsWithoutImages",
+   "lines": 44,
+   "has_defer": false,
+   "calls": [
+    ".QueryContext"
+   ],
+   "url": "https://github.com/gabehf/Koito/blob/a23513a667536d6cbe994cdca75ea40ef1383fe6/internal/db/sqlite/album.go#L509-L552"
+  },
+  {
+   "group": "db",
+   "frame": "main",
+   "split": "test",
+   "repo": "openilink/openilink-hub",
+   "commit": "1df2ebebb69a5099e94b3f254f069aca5e272eed",
+   "file": "internal/store/sqlite/config.go",
+   "line": 29,
+   "end": 44,
+   "func": "DB.ListConfigByPrefix",
+   "lines": 16,
+   "has_defer": true,
+   "calls": [
+    ".Query"
+   ],
+   "url": "https://github.com/openilink/openilink-hub/blob/1df2ebebb69a5099e94b3f254f069aca5e272eed/internal/store/sqlite/config.go#L29-L44"
+  },
+  {
+   "group": "db",
+   "frame": "main",
+   "split": "test",
+   "repo": "wakatime/wakatime-cli",
+   "commit": "7ab26b5db6fe233fd7ead543bf70ffae2dd7c188",
+   "file": "pkg/ai/sqlite_cursor.go",
+   "line": 315,
+   "end": 365,
+   "func": "genericAISQLiteOrder",
+   "lines": 51,
+   "has_defer": false,
+   "calls": [
+    ".QueryContext"
+   ],
+   "url": "https://github.com/wakatime/wakatime-cli/blob/7ab26b5db6fe233fd7ead543bf70ffae2dd7c188/pkg/ai/sqlite_cursor.go#L315-L365"
+  },
+  {
+   "group": "db",
+   "frame": "main",
+   "split": "test",
+   "repo": "lucasdillmann/nginx-ignition",
+   "commit": "ef7bf848ac9f307099d43d6e9cdce229298f75f7",
+   "file": "internal/database/domain/integration/repository.go",
+   "line": 111,
+   "end": 147,
+   "func": "repository.Save",
+   "lines": 37,
+   "has_defer": true,
+   "calls": [
+    ".Begin"
+   ],
+   "url": "https://github.com/lucasdillmann/nginx-ignition/blob/ef7bf848ac9f307099d43d6e9cdce229298f75f7/internal/database/domain/integration/repository.go#L111-L147"
+  },
+  {
+   "group": "db",
+   "frame": "main",
+   "split": "test",
+   "repo": "vibe-coding-labs/JoyCode2Api",
+   "commit": "176ca9d4d7f98e46a5d979be4cd61b4bc0470b0f",
+   "file": "pkg/store/store.go",
+   "line": 695,
+   "end": 716,
+   "func": "Store.ListAccounts",
+   "lines": 22,
+   "has_defer": true,
+   "calls": [
+    ".Query"
+   ],
+   "url": "https://github.com/vibe-coding-labs/JoyCode2Api/blob/176ca9d4d7f98e46a5d979be4cd61b4bc0470b0f/pkg/store/store.go#L695-L716"
+  },
+  {
+   "group": "db",
+   "frame": "main",
+   "split": "test",
+   "repo": "AlchemillaHQ/Sylve",
+   "commit": "42f6c75e7518aaba2b813023f2c85e6203777fb8",
+   "file": "internal/db/telemetry.go",
+   "line": 218,
+   "end": 243,
+   "func": "checkTelemetryDatabaseIntegrity",
+   "lines": 26,
+   "has_defer": true,
+   "calls": [
+    ".Query"
+   ],
+   "url": "https://github.com/AlchemillaHQ/Sylve/blob/42f6c75e7518aaba2b813023f2c85e6203777fb8/internal/db/telemetry.go#L218-L243"
+  },
+  {
+   "group": "db",
+   "frame": "main",
+   "split": "test",
+   "repo": "dataiku/kiji-proxy",
+   "commit": "2aad804de9970c38a970acfe75554aa67194de14",
+   "file": "src/backend/pii/database.go",
+   "line": 625,
+   "end": 652,
+   "func": "SQLitePIIMappingDB.DashboardWindowRows",
+   "lines": 28,
+   "has_defer": true,
+   "calls": [
+    ".QueryContext"
+   ],
+   "url": "https://github.com/dataiku/kiji-proxy/blob/2aad804de9970c38a970acfe75554aa67194de14/src/backend/pii/database.go#L625-L652"
+  },
+  {
+   "group": "db",
+   "frame": "main",
+   "split": "test",
+   "repo": "clawbench-dev/clawbench",
+   "commit": "ea78ced326df2d607f7a3853b873d048a1e5084c",
+   "file": "internal/service/database.go",
+   "line": 4344,
+   "end": 4394,
+   "func": "sessionsEndingOnRestartWarning",
+   "lines": 51,
+   "has_defer": true,
+   "calls": [
+    ".Query"
+   ],
+   "url": "https://github.com/clawbench-dev/clawbench/blob/ea78ced326df2d607f7a3853b873d048a1e5084c/internal/service/database.go#L4344-L4394"
+  },
+  {
+   "group": "lock",
+   "frame": "main",
+   "split": "test",
+   "repo": "fluxcd/source-controller",
+   "commit": "dfa2ee0aba8983e3ef67554e1e73d4ae48dd51b6",
+   "file": "internal/cache/cache.go",
+   "line": 176,
+   "end": 191,
+   "func": "cache.GetExpiration",
+   "lines": 16,
+   "has_defer": false,
+   "calls": [
+    ".RLock"
+   ],
+   "url": "https://github.com/fluxcd/source-controller/blob/dfa2ee0aba8983e3ef67554e1e73d4ae48dd51b6/internal/cache/cache.go#L176-L191"
+  },
+  {
+   "group": "lock",
+   "frame": "main",
+   "split": "test",
+   "repo": "golang/tools",
+   "commit": "03dfcdfadf4218c49f2261588045bf3f85d9df98",
+   "file": "internal/imports/mod_cache.go",
+   "line": 180,
+   "end": 197,
+   "func": "DirInfoCache.Store",
+   "lines": 18,
+   "has_defer": false,
+   "calls": [
+    ".Lock"
+   ],
+   "url": "https://github.com/golang/tools/blob/03dfcdfadf4218c49f2261588045bf3f85d9df98/internal/imports/mod_cache.go#L180-L197"
+  },
+  {
+   "group": "lock",
+   "frame": "main",
+   "split": "test",
+   "repo": "influxdata/telegraf",
+   "commit": "5ceff0a092d0ee1f8cc6f0e74e10805af29f3244",
+   "file": "testutil/accumulator.go",
+   "line": 537,
+   "end": 552,
+   "func": "Accumulator.HasInt32Field",
+   "lines": 16,
+   "has_defer": true,
+   "calls": [
+    ".Lock"
+   ],
+   "url": "https://github.com/influxdata/telegraf/blob/5ceff0a092d0ee1f8cc6f0e74e10805af29f3244/testutil/accumulator.go#L537-L552"
+  },
+  {
+   "group": "lock",
+   "frame": "main",
+   "split": "test",
+   "repo": "armadaproject/armada",
+   "commit": "a5ccbebd390b0f44f6714218d253b04eda4567c8",
+   "file": "internal/scheduler/scheduling/runner/async.go",
+   "line": 250,
+   "end": 274,
+   "func": "AsyncSchedulingRunner.finishRun",
+   "lines": 25,
+   "has_defer": true,
+   "calls": [
+    ".Lock"
+   ],
+   "url": "https://github.com/armadaproject/armada/blob/a5ccbebd390b0f44f6714218d253b04eda4567c8/internal/scheduler/scheduling/runner/async.go#L250-L274"
+  },
+  {
+   "group": "lock",
+   "frame": "main",
+   "split": "test",
+   "repo": "liqotech/liqo",
+   "commit": "50a39cf94e06ee27240c82defc479d309bcb1e56",
+   "file": "pkg/utils/restcfg/cert_watcher.go",
+   "line": 62,
+   "end": 90,
+   "func": "certificateHolder.update",
+   "lines": 29,
+   "has_defer": false,
+   "calls": [
+    ".Lock"
+   ],
+   "url": "https://github.com/liqotech/liqo/blob/50a39cf94e06ee27240c82defc479d309bcb1e56/pkg/utils/restcfg/cert_watcher.go#L62-L90"
+  },
+  {
+   "group": "lock",
+   "frame": "main",
+   "split": "test",
+   "repo": "kernel/hypeman",
+   "commit": "d85e2b9d6cad538b8146a57e1995d8fa6a5b20c0",
+   "file": "lib/images/manager.go",
+   "line": 165,
+   "end": 240,
+   "func": "manager.CreateImage",
+   "lines": 76,
+   "has_defer": true,
+   "calls": [
+    ".Lock"
+   ],
+   "url": "https://github.com/kernel/hypeman/blob/d85e2b9d6cad538b8146a57e1995d8fa6a5b20c0/lib/images/manager.go#L165-L240"
+  },
+  {
+   "group": "lock",
+   "frame": "main",
+   "split": "test",
+   "repo": "kubernetes/client-go",
+   "commit": "96596e7a999d6a7b10f037ee1eabe384c4dd91a2",
+   "file": "tools/cache/heap.go",
+   "line": 241,
+   "end": 259,
+   "func": "Heap.Pop",
+   "lines": 19,
+   "has_defer": true,
+   "calls": [
+    ".Lock"
+   ],
+   "url": "https://github.com/kubernetes/client-go/blob/96596e7a999d6a7b10f037ee1eabe384c4dd91a2/tools/cache/heap.go#L241-L259"
+  },
+  {
+   "group": "lock",
+   "frame": "main",
+   "split": "test",
+   "repo": "wgpsec/redc",
+   "commit": "f1766ece33f02eec212d949fda72430f5a1f49d0",
+   "file": "app_ssh.go",
+   "line": 241,
+   "end": 312,
+   "func": "App.UploadUserdataScript",
+   "lines": 72,
+   "has_defer": true,
+   "calls": [
+    ".Lock"
+   ],
+   "url": "https://github.com/wgpsec/redc/blob/f1766ece33f02eec212d949fda72430f5a1f49d0/app_ssh.go#L241-L312"
+  },
+  {
+   "group": "lock",
+   "frame": "main",
+   "split": "test",
+   "repo": "mercari/datastore",
+   "commit": "46dbfd85a5b757c74582dff829dde9012f98e948",
+   "file": "boom/batch.go",
+   "line": 28,
+   "end": 69,
+   "func": "Batch.Put",
+   "lines": 42,
+   "has_defer": false,
+   "calls": [
+    ".Lock"
+   ],
+   "url": "https://github.com/mercari/datastore/blob/46dbfd85a5b757c74582dff829dde9012f98e948/boom/batch.go#L28-L69"
+  },
+  {
+   "group": "lock",
+   "frame": "main",
+   "split": "test",
+   "repo": "kubernetes/dns",
+   "commit": "618ea77a2caed9b3a0e5c48bc71e0d47fad3b9ff",
+   "file": "pkg/dns/dns.go",
+   "line": 503,
+   "end": 540,
+   "func": "KubeDNS.newPortalService",
+   "lines": 38,
+   "has_defer": true,
+   "calls": [
+    ".Lock"
+   ],
+   "url": "https://github.com/kubernetes/dns/blob/618ea77a2caed9b3a0e5c48bc71e0d47fad3b9ff/pkg/dns/dns.go#L503-L540"
+  }
+ ]
+}

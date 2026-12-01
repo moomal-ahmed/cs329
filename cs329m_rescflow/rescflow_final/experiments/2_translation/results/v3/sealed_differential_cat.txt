@@ -1,0 +1,542 @@
+Differential test ./testdata/sealed_v3/...: {'programs': 30, 'generated': 0, 'matches_go': 0, 'review': 7, 'unsupported': 23, 'compile_failed': 0, 'runs': 0, 'runs_identical': 0}
+  V01_du                             C  review          runs 0/0  
+  V02_sync_result_save               A  unsupported     runs 0/0  
+      unsupported: line 19: type time.Time is outside the generator's subset
+      unsupported: line 26: package-level variable fixedNow with an initializer
+      unsupported: line 32: call to err.Error (no model for it)
+      unsupported: line 37: expression &syncResult{…}
+      unsupported: line 46: call to json.Marshal (no model for it)
+      unsupported: line 49: call to fmt.Errorf (no model for it)
+      unsupported: line 52: call to filepath.Join (no model for it)
+      unsupported: line 54: call to strings.TrimSpace (no model for it)
+      unsupported: line 59: call to os.MkdirAll (no model for it)
+      unsupported: line 60: call to fmt.Errorf (no model for it)
+      unsupported: line 64: call to filepath.Base (no model for it)
+      unsupported: line 66: call to fmt.Errorf (no model for it)
+      unsupported: line 71: call to filepath.Base (no model for it)
+      unsupported: line 73: call to syncFile.Name (no model for it)
+      unsupported: line 77: type byte is outside the generator's subset
+      unsupported: line 77: call to []byte (no model for it)
+      unsupported: line 78: call to syncFile.Write (no model for it)
+      unsupported: line 91: call to filepath.Dir (no model for it)
+      unsupported: line 99: call to filepath.Join (no model for it)
+      unsupported: line 101: call to errors.New (no model for it)
+      unsupported: line 103: call to filepath.Join (no model for it)
+      unsupported: line 117: call to os.ReadFile (no model for it)
+      unsupported: line 118: call to strings.Split (no model for it)
+  V03_is_likely_binary               A  unsupported     runs 0/0  
+      unsupported: line 15: call to strings.ToLower (no model for it)
+      unsupported: line 33: call to filepath.Base (no model for it)
+      unsupported: line 39: call to filepath.Base (no model for it)
+      unsupported: line 42: type byte is outside the generator's subset
+      unsupported: line 43: call to f.Read (no model for it)
+      unsupported: line 47: call to strings.ContainsRune (no model for it)
+      unsupported: line 72: call to os.WriteFile (no model for it)
+      unsupported: line 77: call to os.WriteFile (no model for it)
+  V04_spool_archive                  A  unsupported     runs 0/0  
+      unsupported: line 15: type context.Context is outside the generator's subset
+      unsupported: line 16: type io.Reader is outside the generator's subset
+      unsupported: line 19: type byte is outside the generator's subset
+      unsupported: line 20: call to r.ctx.Err (no model for it)
+      unsupported: line 23: call to r.r.Read (no model for it)
+      unsupported: line 29: type io.Reader is outside the generator's subset
+      unsupported: line 30: call to context.Background (no model for it)
+      unsupported: generator error: runtime error: index out of range [1] with length 1
+  V05_parse_proc_net                 A  unsupported     runs 0/0  
+      unsupported: line 45: call to filepath.Base (no model for it)
+      unsupported: line 50: call to filepath.Base (no model for it)
+      unsupported: line 62: call to strings.TrimSpace (no model for it)
+      unsupported: line 67: call to strings.Fields (no model for it)
+      unsupported: line 85: call to strconv.ParseInt (no model for it)
+      unsupported: line 88: call to strings.HasPrefix (no model for it)
+      unsupported: line 96: call to fmt.Sprintf (no model for it)
+      unsupported: line 105: no zero value for *example.com/rescflow/testdata/sealed_v3/V05_parse_proc_net.processInfo
+      unsupported: line 123: call to strconv.ParseInt (no model for it)
+      unsupported: line 142: call to strings.HasPrefix (no model for it)
+      unsupported: line 162: call to strings.Split (no model for it)
+      unsupported: line 164: call to fmt.Errorf (no model for it)
+      unsupported: line 169: call to strconv.ParseInt (no model for it)
+      unsupported: line 175: call to strconv.ParseInt (no model for it)
+      unsupported: line 176: call to strconv.ParseInt (no model for it)
+      unsupported: line 177: call to strconv.ParseInt (no model for it)
+      unsupported: line 178: call to strconv.ParseInt (no model for it)
+      unsupported: line 179: call to fmt.Sprintf (no model for it)
+      unsupported: line 189: expression hexIP[i:i + 8]
+      unsupported: line 190: expression word[6:8]
+      unsupported: line 190: expression word[4:6]
+      unsupported: line 190: expression word[2:4]
+      unsupported: line 190: expression word[0:2]
+      unsupported: line 194: call to strings.Join (no model for it)
+      unsupported: line 197: expression fullAddr[i:i + 4]
+      unsupported: line 199: call to strings.Join (no model for it)
+      unsupported: line 210: call to fmt.Errorf (no model for it)
+      unsupported: line 215: call to strings.Split (no model for it)
+      unsupported: line 218: call to strings.TrimLeft (no model for it)
+      unsupported: line 229: call to strings.Join (no model for it)
+      unsupported: line 237: call to strings.HasPrefix (no model for it)
+      unsupported: line 270: call to os.WriteFile (no model for it)
+      unsupported: line 276: expression (ast: <nil>){…}
+      unsupported: line 277: expression (ast: <nil>){…}
+      unsupported: line 282: call to fmt.Printf (no model for it)
+  V06_plan9_tty                      A  unsupported     runs 0/0  
+      unsupported: line 24: type sync/atomic.Bool is outside the generator's subset
+      unsupported: line 28: type chan struct{} is outside the generator's subset
+      unsupported: line 31: call to filepath.Join (no model for it)
+      unsupported: line 37: call to fmt.Errorf (no model for it)
+      unsupported: line 44: call to fmt.Errorf (no model for it)
+      unsupported: line 54: builtin make
+      unsupported: line 50: type sync/atomic.Bool is outside the generator's subset
+      unsupported: line 59: type chan struct{} is outside the generator's subset
+      unsupported: line 60: statement *ast.SelectStmt
+      unsupported: line 70: call to t.closed.Swap (no model for it)
+      unsupported: line 75: builtin close
+      unsupported: line 89: wg.Wait() not at the level of its WaitGroup declaration
+      unsupported: line 102: call to os.MkdirAll (no model for it)
+      unsupported: line 104: call to os.WriteFile (no model for it)
+      unsupported: line 106: call to os.WriteFile (no model for it)
+      unsupported: line 109: call to os.WriteFile (no model for it)
+      unsupported: line 118: call to err.Error (no model for it)
+      unsupported: line 127: call to os.ReadFile (no model for it)
+      unsupported: line 128: type byte is outside the generator's subset
+      unsupported: line 128: call to string (no model for it)
+  V07_save_archive_manifest          A  unsupported     runs 0/0  
+      unsupported: line 21: call to os.CreateTemp (no model for it)
+      unsupported: line 26: call to file.Name (no model for it)
+      unsupported: line 31: call to fmt.Fprintf (no model for it)
+      unsupported: line 41: call to os.Rename (no model for it)
+      unsupported: line 52: call to os.ReadFile (no model for it)
+      unsupported: line 57: call to sha256.Sum256 (no model for it)
+      unsupported: line 58: call to hex.EncodeToString (no model for it)
+      unsupported: line 60: call to os.MkdirAll (no model for it)
+      unsupported: line 63: call to filepath.Join (no model for it)
+      unsupported: line 66: call to filepath.Join (no model for it)
+      unsupported: line 68: call to filepath.Join (no model for it)
+      unsupported: line 72: call to os.ReadFile (no model for it)
+      unsupported: line 73: call to strings.Fields (no model for it)
+      unsupported: line 74: call to strings.EqualFold (no model for it)
+      unsupported: line 76: call to os.ReadDir (no model for it)
+      unsupported: line 79: call to e.Name (no model for it)
+      unsupported: line 81: call to strings.Join (no model for it)
+  V08_includefile_main               A  unsupported     runs 0/0  
+      unsupported: line 26: type byte is outside the generator's subset
+      unsupported: line 29: package-level variable tmpl with an initializer
+      unsupported: line 35: type byte is outside the generator's subset
+      unsupported: line 37: call to fmt.Errorf (no model for it)
+      unsupported: line 39: type bytes.Buffer is outside the generator's subset
+      unsupported: line 40: call to tmpl.Execute (no model for it)
+      unsupported: line 43: call to buf.Bytes (no model for it)
+      unsupported: line 48: call to os.ReadFile (no model for it)
+      unsupported: line 50: call to log.Fatalln (no model for it)
+      unsupported: line 56: call to filepath.Base (no model for it)
+      unsupported: line 62: call to log.Fatal (no model for it)
+      unsupported: line 66: call to format.Source (no model for it)
+      unsupported: line 68: call to log.Fatal (no model for it)
+      unsupported: line 72: call to filepath.Join (no model for it)
+      unsupported: line 75: call to log.Fatal (no model for it)
+      unsupported: line 82: call to f.Write (no model for it)
+      unsupported: line 93: call to log.SetFlags (no model for it)
+      unsupported: line 94: call to log.SetOutput (no model for it)
+      unsupported: line 95: call to filepath.Dir (no model for it)
+      unsupported: line 105: call to filepath.Join (no model for it)
+      unsupported: line 108: call to filepath.Join (no model for it)
+      unsupported: line 109: call to os.ReadFile (no model for it)
+      unsupported: line 111: call to strings.Split (no model for it)
+  V09_load_evidence_lines            A  unsupported     runs 0/0  
+      unsupported: line 19: call to filepath.Base (no model for it)
+      unsupported: line 21: call to fmt.Sprintf (no model for it)
+      unsupported: line 25: call to filepath.Base (no model for it)
+      unsupported: line 44: type strings.Builder is outside the generator's subset
+      unsupported: line 45: call to b.WriteString (no model for it)
+      unsupported: line 47: call to fmt.Fprintf (no model for it)
+      unsupported: line 49: call to b.String (no model for it)
+      unsupported: line 70: call to os.WriteFile (no model for it)
+      unsupported: line 74: call to fmt.Print (no model for it)
+  V10_write_chunk                    A  unsupported     runs 0/0  
+      unsupported: line 28: type io/fs.FileMode is outside the generator's subset
+      unsupported: line 31: type context.Context is outside the generator's subset
+      unsupported: line 31: type io.Reader is outside the generator's subset
+      unsupported: line 40: call to io.Copy (no model for it)
+      unsupported: line 41: assignment target *ast.SelectorExpr
+      unsupported: line 59: type byte is outside the generator's subset
+      unsupported: line 61: call to errors.New (no model for it)
+      unsupported: line 64: builtin copy
+      unsupported: line 75: expression FileInfo{…}
+      unsupported: line 77: call to os.WriteFile (no model for it)
+      unsupported: line 81: call to strings.NewReader (no model for it)
+      unsupported: line 83: expression &failingReader{…}
+      unsupported: line 86: call to context.Background (no model for it)
+      unsupported: line 86: expression upload.info.Offset
+      unsupported: line 87: expression upload.info.Offset
+      unsupported: line 89: call to os.ReadFile (no model for it)
+      unsupported: line 90: type byte is outside the generator's subset
+      unsupported: line 90: call to string (no model for it)
+  V11_server_transaction             A  unsupported     runs 0/0  
+      unsupported: line 26: package-level variable errInvalidTransaction with an initializer
+      unsupported: line 28: type *database/sql.TxOptions is outside the generator's subset
+      unsupported: line 29: type *database/sql.TxOptions is outside the generator's subset
+      unsupported: line 33: DB.BeginTx (no model for this database/sql method yet)
+      unsupported: line 34: expression &gormDB{…}
+      unsupported: line 39: expression &gormDB{…}
+      unsupported: line 41: expression &gormDB{…}
+      unsupported: line 44: type any is outside the generator's subset
+      unsupported: line 54: expression &gormDB{…}
+      unsupported: line 68: type *database/sql.TxOptions is outside the generator's subset
+      unsupported: line 68: type func() is outside the generator's subset
+      unsupported: line 70: call to errors.New (no model for it)
+      unsupported: line 73: method call on s.db
+      unsupported: line 74: expression (func() literal)
+      unsupported: line 86: deferred call through rollback
+      unsupported: line 87: cannot locate the resource s.db.tx
+      unsupported: line 88: method call on s.db
+      unsupported: generator error: runtime error: index out of range [2] with length 2
+  V12_list_tasks_from_db             A  unsupported     runs 0/0  
+      unsupported: line 24: type time.Time is outside the generator's subset
+      unsupported: line 25: type time.Time is outside the generator's subset
+      unsupported: line 30: type time.Time is outside the generator's subset
+      unsupported: line 43: package-level variable fixedNow with an initializer
+      unsupported: line 48: type database/sql.NullString is outside the generator's subset
+      unsupported: line 51: type database/sql.NullString is outside the generator's subset
+      unsupported: line 56: package-level variable fixtures with an initializer
+      unsupported: line 65: type *string is outside the generator's subset
+      unsupported: line 65: type *database/sql.NullString is outside the generator's subset
+      unsupported: line 65: type *int is outside the generator's subset
+      unsupported: line 79: no zero value for example.com/rescflow/testdata/sealed_v3/V12_list_tasks_from_db.taskFixture
+      unsupported: line 80: assignment target *ast.StarExpr
+      unsupported: line 81: assignment target *ast.StarExpr
+      unsupported: line 82: assignment target *ast.StarExpr
+      unsupported: line 83: assignment target *ast.StarExpr
+      unsupported: line 92: no zero value for *example.com/rescflow/testdata/sealed_v3/V12_list_tasks_from_db.ScheduledTask
+      unsupported: line 96: call to sort.Slice (no model for it)
+      unsupported: line 108: call to fixedNow.Add(-7 * 24 * time.Hour).Format (no model for it)
+      unsupported: line 117: type time.Time is outside the generator's subset
+      unsupported: line 119: type database/sql.NullString is outside the generator's subset
+      unsupported: line 123: expression &task.ID
+      unsupported: line 123: expression &task.CaseID
+      unsupported: line 123: expression &task.CaseName
+      unsupported: line 123: expression &task.Action
+      unsupported: line 124: expression &scheduledAtStr
+      unsupported: line 124: expression &createdAtStr
+      unsupported: line 124: expression &task.Status
+      unsupported: line 124: expression &errorStr
+      unsupported: line 125: expression &task.RepeatType
+      unsupported: line 125: expression &task.RepeatInterval
+      unsupported: line 125: expression &completedAtStr
+      unsupported: line 126: expression &task.SSHCommand
+      unsupported: line 126: expression &task.TaskResult
+      unsupported: line 126: expression &notifyInt
+      unsupported: line 133: call to time.Parse (no model for it)
+      unsupported: line 134: call to time.Parse (no model for it)
+      unsupported: line 139: call to time.Parse (no model for it)
+      unsupported: line 162: resource db used as a plain value
+      unsupported: line 163: expression (ast: <nil>){…}
+      unsupported: line 164: expression (ast: <nil>){…}
+      unsupported: line 172: call to t.ScheduledAt.Format (no model for it)
+      unsupported: line 173: call to t.CompletedAt.IsZero (no model for it)
+  V13_albums_without_images          A  unsupported     runs 0/0  
+      unsupported: line 18: type UUID (only struct types are supported)
+      unsupported: line 21: type int32 is outside the generator's subset
+      unsupported: line 22: type *example.com/rescflow/testdata/sealed_v3/V13_albums_without_images.UUID is outside the generator's subset
+      unsupported: line 34: type database/sql.NullString is outside the generator's subset
+      unsupported: line 39: package-level variable fixtures with an initializer
+      unsupported: line 44: type *int32 is outside the generator's subset
+      unsupported: line 44: type *database/sql.NullString is outside the generator's subset
+      unsupported: line 44: type *int is outside the generator's subset
+      unsupported: line 44: type *string is outside the generator's subset
+      unsupported: line 56: no zero value for example.com/rescflow/testdata/sealed_v3/V13_albums_without_images.albumFixture
+      unsupported: line 57: type int32 is outside the generator's subset
+      unsupported: line 57: call to int32 (no model for it)
+      unsupported: line 57: assignment target *ast.StarExpr
+      unsupported: line 58: assignment target *ast.StarExpr
+      unsupported: line 62: type database/sql.NullString is outside the generator's subset
+      unsupported: line 62: type *example.com/rescflow/testdata/sealed_v3/V13_albums_without_images.UUID is outside the generator's subset
+      unsupported: line 63: call to strings.TrimSpace (no model for it)
+      unsupported: line 66: call to strings.ToLower (no model for it)
+      unsupported: line 67: expression &u
+      unsupported: line 71: type *example.com/rescflow/testdata/sealed_v3/V13_albums_without_images.UUID is outside the generator's subset
+      unsupported: line 75: expression *id
+      unsupported: line 78: type context.Context is outside the generator's subset
+      unsupported: line 78: type int32 is outside the generator's subset
+      unsupported: line 79: DB.QueryContext (no model for this database/sql method yet)
+      unsupported: line 81: call to fmt.Errorf (no model for it)
+      unsupported: line 90: call to fmt.Sprintf (no model for it)
+      unsupported: line 95: type context.Context is outside the generator's subset
+      unsupported: line 95: type int32 is outside the generator's subset
+      unsupported: line 96: DB.QueryContext (no model for this database/sql method yet)
+      unsupported: line 99: call to fmt.Errorf (no model for it)
+      unsupported: line 101: local type declaration
+      unsupported: line 107: no zero value for example.com/rescflow/testdata/sealed_v3/V13_albums_without_images.albumRow
+      unsupported: line 108: type database/sql.NullString is outside the generator's subset
+      unsupported: line 109: expression &r.album.ID
+      unsupported: line 109: expression &mbzID
+      unsupported: line 109: expression &image
+      unsupported: line 109: expression &imageSrc
+      unsupported: line 109: expression &r.variousArtists
+      unsupported: line 109: expression &r.album.Title
+      unsupported: line 113: assignment target *ast.SelectorExpr
+      unsupported: line 114: assignment target *ast.SelectorExpr
+      unsupported: line 120: cannot locate the resource rows
+      unsupported: line 131: expression &a
+      unsupported: line 133: cannot locate the resource rows
+      unsupported: line 150: call to context.Background (no model for it)
+      unsupported: line 155: expression *a.MbzID
+      unsupported: line 157: call to strings.Join (no model for it)
+  V14_list_config_by_prefix          A  unsupported     runs 0/0  
+      unsupported: line 21: package-level variable fixtures with an initializer
+      unsupported: line 26: type *string is outside the generator's subset
+      unsupported: line 38: type [2]string is outside the generator's subset
+      unsupported: line 38: assignment target *ast.StarExpr
+      unsupported: line 44: call to db.QueryRow("SELECT value FROM system_config WHERE key = ?", key).Scan (no model for it)
+      unsupported: line 45: sql.ErrNoRows
+      unsupported: line 48: type [2]string is outside the generator's subset
+      unsupported: line 52: call to db.Query (no model for it)
+      unsupported: line 60: expression &k
+      unsupported: line 60: expression &v
+  V15_sqlite_order                   A  unsupported     runs 0/0  
+      unsupported: line 18: call to strings.ReplaceAll (no model for it)
+      unsupported: line 23: type context.Context is outside the generator's subset
+      unsupported: line 28: DB.QueryContext (no model for this database/sql method yet)
+      unsupported: line 59: call to slices.Clone (no model for it)
+      unsupported: line 62: DB.QueryContext (no model for this database/sql method yet)
+      unsupported: line 67: Rows.Columns (no model for this database/sql method yet)
+      unsupported: line 79: call to strings.Join (no model for it)
+      unsupported: line 99: call to context.Background (no model for it)
+      unsupported: line 101: call to strings.Join (no model for it)
+  V16_integration_save               C  review          runs 0/0  
+  V17_list_accounts                  A  unsupported     runs 0/0  
+      unsupported: line 43: package-level variable fixtures with an initializer
+      unsupported: line 48: type *int is outside the generator's subset
+      unsupported: line 60: no zero value for example.com/rescflow/testdata/sealed_v3/V17_list_accounts.accountFixture
+      unsupported: line 62: assignment target *ast.StarExpr
+      unsupported: line 77: no zero value for example.com/rescflow/testdata/sealed_v3/V17_list_accounts.AccountInfo
+      unsupported: line 79: expression &a
+      unsupported: line 79: expression &isDef
+      unsupported: line 107: call to fmt.Printf (no model for it)
+  V18_telemetry_integrity            A  unsupported     runs 0/0  
+      unsupported: line 18: package-level variable errTelemetryDatabaseCorrupt with an initializer
+      unsupported: line 20: type *string is outside the generator's subset
+      unsupported: line 21: Rows.Scan (no model for this database/sql method yet)
+      unsupported: line 25: assignment target *ast.StarExpr
+      unsupported: line 33: call to fmt.Errorf (no model for it)
+      unsupported: line 41: expression &result
+      unsupported: line 42: call to fmt.Errorf (no model for it)
+      unsupported: line 44: call to strings.EqualFold (no model for it)
+      unsupported: line 45: call to fmt.Errorf (no model for it)
+      unsupported: line 49: call to fmt.Errorf (no model for it)
+      unsupported: line 52: call to fmt.Errorf (no model for it)
+      unsupported: line 58: call to errors.Is (no model for it)
+  V19_dashboard_window_rows          C  review          runs 0/0  
+  V20_restart_warning_sessions       B  unsupported     runs 0/0  
+      unsupported: line 18: package-level variable model with an initializer
+      unsupported: line 30: no zero value for example.com/rescflow/testdata/sealed_v3/V20_restart_warning_sessions.storeT
+      unsupported: line 33: expression model.ChatRestartResumeWindowMinutes
+      unsupported: line 37: expression model.DefaultRestartResumeWindowMinutes
+      unsupported: line 44: call to fmt.Sprintf (no model for it)
+      unsupported: line 46: cannot locate the resource store.ReadDB()
+      unsupported: line 93: assignment target *ast.SelectorExpr
+      unsupported: line 95: assignment target *ast.SelectorExpr
+      unsupported: line 98: call to strings.Join (no model for it)
+  V21_cache_get_expiration           A  unsupported     runs 0/0  
+      unsupported: line 15: package-level variable clock with an initializer
+      unsupported: line 20: type any is outside the generator's subset
+      unsupported: line 33: no zero value for example.com/rescflow/testdata/sealed_v3/V21_cache_get_expiration.Item
+      unsupported: line 46: no zero value for example.com/rescflow/testdata/sealed_v3/V21_cache_get_expiration.Item
+      unsupported: line 53: Unlock without a guard in this function
+      unsupported: line 57: Unlock without a guard in this function
+      unsupported: line 69: expression (ast: <nil>){…}
+      unsupported: line 70: expression (ast: <nil>){…}
+      unsupported: line 71: expression (ast: <nil>){…}
+      unsupported: line 94: write to a slice element inside a goroutine (shared across threads)
+  V22_dir_info_cache_store           A  unsupported     runs 0/0  
+      unsupported: line 14: type directoryPackageStatus (only struct types are supported)
+      unsupported: line 30: type cacheListener (only struct types are supported)
+      unsupported: line 32: type *int is outside the generator's subset
+      unsupported: line 32: type example.com/rescflow/testdata/sealed_v3/V22_dir_info_cache_store.cacheListener is outside the generator's subset
+      unsupported: line 40: expression &DirInfoCache{…}
+      unsupported: line 47: type example.com/rescflow/testdata/sealed_v3/V22_dir_info_cache_store.cacheListener is outside the generator's subset
+      unsupported: line 47: type func() is outside the generator's subset
+      unsupported: line 48: builtin new
+      unsupported: line 52: expression (func() literal)
+      unsupported: line 64: no zero value for *example.com/rescflow/testdata/sealed_v3/V22_dir_info_cache_store.directoryPackageInfo
+      unsupported: line 65: expression &info
+      unsupported: line 66: type example.com/rescflow/testdata/sealed_v3/V22_dir_info_cache_store.cacheListener is outside the generator's subset
+      unsupported: line 74: call to l (no model for it)
+      unsupported: line 83: no zero value for *example.com/rescflow/testdata/sealed_v3/V22_dir_info_cache_store.directoryPackageInfo
+      unsupported: line 85: expression directoryPackageInfo{}
+      unsupported: line 87: expression *info
+      unsupported: generator error: runtime error: invalid memory address or nil pointer dereference
+  V23_has_int32_field                A  unsupported     runs 0/0  
+      unsupported: line 16: type interface{} is outside the generator's subset
+      unsupported: line 19: type uint64 is outside the generator's subset
+      unsupported: line 26: type interface{} is outside the generator's subset
+      unsupported: line 27: call to a.Lock (no model for it)
+      unsupported: line 28: deferred method call on a
+      unsupported: line 39: guarded field a.nMetrics accessed without holding its lock
+      unsupported: line 40: guarded field a.Metrics accessed without holding its lock
+      unsupported: line 40: expression &Metric{…}
+      unsupported: line 45: call to a.Lock (no model for it)
+      unsupported: line 46: deferred method call on a
+      unsupported: line 47: guarded field a.Metrics accessed without holding its lock
+      unsupported: line 51: multi-value assignment from a non-call
+      unsupported: line 68: type uint64 is outside the generator's subset
+      unsupported: line 74: expression (ast: <nil>){…}
+      unsupported: line 75: expression (ast: <nil>){…}
+      unsupported: line 76: expression (ast: <nil>){…}
+      unsupported: line 77: expression (ast: <nil>){…}
+      unsupported: line 87: expression (ast: <nil>){…}
+      unsupported: line 91: goroutine without a WaitGroup join
+      unsupported: line 96: wg.Wait() not at the level of its WaitGroup declaration
+      unsupported: line 100: call to acc.Lock (no model for it)
+      unsupported: line 102: guarded field acc.Metrics accessed without holding its lock
+      unsupported: line 105: guarded field acc.nMetrics accessed without holding its lock
+      unsupported: line 106: call to acc.Unlock (no model for it)
+  V24_finish_run                     C  review          runs 0/0  
+  V25_cert_holder_update             C  review          runs 0/0  
+  V26_create_image                   B  unsupported     runs 0/0  
+      unsupported: line 21: package-level variable ErrInvalidName with an initializer
+      unsupported: line 60: type ManifestInspector (only struct types are supported)
+      unsupported: line 78: type example.com/rescflow/testdata/sealed_v3/V26_create_image.ManifestInspector is outside the generator's subset
+      unsupported: line 180: type example.com/rescflow/testdata/sealed_v3/V26_create_image.ManifestInspector is outside the generator's subset
+      unsupported: line 66: type context.Context is outside the generator's subset
+      unsupported: line 67: call to strings.Contains (no model for it)
+      unsupported: line 68: expression Platform{}
+      unsupported: line 68: call to errors.New (no model for it)
+      unsupported: line 70: call to strings.HasPrefix (no model for it)
+      unsupported: line 71: expression Platform{…}
+      unsupported: line 73: call to sha256.Sum256 (no model for it)
+      unsupported: line 74: call to hex.EncodeToString (no model for it)
+      unsupported: line 82: type context.Context is outside the generator's subset
+      unsupported: line 83: expression c.credentials.Username
+      unsupported: line 84: expression Platform{}
+      unsupported: line 84: call to errors.New (no model for it)
+      unsupported: line 86: method call on c.client
+      unsupported: line 89: type context.Context is outside the generator's subset
+      unsupported: line 89: type example.com/rescflow/testdata/sealed_v3/V26_create_image.ManifestInspector is outside the generator's subset
+      unsupported: line 92: expression Platform{}
+      unsupported: line 94: expression &ResolvedRef{…}
+      unsupported: line 97: type context.Context is outside the generator's subset
+      unsupported: line 97: type example.com/rescflow/testdata/sealed_v3/V26_create_image.ManifestInspector is outside the generator's subset
+      unsupported: line 100: call to fmt.Errorf (no model for it)
+      unsupported: line 102: expression &ResolvedRef{…}
+      unsupported: line 106: call to strings.ContainsAny (no model for it)
+      unsupported: line 106: call to strings.ToLower (no model for it)
+      unsupported: line 107: expression NormalizedRef{}
+      unsupported: line 107: call to fmt.Errorf (no model for it)
+      unsupported: line 109: call to strings.Cut (no model for it)
+      unsupported: line 110: expression NormalizedRef{…}
+      unsupported: line 113: call to strings.LastIndex (no model for it)
+      unsupported: line 114: expression name[:i]
+      unsupported: line 114: expression name[i + 1:]
+      unsupported: line 116: expression NormalizedRef{…}
+      unsupported: line 120: call to strings.Contains (no model for it)
+      unsupported: line 123: call to strings.Contains (no model for it)
+      unsupported: line 132: call to strings.ContainsAny (no model for it)
+      unsupported: line 133: call to fmt.Errorf (no model for it)
+      unsupported: line 136: call to fmt.Errorf (no model for it)
+      unsupported: line 144: call to strings.TrimSpace (no model for it)
+      unsupported: line 145: expression Platform{…}
+      unsupported: line 147: call to strings.Cut (no model for it)
+      unsupported: line 149: expression Platform{}
+      unsupported: line 149: call to fmt.Errorf (no model for it)
+      unsupported: line 151: expression Platform{…}
+      unsupported: line 156: call to fmt.Errorf (no model for it)
+      unsupported: line 162: call to strings.TrimSpace (no model for it)
+      unsupported: line 163: call to fmt.Errorf (no model for it)
+      unsupported: line 176: expression *credentials
+      unsupported: line 177: expression &cloned
+      unsupported: line 188: no zero value for *example.com/rescflow/testdata/sealed_v3/V26_create_image.Image
+      unsupported: line 189: call to fmt.Errorf (no model for it)
+      unsupported: line 195: no zero value for *example.com/rescflow/testdata/sealed_v3/V26_create_image.Image
+      unsupported: line 223: type context.Context is outside the generator's subset
+      unsupported: line 242: call to fmt.Errorf (no model for it)
+      unsupported: line 246: call to context.WithTimeout (no model for it)
+      unsupported: line 247: deferred call through cancel
+      unsupported: line 249: type example.com/rescflow/testdata/sealed_v3/V26_create_image.ManifestInspector is outside the generator's subset
+      unsupported: line 251: expression &credentialedManifestInspector{…}
+      unsupported: line 254: no zero value for *example.com/rescflow/testdata/sealed_v3/V26_create_image.ResolvedRef
+      unsupported: line 256: no zero value for example.com/rescflow/testdata/sealed_v3/V26_create_image.Platform
+      unsupported: line 259: call to fmt.Errorf (no model for it)
+      unsupported: line 270: call to fmt.Errorf (no model for it)
+      unsupported: line 277: call to strings.TrimSpace (no model for it)
+      unsupported: line 295: expression fakeOCIClient{}
+      unsupported: line 296: no zero value for *example.com/rescflow/testdata/sealed_v3/V26_create_image.AuthConfig
+      unsupported: line 312: expression &AuthConfig{…}
+      unsupported: line 317: no zero value for *example.com/rescflow/testdata/sealed_v3/V26_create_image.Image
+      unsupported: line 323: call to fmt.Sprintf (no model for it)
+      unsupported: line 327: call to context.Background (no model for it)
+      unsupported: line 327: write to a slice element inside a goroutine (shared across threads)
+      unsupported: line 335: expression imgs[i].Name
+      unsupported: line 335: expression imgs[i].Digest
+      unsupported: line 341: expression m.images[d].Name
+      unsupported: line 341: expression m.images[d].Status
+      unsupported: line 341: call to strings.Join (no model for it)
+  V27_heap_pop                       C  review          runs 0/0  
+  V28_upload_userdata_script         C  review          runs 0/0  
+  V29_batch_put                      A  unsupported     runs 0/0  
+      unsupported: line 24: type MultiError (only struct types are supported)
+      unsupported: line 35: type BatchPutHandler (only struct types are supported)
+      unsupported: line 45: type interface{} is outside the generator's subset
+      unsupported: line 46: type example.com/rescflow/testdata/sealed_v3/V29_batch_put.BatchPutHandler is outside the generator's subset
+      unsupported: line 87: type context.Context is outside the generator's subset
+      unsupported: line 22: call to fmt.Sprintf (no model for it)
+      unsupported: line 29: call to e.Error (no model for it)
+      unsupported: line 32: call to strings.Join (no model for it)
+      unsupported: line 49: type interface{} is outside the generator's subset
+      unsupported: line 49: type example.com/rescflow/testdata/sealed_v3/V29_batch_put.BatchPutHandler is outside the generator's subset
+      unsupported: line 52: expression queuedPut{…}
+      unsupported: line 55: type context.Context is outside the generator's subset
+      unsupported: line 63: expression p.src.(*Entity).Name
+      unsupported: line 64: call to errors.New (no model for it)
+      unsupported: line 67: call to p.h (no model for it)
+      unsupported: line 90: type interface{} is outside the generator's subset
+      unsupported: line 91: no zero value for example.com/rescflow/testdata/sealed_v3/V29_batch_put.Key
+      unsupported: line 93: multi-value assignment from a non-call
+      unsupported: line 95: call to errors.New (no model for it)
+      unsupported: line 97: expression Key{…}
+      unsupported: line 102: type interface{} is outside the generator's subset
+      unsupported: line 103: expression src.(*Entity)
+      unsupported: line 105: call to fmt.Errorf (no model for it)
+      unsupported: line 122: type interface{} is outside the generator's subset
+      unsupported: line 122: type example.com/rescflow/testdata/sealed_v3/V29_batch_put.BatchPutHandler is outside the generator's subset
+      unsupported: line 123: method call on b.bm
+      unsupported: line 126: call to h (no model for it)
+      unsupported: line 136: expression (func(key Key, err error) error literal)
+      unsupported: line 136: method call on b.b
+      unsupported: line 167: expression b.bm.Context
+      unsupported: line 167: method call on b.b
+      unsupported: line 172: multi-value assignment from a non-call
+      unsupported: line 197: expression &Boom{…}
+      unsupported: line 197: expression &dsBatch{}
+      unsupported: line 198: expression (ast: <nil>){…}
+      unsupported: line 201: expression &Entity{…}
+      unsupported: line 203: expression &Entity{…}
+      unsupported: line 205: expression &Entity{…}
+      unsupported: line 207: expression &Entity{…}
+      unsupported: line 211: type example.com/rescflow/testdata/sealed_v3/V29_batch_put.BatchPutHandler is outside the generator's subset
+      unsupported: line 211: expression (func(key Key, err error) error literal)
+      unsupported: line 225: type example.com/rescflow/testdata/sealed_v3/V29_batch_put.BatchPutHandler is outside the generator's subset
+  V30_new_portal_service             A  unsupported     runs 0/0  
+      unsupported: line 21: type int32 is outside the generator's subset
+      unsupported: line 45: expression &treeCache{…}
+      unsupported: line 49: call to strings.Join (no model for it)
+      unsupported: line 50: call to fmt.Sprintf (no model for it)
+      unsupported: line 54: call to strings.Join (no model for it)
+      unsupported: line 81: call to fnv.New32a (no model for it)
+      unsupported: line 82: call to h.Write (no model for it)
+      unsupported: line 83: call to fmt.Sprintf (no model for it)
+      unsupported: line 95: call to strings.HasSuffix (no model for it)
+      unsupported: line 102: call to strings.Join (no model for it)
+      unsupported: line 120: call to strings.Join (no model for it)
+      unsupported: line 124: call to strings.Join (no model for it)
+      unsupported: line 142: expression &service.Ports[i]
+      unsupported: line 148: type int32 is outside the generator's subset
+      unsupported: line 148: call to int (no model for it)
+      unsupported: line 150: call to strings.ToLower (no model for it)
+      unsupported: line 162: method call on kd.cache
+      unsupported: line 180: call to strings.Split (no model for it)
+      unsupported: line 186: expression (ast: <nil>){…}
+      unsupported: line 187: expression (ast: <nil>){…}
+      unsupported: line 190: expression &Service{…}
+      unsupported: line 202: method call on kd.cache
+      unsupported: line 211: expression kd.reverseRecordMap[ip].Host
+      unsupported: line 211: expression kd.clusterIPServiceMap[ip].Name
+      unsupported: line 213: expression kd.cache.subCaches

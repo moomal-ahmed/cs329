@@ -1,0 +1,11 @@
+[package]
+name = "v13_albums_without_images"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "prog"
+path = "src/main.rs"
+
+[dependencies]
+rescflow_rt = { path = "/Users/moomalahmed/Documents/Stanford /Fall 2026/CS 329/cs329/cs329m_rescflow/rescflow_final/hybrid/rescflow/rescflow_rt" }

@@ -1,0 +1,11 @@
+Differential test ./testdata/final_unseen/...: {'programs': 10, 'generated': 8, 'matches_go': 8, 'review': 2, 'unsupported': 0, 'compile_failed': 0, 'runs': 184, 'runs_identical': 184}
+  U01_two_files_error_join           A  matches_go      runs 18/18  line 10: OWNED_GUARD; line 13: RESULT_SLOT_GUARD
+  U02_retry_until_open               A  matches_go      runs 17/17  line 12: DEFER_STACK
+  U03_reopen_through_pointer         A  matches_go      runs 33/33  line 18: CELL_CLOSURE_GUARD
+  U04_struct_owns_two                A  matches_go      runs 18/18  line 13: OWNED_GUARD (no resource argument)
+  U05_forgotten_close                C  review          runs 0/0  
+  U06_bufio_reader                   A  matches_go      runs 17/17  line 10: OWNED_GUARD
+  U07_stored_closure_deferred        A  matches_go      runs 17/17  line 12: CELL_CLOSURE_GUARD (stored closure)
+  U08_kept_in_registry               C  review          runs 0/0  
+  U09_callee_panics_owns_file        A  matches_go      runs 32/32  line 8: OWNED_GUARD; line 13: CATCH_UNWIND (recover)
+  U10_out_param_transfer             B  matches_go      runs 32/32  line 11: OWNED_GUARD

@@ -1,0 +1,14 @@
+sealed_v2      base {'programs': 24, 'generated': 9, 'matches_go': 9, 'review': 11, 'unsupported': 4, 'compile_failed': 0, 'runs': 181, 'runs_identical': 181}
+sealed_v2      hy   {'programs': 24, 'generated': 11, 'matches_go': 11, 'review': 11, 'unsupported': 2, 'compile_failed': 0, 'runs': 254, 'runs_identical': 254}
+benchmarks     base {'programs': 20, 'generated': 15, 'matches_go': 15, 'review': 4, 'unsupported': 1, 'compile_failed': 0, 'runs': 302, 'runs_identical': 302}
+benchmarks     hy   {'programs': 20, 'generated': 15, 'matches_go': 15, 'review': 4, 'unsupported': 1, 'compile_failed': 0, 'runs': 302, 'runs_identical': 302}
+heldout        base {'programs': 14, 'generated': 12, 'matches_go': 12, 'review': 2, 'unsupported': 0, 'compile_failed': 0, 'runs': 290, 'runs_identical': 290}
+heldout        hy   {'programs': 14, 'generated': 12, 'matches_go': 12, 'review': 2, 'unsupported': 0, 'compile_failed': 0, 'runs': 290, 'runs_identical': 290}
+final_unseen   base {'programs': 10, 'generated': 8, 'matches_go': 8, 'review': 2, 'unsupported': 0, 'compile_failed': 0, 'runs': 184, 'runs_identical': 184}
+final_unseen   hy   {'programs': 10, 'generated': 8, 'matches_go': 8, 'review': 2, 'unsupported': 0, 'compile_failed': 0, 'runs': 184, 'runs_identical': 184}
+tx             base {'programs': 10, 'generated': 7, 'matches_go': 7, 'review': 3, 'unsupported': 0, 'compile_failed': 0, 'runs': 131, 'runs_identical': 131}
+tx             hy   {'programs': 10, 'generated': 7, 'matches_go': 7, 'review': 3, 'unsupported': 0, 'compile_failed': 0, 'runs': 131, 'runs_identical': 131}
+locks          base {'programs': 12, 'generated': 5, 'matches_go': 5, 'review': 7, 'unsupported': 0, 'compile_failed': 0, 'runs': 75, 'runs_identical': 75}
+locks          hy   {'programs': 12, 'generated': 5, 'matches_go': 5, 'review': 7, 'unsupported': 0, 'compile_failed': 0, 'runs': 75, 'runs_identical': 75}
+devfeat        base {'programs': 1, 'generated': 1, 'matches_go': 1, 'review': 0, 'unsupported': 0, 'compile_failed': 0, 'runs': 32, 'runs_identical': 32}
+devfeat        hy   {'programs': 1, 'generated': 1, 'matches_go': 1, 'review': 0, 'unsupported': 0, 'compile_failed': 0, 'runs': 32, 'runs_identical': 32}

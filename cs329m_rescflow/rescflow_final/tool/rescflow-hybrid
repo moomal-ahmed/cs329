@@ -1,0 +1,3 @@
+#!/bin/sh
+# RescFlow in hybrid mode: plain computation it has no model for is compiled by Rustygo.
+exec "$(dirname "$0")/rescflow" -hybrid "$HOME/rescflow-tools/gopath/bin/rustygo" -hybrid-goroot "$HOME/rescflow-tools/go" "$@"

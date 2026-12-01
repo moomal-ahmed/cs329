@@ -1,0 +1,11 @@
+Differential test ./testdata/tx/...: {'programs': 10, 'generated': 7, 'matches_go': 7, 'review': 3, 'unsupported': 0, 'compile_failed': 0, 'runs': 131, 'runs_identical': 131}
+  T01_commit_defer_rollback          A  matches_go      runs 15/15  line 16: TX_GUARD; line 28: OWNED_GUARD
+  T02_two_execs_early_return         A  matches_go      runs 28/28  line 16: TX_GUARD; line 33: OWNED_GUARD
+  T03_explicit_rollback_no_defer     A  matches_go      runs 15/15  line 29: OWNED_GUARD
+  T04_deferred_commit                C  review          runs 0/0  
+  T05_forgotten_end                  C  review          runs 0/0  
+  T06_use_after_commit               C  review          runs 0/0  
+  T07_helper_borrows                 A  matches_go      runs 15/15  line 21: TX_GUARD; line 32: OWNED_GUARD
+  T08_two_transactions               A  matches_go      runs 28/28  line 16: TX_GUARD; line 19: TX_GUARD; line 37: OWNED_GUARD
+  T09_commit_error_checked           A  matches_go      runs 15/15  line 16: TX_GUARD; line 31: OWNED_GUARD
+  T10_begin_helper_returns           A  matches_go      runs 15/15  line 22: TX_GUARD; line 33: OWNED_GUARD

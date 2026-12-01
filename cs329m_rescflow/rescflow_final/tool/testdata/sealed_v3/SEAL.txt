@@ -1,0 +1,42 @@
+RescFlow sealed evaluation set v3
+Sealed: 2026-11-29
+Programs: 30 (file 10, db 10, lock 10)
+Expected categories: file A7 B1 C2; db A9 B1 C0; lock A8 B1 C1
+Sources: ../sealed_v3_sources.json (one real function per program, pinned commits)
+Run from project root: go run ./testdata/sealed_v3/<dir> testdata/sealed_v3/input.txt [mode], with env from labels.json
+
+SHA-256 (shasum -a 256) of every file:
+9c5be661e34f48f351fd10fcee8fdd67ab91206ce9bcb4f18d615ed40fa7fecc  ./V01_du/main.go
+177382c8ade37b445030d00476436d72751d9f84c04ae9c0817f91fdac0f1b14  ./V02_sync_result_save/main.go
+458231b8bf258a34c3a0ee7e393eaf4171ebe131fb8ff094b340919dd751b1d5  ./V03_is_likely_binary/main.go
+a32b2b59b4f1df28791dc68bd0b74c911700111291f8ce98c0be4874cd3860d3  ./V04_spool_archive/main.go
+1340e874d91abda58b1fa4af61f9731c907a6b8f532ceb5518d9c9c20d61dbcf  ./V05_parse_proc_net/main.go
+7aa3f823cc5ad337d8e82018b59d6ed366ca1cb2f1c30da79b0e564be0d63f4a  ./V06_plan9_tty/main.go
+ac8be1efdebcee85fe294541472f1c13ee1b42a1f8f07fb88f8c313500a0fd3b  ./V07_save_archive_manifest/main.go
+e501156a97e122643828a3a26f2ad9225ce053b8701a7290aaa91e85234beb6d  ./V08_includefile_main/main.go
+37765a8fb3c1362d713b3c50a6333354640f4b5b43b00859b66aa2ebfa042756  ./V09_load_evidence_lines/main.go
+424a8a0dd583fe92413775ac2f929fe55fda6280d5f1f5f20feedfee7cbaca7b  ./V10_write_chunk/main.go
+4b85c0e1640dcbdbd6cd579b9b8e942a2f20384478af2b249dc5f6bc71e96c19  ./V11_server_transaction/main.go
+42f8533400fa289073fcc1b5a7d9efe292c79719de02f7cd686f96201bef517a  ./V12_list_tasks_from_db/main.go
+7a05651fbe7e46c033459fcb67f42a6b5302cfca5b39c5031dc96943f7f3d8e1  ./V13_albums_without_images/main.go
+39fbae0c1902d62433c363d53619ceceec9ab32ad9f0a83eb7a6e9d1d08c395e  ./V14_list_config_by_prefix/main.go
+47b1dc221989713c5ade39b1cadec547dbbe50fe97bda3b0a4d5bedaacf4241a  ./V15_sqlite_order/main.go
+f9b6399da05c7cd73274e35fd87f5ba2f53176acc325c185ccd3c81e939fa765  ./V16_integration_save/main.go
+ec51687cfafa51d3002f792521478747ad1cc3211f3336c5918f3219f473f3e7  ./V17_list_accounts/main.go
+1f281777ebc5f5256c82d1703f500f47549daf8dc2304caeeb744bdc32db83fa  ./V18_telemetry_integrity/main.go
+5d249c4ffdadea4691eb4d3f22f9403f93744d9e14244a30da7ac73fcf0b8eb4  ./V19_dashboard_window_rows/main.go
+3b6bd092e405f91f96da29548500a083d64e9f45354cc9005bb65f93a65894c3  ./V20_restart_warning_sessions/main.go
+51fc5199931a52992e197388a4c072f9b7005ea9554539925891be204fb11544  ./V21_cache_get_expiration/main.go
+bc490799ddb373b8b2e7445155d2fbee5c3660d488e27f1d3386cc0c594efda2  ./V22_dir_info_cache_store/main.go
+60081a420627f1ec0591077c98bedeb4f39dc1ba310b2e62c6c0bcf4f5b1cb0e  ./V23_has_int32_field/main.go
+f274ecc35bad868401996a2d2b641813f4807c2e32923d2751725c9a3faf1f69  ./V24_finish_run/main.go
+fd9e24a0c23beb4483e37414db73388b667bd791d126f396fb49e357b4dfb8a5  ./V25_cert_holder_update/main.go
+2e8a70166681d8623deb0e7076b7f0fe062c4b0483742f55fbbb5b08a1e05794  ./V26_create_image/main.go
+a8da23f72fc91a0369700e60c7aa02f0ccb3161d36375dea11386cab4fa6054d  ./V27_heap_pop/main.go
+3e1cf5dd0ba55a2698de811bee4fef349a36f5a81ba8e15e914aa6c1d12ca3c5  ./V28_upload_userdata_script/main.go
+4bcc4444779eb1556cf3005e48fa24387b5b6099e66c5d8c51d5518d4f93665d  ./V29_batch_put/main.go
+7cf44493f95375fba6f94f656829fd08c21b929c908e0e7223ede29e9c6c6f5c  ./V30_new_portal_service/main.go
+d5fba9fbbf78f281e19093d2390cb5811b6632eefce5719fe9c4884c5807c384  ./input.txt
+14d836606a39242de37e2e9a50df3bc2fe50169702dd5ecbed462fdcc9d9e765  ./labels.json
+
+labels.json sha256: 14d836606a39242de37e2e9a50df3bc2fe50169702dd5ecbed462fdcc9d9e765

@@ -1,0 +1,264 @@
+{
+ "tag": "baseline",
+ "agreed_only": false,
+ "functions": {
+  "fresh/test|all": {
+   "n": 90,
+   "analyzed": 89,
+   "agree": 46,
+   "missed": 0,
+   "label_C": 4,
+   "false_alarm": 27,
+   "label_AB": 84,
+   "no_resource": 7,
+   "confusion": {
+    "A->C": 25,
+    "A->B": 9,
+    "A->A": 41,
+    "A->X": 7,
+    "X->X": 1,
+    "C->C": 4,
+    "B->C": 2
+   }
+  },
+  "fresh/test|db": {
+   "n": 30,
+   "analyzed": 30,
+   "agree": 18,
+   "missed": 0,
+   "label_C": 2,
+   "false_alarm": 8,
+   "label_AB": 27,
+   "no_resource": 4,
+   "confusion": {
+    "A->C": 8,
+    "A->A": 15,
+    "A->X": 4,
+    "X->X": 1,
+    "C->C": 2
+   }
+  },
+  "fresh/test|file": {
+   "n": 30,
+   "analyzed": 29,
+   "agree": 24,
+   "missed": 0,
+   "label_C": 1,
+   "false_alarm": 4,
+   "label_AB": 28,
+   "no_resource": 0,
+   "confusion": {
+    "A->B": 1,
+    "A->A": 23,
+    "A->C": 2,
+    "C->C": 1,
+    "B->C": 2
+   }
+  },
+  "fresh/test|lock": {
+   "n": 30,
+   "analyzed": 30,
+   "agree": 4,
+   "missed": 0,
+   "label_C": 1,
+   "false_alarm": 15,
+   "label_AB": 29,
+   "no_resource": 3,
+   "confusion": {
+    "A->C": 15,
+    "A->A": 3,
+    "A->B": 8,
+    "A->X": 3,
+    "C->C": 1
+   }
+  },
+  "main/dev|all": {
+   "n": 75,
+   "analyzed": 70,
+   "agree": 33,
+   "missed": 3,
+   "label_C": 8,
+   "false_alarm": 23,
+   "label_AB": 60,
+   "no_resource": 8,
+   "confusion": {
+    "C->C": 5,
+    "A->C": 22,
+    "A->A": 27,
+    "C->A": 2,
+    "A->X": 5,
+    "B->A": 1,
+    "A->B": 2,
+    "B->C": 1,
+    "X->X": 1,
+    "X->C": 1,
+    "C->X": 1,
+    "B->X": 2
+   }
+  },
+  "main/dev|db": {
+   "n": 25,
+   "analyzed": 24,
+   "agree": 14,
+   "missed": 1,
+   "label_C": 3,
+   "false_alarm": 4,
+   "label_AB": 19,
+   "no_resource": 5,
+   "confusion": {
+    "A->C": 4,
+    "A->X": 2,
+    "A->A": 11,
+    "C->C": 2,
+    "X->X": 1,
+    "X->C": 1,
+    "C->X": 1,
+    "B->X": 2
+   }
+  },
+  "main/dev|file": {
+   "n": 25,
+   "analyzed": 23,
+   "agree": 12,
+   "missed": 2,
+   "label_C": 4,
+   "false_alarm": 6,
+   "label_AB": 19,
+   "no_resource": 2,
+   "confusion": {
+    "C->C": 2,
+    "A->C": 6,
+    "A->A": 10,
+    "C->A": 2,
+    "A->X": 2,
+    "B->A": 1
+   }
+  },
+  "main/dev|lock": {
+   "n": 25,
+   "analyzed": 23,
+   "agree": 7,
+   "missed": 0,
+   "label_C": 1,
+   "false_alarm": 13,
+   "label_AB": 22,
+   "no_resource": 1,
+   "confusion": {
+    "A->C": 12,
+    "A->A": 6,
+    "A->B": 2,
+    "B->C": 1,
+    "C->C": 1,
+    "A->X": 1
+   }
+  },
+  "main/test|all": {
+   "n": 300,
+   "analyzed": 257,
+   "agree": 142,
+   "missed": 5,
+   "label_C": 27,
+   "false_alarm": 74,
+   "label_AB": 221,
+   "no_resource": 23,
+   "confusion": {
+    "A->A": 111,
+    "A->C": 70,
+    "X->X": 9,
+    "A->B": 9,
+    "C->C": 22,
+    "A->X": 22,
+    "B->C": 4,
+    "C->A": 5,
+    "B->X": 1,
+    "B->A": 4
+   }
+  },
+  "main/test|db": {
+   "n": 100,
+   "analyzed": 83,
+   "agree": 54,
+   "missed": 0,
+   "label_C": 5,
+   "false_alarm": 15,
+   "label_AB": 69,
+   "no_resource": 14,
+   "confusion": {
+    "X->X": 9,
+    "A->A": 40,
+    "A->C": 13,
+    "C->C": 5,
+    "A->X": 14,
+    "B->C": 2
+   }
+  },
+  "main/test|file": {
+   "n": 100,
+   "analyzed": 88,
+   "agree": 56,
+   "missed": 3,
+   "label_C": 18,
+   "false_alarm": 22,
+   "label_AB": 70,
+   "no_resource": 3,
+   "confusion": {
+    "A->C": 20,
+    "A->A": 41,
+    "C->C": 15,
+    "B->C": 2,
+    "C->A": 3,
+    "B->X": 1,
+    "A->X": 2,
+    "B->A": 4
+   }
+  },
+  "main/test|lock": {
+   "n": 100,
+   "analyzed": 86,
+   "agree": 32,
+   "missed": 2,
+   "label_C": 4,
+   "false_alarm": 37,
+   "label_AB": 82,
+   "no_resource": 6,
+   "confusion": {
+    "A->A": 30,
+    "A->C": 37,
+    "A->B": 9,
+    "A->X": 6,
+    "C->A": 2,
+    "C->C": 2
+   }
+  }
+ },
+ "bugfix": {
+  "dev|y": {
+   "n": 20,
+   "analyzed": 13,
+   "flag_buggy": 6,
+   "flag_fixed": 6,
+   "caught_and_cleared": 1
+  },
+  "dev|n": {
+   "n": 4,
+   "analyzed": 3,
+   "flag_buggy": 0,
+   "flag_fixed": 0,
+   "caught_and_cleared": 0
+  },
+  "test|y": {
+   "n": 10,
+   "analyzed": 9,
+   "flag_buggy": 2,
+   "flag_fixed": 2,
+   "caught_and_cleared": 0
+  },
+  "test|n": {
+   "n": 10,
+   "analyzed": 9,
+   "flag_buggy": 0,
+   "flag_fixed": 1,
+   "caught_and_cleared": 0
+  }
+ }
+}

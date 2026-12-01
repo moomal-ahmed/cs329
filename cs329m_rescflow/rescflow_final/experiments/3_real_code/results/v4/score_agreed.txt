@@ -1,0 +1,26 @@
+RescFlow on the real sample (v4) - agreed labels only
+set        group    n  analyzed       agree  missed C  false C  no-res  confusion label->rescflow
+fresh/test all     88    87 (98%)   72/87 (82%)    1/2      7/84      6   A->A:70 A->B:1 A->C:5 A->X:6 B->C:2 C->A:1 C->C:1 X->X:1
+fresh/test db      28    28 (100%)   22/28 (78%)    0/0      2/27      4   A->A:21 A->C:2 A->X:4 X->X:1
+fresh/test file    30    29 (96%)   26/29 (89%)    0/1      2/28      0   A->A:25 A->B:1 B->C:2 C->C:1
+fresh/test lock    30    30 (100%)   24/30 (80%)    1/1      3/29      2   A->A:24 A->C:3 A->X:2 C->A:1
+main/dev   all     74    69 (93%)   50/69 (72%)    3/8      7/59      8   A->A:43 A->C:7 A->X:5 B->A:1 B->B:1 B->X:2 C->A:2 C->C:5 C->X:1 X->A:1 X->X:1
+main/dev   db      25    24 (96%)   13/24 (54%)    2/3      4/19      5   A->A:11 A->C:4 A->X:2 B->X:2 C->A:1 C->C:1 C->X:1 X->A:1 X->X:1
+main/dev   file    24    22 (91%)   15/22 (68%)    1/4      3/18      2   A->A:12 A->C:3 A->X:2 B->A:1 C->A:1 C->C:3
+main/dev   lock    25    23 (92%)   22/23 (95%)    0/1      0/22      1   A->A:20 A->X:1 B->B:1 C->C:1
+main/test  all    290   249 (85%)  193/249(77%)    4/24    29/217    19   A->A:165 A->C:25 A->X:18 B->A:4 B->C:4 B->X:1 C->A:4 C->C:20 X->X:8
+main/test  db      96    80 (83%)   58/80 (72%)    0/4      9/68     13   A->A:46 A->C:7 A->X:13 B->C:2 C->C:4 X->X:8
+main/test  file    96    85 (88%)   60/85 (70%)    2/18    16/67      3   A->A:44 A->C:14 A->X:2 B->A:4 B->C:2 B->X:1 C->A:2 C->C:16
+main/test  lock    98    84 (85%)   75/84 (89%)    2/2      4/82      3   A->A:75 A->C:4 A->X:3 C->A:2
+
+Why functions were not analyzed (top reasons):
+    28  GOOS=windows: package not analyzed (no load issue reported; dependency errors)
+    17  GOOS=windows: /Users/moomalahmed/Documents/Stanford /Fall 2026/CS 329/cs329/cs329m_rescflo
+     3  GOOS=windows: main.go:20:12: pattern all:frontend/dist: no matching files found
+     1  timeout (900s) GOOS=linux
+
+Bug-fix pairs: RescFlow flags (category C on a changed function) at the buggy / fixed commit
+  dev  real bugs         n=0   analyzed=0   flagged buggy=0   flagged fixed=0   flagged buggy & clear after fix=0
+  dev  not cleanup bugs  n=0   analyzed=0   flagged buggy=0   flagged fixed=0   flagged buggy & clear after fix=0
+  test real bugs         n=10  analyzed=9   flagged buggy=2   flagged fixed=2   flagged buggy & clear after fix=0
+  test not cleanup bugs  n=10  analyzed=9   flagged buggy=0   flagged fixed=1   flagged buggy & clear after fix=0
