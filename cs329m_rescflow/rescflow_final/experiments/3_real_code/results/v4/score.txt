@@ -22,5 +22,5 @@ Why functions were not analyzed (top reasons):
 Bug-fix pairs: RescFlow flags (category C on a changed function) at the buggy / fixed commit
   dev  real bugs         n=0   analyzed=0   flagged buggy=0   flagged fixed=0   flagged buggy & clear after fix=0
   dev  not cleanup bugs  n=0   analyzed=0   flagged buggy=0   flagged fixed=0   flagged buggy & clear after fix=0
-  test real bugs         n=10  analyzed=9   flagged buggy=2   flagged fixed=2   flagged buggy & clear after fix=0
-  test not cleanup bugs  n=10  analyzed=9   flagged buggy=0   flagged fixed=1   flagged buggy & clear after fix=0
+  test real bugs         n=64  analyzed=51  flagged buggy=18  flagged fixed=9   flagged buggy & clear after fix=9
+  test not cleanup bugs  n=32  analyzed=22  flagged buggy=3   flagged fixed=4   flagged buggy & clear after fix=0

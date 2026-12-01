@@ -119,7 +119,18 @@ reason. The third is a real data race that the improved tool now blames on a dif
 **Real bug fixes:** on the dev bug fixes, the original tool flagged 6 of 13 analyzable buggy
 versions. In only 1 of them did the flag point at the actual bug and go away after the fix. Most
 flags were general warnings that stayed. 7 of 24 large repositories couldn't be loaded at all.
-*(The 96 held-out bug fixes are still running and will be added here.)*
+On the 96 held-out bug fixes (64 real cleanup bugs, 32 other fixes as a control), 13 real bugs
+couldn't be loaded. Of the 51 that could:
+
+| | Original | Improved |
+|---|---|---|
+| Buggy version flagged | 19 | 18 |
+| Flag points at the bug (gone after the fix) | **9** | **9** |
+| Control fixes (not cleanup bugs) flagged | 3 of 22 | 3 of 22 |
+
+So the improvements cut false alarms without losing any precise catch. The one bug the original
+flagged and the improved tool didn't was a general lock warning that stayed after the fix anyway.
+Overall, RescFlow points at the actual bug in about 1 of 6 real cleanup bugs it can load.
 
 ## 4. What we learned
 
@@ -133,7 +144,7 @@ flags were general warnings that stayed. 7 of 24 large repositories couldn't be 
 
 **What didn't**
 - RescFlow's own code writer is too narrow for real code (0 of 30).
-- As a bug finder on real fixes, its flags rarely point at the bug that was actually fixed.
+- As a bug finder on real fixes, its flags point at the bug that was actually fixed in only 9 of 51.
 - Big projects often fail to load (missing CGO, platform-specific code, dependency errors).
 - Cutting false alarms cost a few real catches. Every change has a trade-off.
 

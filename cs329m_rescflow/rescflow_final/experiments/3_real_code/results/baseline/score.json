@@ -247,17 +247,17 @@
    "caught_and_cleared": 0
   },
   "test|y": {
-   "n": 10,
-   "analyzed": 9,
-   "flag_buggy": 2,
-   "flag_fixed": 2,
-   "caught_and_cleared": 0
+   "n": 64,
+   "analyzed": 51,
+   "flag_buggy": 19,
+   "flag_fixed": 10,
+   "caught_and_cleared": 9
   },
   "test|n": {
-   "n": 10,
-   "analyzed": 9,
-   "flag_buggy": 0,
-   "flag_fixed": 1,
+   "n": 32,
+   "analyzed": 22,
+   "flag_buggy": 3,
+   "flag_fixed": 4,
    "caught_and_cleared": 0
   }
  }

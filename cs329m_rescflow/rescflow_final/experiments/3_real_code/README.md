@@ -51,7 +51,16 @@ the type errors came from CGO being off or from platform-specific code; 3 had em
 |---|---|---|
 | dev: real bugs flagged at the buggy commit (of 13 analyzed) | 6 | (not run on dev) |
 | dev: flag that also disappears after the fix | 1 | |
-| test (96 pairs) | *running* | *running* |
+| **test: real bugs analyzed** (of 64; 13 failed to load) | 51 | 51 |
+| test: real bugs flagged at the buggy commit | 19 | 18 |
+| test: flag still there at the fixed commit | 10 | 9 |
+| **test: flag at the buggy commit that disappears after the fix** | **9** | **9** |
+| test: not-cleanup-bug controls flagged (of 22 analyzed) | 3 | 3 |
+
+The only pair where the tools differ is a data race in Surge (PR 577). The original flagged it
+through a struct-wide lock warning that was still there after the fix; v4 no longer counts a field
+as guarded when only 3 of its 23 accesses hold the lock, so it stays silent. Every precise catch
+(flag gone after the fix) is kept.
 
 On dev, most flags were generic warnings that stayed after the fix, and 7 of 24 repos (etcd,
 datadog-agent, …) could not be loaded at all.
